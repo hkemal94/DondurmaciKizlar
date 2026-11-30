@@ -632,6 +632,13 @@ denendi; bulunanlar ve yapılanlar (oynanış değişmedi, dokunarak koyma ve ka
   (ya da 1 m yakınına) gelir; öbür eşya yerinde kalır. Başka eşya parmakla sürüklenerek ya da
   el boşken dokunarak seçilir.
 
+### 0.21 Uygulama ikonu (Kemal, 30 Kasım 2026)
+
+- Bütün oyunlar için ortak dilde, Google Play'e hazır ikonlar (Kems Ajans hazırladı; Kemal onayladı: "ikisine de koysun"). Dondurmacı Kızlar'ınki: krem zemin, ince çift mor çerçeve, üstte mor-sarı dalgalı tente, ortada Kemal'in külahlı logosu hiç değişmeden.
+- Görsele dokunulmadı, yalnız boyutlandırıldı (`araclar/ikon-boyutlari.py`): `public/ikon/` altında 1024 (asıl), 512 (Google Play), 192 (Android ana ekran), 32 ve 16 (sekme), `favicon.ico`, `apple-touch-icon.png` (180). Tek istisna iPhone ikonu: iPhone saydam köşeleri siyaha boyadığı için yalnız o boyda köşeler kenar rengiyle doldu.
+- `manifest.webmanifest`: telefonda "ana ekrana ekle" denince ikon ve "Dondurmacı Kızlar" adıyla tam ekran açılır. Yön yazılmadı: oyun dik tutulsa da kendini yatay gösterir (sabitler), bu davranış aynı kalır. Ad çalışma adı; yayın adı açık soru.
+- Gerçek telefonda ana ekrana eklenip denenmedi.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet
