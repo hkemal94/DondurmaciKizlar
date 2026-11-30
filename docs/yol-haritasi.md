@@ -49,6 +49,8 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
+- 30 Kasım 2026 (öneri; `ajans/bos-cerceve-adi`): "Boş çerçeve" eşyasının adındaki yer tutucu işareti kalktı (Kemal 30 Kasım: sade "Boş çerçeve" kalsın); oyunda başka değişen yok.
+
 - Oynanabilir sürüm: kepçe mini oyunu, müşteri sırası, gün ve saat, iki kamera, dekorasyon, mola menüsü, ses, tepsi, çalışan, sahip · [#1](https://github.com/hkemal94/DondurmaciKizlar/pull/1), [#2](https://github.com/hkemal94/DondurmaciKizlar/pull/2)
 - Satın alınan alanlar, masaya oturan müşteriler, dış süs eşyaları · [#3](https://github.com/hkemal94/DondurmaciKizlar/pull/3), [#4](https://github.com/hkemal94/DondurmaciKizlar/pull/4)
 - 29 çeşit, büyüyen vitrin, fiyat ekranı · [#5](https://github.com/hkemal94/DondurmaciKizlar/pull/5), [#8](https://github.com/hkemal94/DondurmaciKizlar/pull/8)
