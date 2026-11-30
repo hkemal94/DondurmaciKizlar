@@ -57,6 +57,22 @@ const PAKETLER: Record<string, Parca[]> = {
     ['doga/Bush_Common_Flowers', { grup: 'liman', yukseklik: 1.0 }],
     ['doga/Rock_Medium_1', { grup: 'liman', yukseklik: 1.2, boya: [['#6f7377', renk.kaya, 30]] }],
   ],
+  // 30 Kasım 2026: CC0 paketler (Tiny Treats Pretty Park, KayKit Furniture Bits,
+  // Tiny Treats House Plants). Ayarlar oyundakiyle aynı (KumsalSusleri, Dekorlar)
+  PARK: [
+    ['park/bench', { grup: 'liman', en: 1.8 }],
+    ['park/street_lantern', { grup: 'liman', yukseklik: 3.2 }],
+    ['park/flower_A', { grup: 'liman', yukseklik: 0.45, boya: [['#dee5ea', renk.pembeSiva, 20]] }],
+    ['park/flower_B', { grup: 'liman', yukseklik: 0.4, boya: [['#8bc6e8', renk.kiremit, 20]] }],
+    ['park/bush', { grup: 'liman', yukseklik: 0.7 }],
+  ],
+  KAFE: [
+    ['kafe/armchair_pillows', { grup: 'dukkan', yukseklik: 0.85 }],
+    ['kafe/table_low', { grup: 'dukkan', yukseklik: 0.42 }],
+    ['kafe/lamp_standing', { grup: 'dukkan', yukseklik: 1.6 }],
+    ['bitkiler/monstera_plant_small_potted', { grup: 'dukkan', yukseklik: 0.95 }],
+    ['bitkiler/sansevieria_plant_medium_potted', { grup: 'dukkan', yukseklik: 0.8 }],
+  ],
 };
 
 function Dizi({ paket, ham }: { paket: string; ham: boolean }) {

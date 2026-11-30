@@ -639,6 +639,21 @@ denendi; bulunanlar ve yapılanlar (oynanış değişmedi, dokunarak koyma ve ka
 - `manifest.webmanifest`: telefonda "ana ekrana ekle" denince ikon ve "Dondurmacı Kızlar" adıyla tam ekran açılır. Yön yazılmadı: oyun dik tutulsa da kendini yatay gösterir (sabitler), bu davranış aynı kalır. Ad çalışma adı; yayın adı açık soru.
 - Gerçek telefonda ana ekrana eklenip denenmedi.
 
+### 0.22 CC0 paketlerden yeni süsler (30 Kasım 2026; Kemal: "keyfine bak sen seç", Kems Ajans seçti)
+
+0.16'daki "3B model kaynağı (süslemeler dahil)" sorusunun ilk denemesi; öneri PR'ı, Kemal birleştirmeden oyuna girmez. Seçilen dört paketin üçü ücretsiz sürümüyle indirildi (lisans sayfadan ve paketten CC0 diye doğrulandı, `docs/lisanslar.md`); her paketten yalnız kullanılan modeller alındı, hepsi tasarım diliyle (0.7) palete ve ölçüye oturur.
+
+| Ne | Nerede | Paket |
+|---|---|---|
+| Dükkânın önü | Korkuluğun önünde, kumda (oyuncunun alabileceği karelerin dışı; müşteri yoluna ve eşya yerlerine dokunmaz): denize bakan iki bank, iskele girişinin iki yanında iki fener (geceleri yanar; korkuluktaki fenerler orada boşluk bırakıyordu), bankların yanında üç çalı-çiçek öbeği. Liman paletinde, mor ve sarı yok; çiçekler pembe sıva ve kiremit tonunda (paketteki beyaz ve mavi taşa benziyordu) | Tiny Treats Pretty Park |
+| Saksı (Dekorasyon) | Aynı eşya, yeni model: Kenney saksısı yerine yapraklı bitki. Mağaza resmi yenilendi | Tiny Treats House Plants |
+| Kafe köşesi (Dekorasyon, yeni eşya) | Dükkânın içine konur, 2 × 2 m: koltuk, alçak sehpa, lambader, küçük saksı. Müşteri oturmaz, yalnız süs. Fiyat 260, kilit dükkân seviyesi 4 **[Kemal] deneme değeri** (kilimle aynı fiyat; fiyattan kilit kuralı ≤300 → 4); konfor ve çekicilik şimdilik 0 [Kemal]. Deneme dükkânının salonunda bir tane var | KayKit Furniture Bits + House Plants |
+
+- **Neden eşya:** dükkânın içi oyuncunun yerleştirdiği eşyalarla dolar (başta tezgahla dolu); içeriye sabit süs koymak oyuncunun yerini alırdı. Bu yüzden kafe köşesi Dekorasyon'da yeni eşya oldu, saksı da mevcut eşyanın modeli değişerek yenilendi.
+- **Ağaçlar değişmedi:** Kenney Nature Kit'in sayfası bu oturumdan açılamadı (erişim engeli); indirilemedi, ölçülemedi. Kodla çizilen zeytin, çam ve begonvil yerinde.
+- **Telefon:** yeni modeller 166–1.156 üçgen (model rehberindeki sınırların içinde); oyun paketine ~0,39 MB eklendi. Gerçek telefonda kare hızı ölçülmedi.
+- Önce / sonra: adresin sonuna `#tasarim=PARK` ve `#tasarim=KAFE` (ham hâli `-ham`). Ekran görüntüleri `docs/ekran/3b-paketler/`.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet
@@ -829,6 +844,7 @@ Uygulamada **olan**:
 | Kişiselleştirme / görünüş (0.11, C paketi) | Bitti (14–15 Ekim). Geliştir → Görünüş: dış boya, iç duvar, çerçeve, tente, zemin, çatı (düz dam, teras, kiremit, ahşap + pergola), tabelalar (çatı, direk, neon, iskele kemeri; akşam yanar); almadan önce deneme. Dekorasyon'da halı ve tablo (tablo duvara asılır). Önlük şimdilik kaldırıldı |
 | Toparlama (0.12) | Bitti (15 Ekim). Belge ve CLAUDE.md güncel kararlarla düzenlendi, açık sorular yeniden yazıldı, `#deneme` ve `#hizli` kaldırıldı |
 | Seyyar araba, ilk parça (0.18) | Öneri PR'ı (4 Kasım 2026, `ajans/seyyar-araba`). Dekorasyon gibi alınır ve dışarı konur; sabah "Seyyar araba" seçilince dükkânı yardımcılar işletir, saat hızlı akar, araba az çeşitle kendi satar; gün sonunda dükkân / araba ayrımı. Sayılar [Kemal] deneme değeri |
+| CC0 paketlerden yeni süsler (0.22) | Öneri PR'ı (30 Kasım 2026, `ajans/3b-paketler-cc0`). Dükkânın önünde kumda bank, fener, çalı ve çiçek; saksı yeni model; Dekorasyon'da kafe köşesi (fiyatı [Kemal] deneme değeri). Ağaçlar değişmedi (Nature Kit indirilemedi) |
 
 Uygulamada **olmayan** ama belgede geçenler: 0.12'deki işlerin hepsi (sıra
 `docs/yol-haritasi.md`'de), Kemal'in müziği (şimdilik kodla geçici ezgi),

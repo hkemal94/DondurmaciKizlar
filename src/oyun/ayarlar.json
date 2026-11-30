@@ -1073,6 +1073,12 @@
           "deger": 150,
           "birim": "jeton"
         },
+        "kafeKosesi": {
+          "ad": "Kafe köşesi (koltuk, sehpa, lambader)",
+          "deger": 260,
+          "birim": "jeton",
+          "not": "[Kemal] deneme değeri (30 Kasım 2026): kilimle aynı fiyat; Kemal onaylayınca kesinleşir"
+        },
         "seyyarAraba": {
           "ad": "Seyyar dondurma arabası",
           "deger": 500,
@@ -2070,6 +2076,12 @@
           "ad": "Taze portakal suyu",
           "deger": 7,
           "birim": "dükkân seviyesi"
+        },
+        "esya.kafeKosesi": {
+          "ad": "Kafe köşesi (koltuk, sehpa, lambader)",
+          "deger": 4,
+          "birim": "dükkân seviyesi",
+          "not": "[Kemal] deneme değeri (30 Kasım 2026): fiyattan kilit kuralına göre (≤300 → 4); Kemal onaylayınca kesinleşir"
         },
         "esya.seyyarAraba": {
           "ad": "Seyyar dondurma arabası",
