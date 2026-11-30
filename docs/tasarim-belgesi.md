@@ -2,7 +2,7 @@
 
 **Proje:** Dondurmacı Kızlar (Kems Company)
 **Aşama:** Oynanabilir sürüm var; görsel kalite ve yeni sistemler sürüyor
-**Son güncelleme:** 4 Kasım 2026 — dönem 2020 sonrası (bölüm 0.17); toparlama 15 Ekim (bölüm 0.12). Bölüm 0'daki
+**Son güncelleme:** 30 Kasım 2026 — hata paketi (bölüm 0.22); dönem 2020 sonrası 4 Kasım (bölüm 0.17); toparlama 15 Ekim (bölüm 0.12). Bölüm 0'daki
 tarihli kararlar sırayla eklendi; sonradan değişenlerin yanında yeni kararın
 bölümü yazar. **Güncel sıra ve açık işler:** `docs/yol-haritasi.md`.
 **Açık sorular:** bölüm 7. Taslak görseller `docs/gorseller/` altında
@@ -570,7 +570,7 @@ Dışarıdaki eşyalar konduktan ya da boyandıktan 5 gün sonra güneşte yava�
 - **Alma ve yerleştirme:** Dekorasyon → "Dükkânın dışı için" bölümünde "Seyyar dondurma arabası". Dükkân seviyesiyle açılır, parayla alınır, depoya gider; öbür dış eşyalar gibi yalnız dışarıdaki karelere konur, kaldırılıp taşınır, çevrilir. 2 × 1 m. Bir tane alınır (ikincisinde kartta "Araban var"). Fiyat **500** [Kemal], kilit **dükkân seviyesi 6** [Kemal] (fiyattan kilit kuralı: ≤500 → 6). Konfor ve çekicilik şimdilik 0 [Kemal].
 - **Model:** Depodaki hazır paketlerde seyyar araba yok; kodla kuruldu (mor gövde, sarı şerit, iki teker, itme kolu, mor-sarı şemsiye, kapakların üstünde üç top). Mağaza resmi `#onizleme=seyyarAraba` ile çekildi.
 - **Sabah seçimi:** Araba yere konmuşsa güne başlarken istasyon ekranında dördüncü kart "Seyyar araba" çıkar. Yardımcı yoksa kart kapalıdır ("Önce bir yardımcı al"; 0.16: "yardımcılar alınınca"). Seçilince yardımcılar bütün kurulu istasyonlara dağılır, dondurma vitrini boş kalmaz (önce dondurmada iyi olan, yoksa ilk yardımcı); yerleri yine dokunarak değişir.
-- **Arabada gün (rölanti):** Dükkân açıkken saat **3 kat** [Kemal] hızlı akar; kapanınca araba da kapanır, saat normal hızına döner (fazla mesai şişmesin). Oyuncu tezgaha geçmez; çalışan arabanın yanında, itme kolunun dibinde durur. Dükkânda yalnız yardımcıların istasyonlarına müşteri gelir, siparişleri yardımcılar yapar. Gün gerçekte kısaldığı için dükkâna gelen müşteri azalır (müşterilerin geliş aralığı gerçek saniyeyle). Sağ altta "Bugün seyyar arabadasın · saat 3 kat hızlı · N satış · jeton".
+- **Arabada gün (rölanti):** Dükkân açıkken saat **3 kat** [Kemal] hızlı akar; kapanınca araba da kapanır, saat normal hızına döner (fazla mesai şişmesin). Kapanışta yardımcıların elindeki sipariş biter, sıradakiler cezasız gider; o günün tek hedefi kazançtır (0.22, 30 Kasım 2026). Oyuncu tezgaha geçmez; çalışan arabanın yanında, itme kolunun dibinde durur. Dükkânda yalnız yardımcıların istasyonlarına müşteri gelir, siparişleri yardımcılar yapar. Gün gerçekte kısaldığı için dükkâna gelen müşteri azalır (müşterilerin geliş aralığı gerçek saniyeyle). Sağ altta "Bugün seyyar arabadasın · saat 3 kat hızlı · N satış · jeton".
 - **Arabada satış (ilk parça: kendiliğinden):** Dükkân açıkken her **15 oyun dakikasında** [Kemal] bir tek toplu külah satılır. Çeşitler vitrinin ilk **3** çeşidi [Kemal]; fiyat o çeşidin dükkândaki top fiyatı. Stok dükkânla ortak (çeşit ve külah düşer); biten çeşit satılmaz, ceza yok. Para dükkâna exp verir (yıldız yok); günün kazanç hedefine sayılır.
 - **Gün sonu:** Araba günü "Günün kazancı"nın altında iki satır: "Dükkân (yardımcılar)" ve "Seyyar araba (N satış)".
 - Arabadaki seçim kaydedilmez: her sabah yeniden seçilir.
@@ -638,6 +638,15 @@ denendi; bulunanlar ve yapılanlar (oynanış değişmedi, dokunarak koyma ve ka
 - Görsele dokunulmadı, yalnız boyutlandırıldı (`araclar/ikon-boyutlari.py`): `public/ikon/` altında 1024 (asıl), 512 (Google Play), 192 (Android ana ekran), 32 ve 16 (sekme), `favicon.ico`, `apple-touch-icon.png` (180). Tek istisna iPhone ikonu: iPhone saydam köşeleri siyaha boyadığı için yalnız o boyda köşeler kenar rengiyle doldu.
 - `manifest.webmanifest`: telefonda "ana ekrana ekle" denince ikon ve "Dondurmacı Kızlar" adıyla tam ekran açılır. Yön yazılmadı: oyun dik tutulsa da kendini yatay gösterir (sabitler), bu davranış aynı kalır. Ad çalışma adı; yayın adı açık soru.
 - Gerçek telefonda ana ekrana eklenip denenmedi.
+
+### 0.22 Hata paketi (Kemal, 30 Kasım 2026: "Önce hata paketi")
+
+Oyun Tasarımcısı'nın 30 Kasım bakışında bulunan hatalar; pul ve ayın görevinden önce, tek öneri PR'ında.
+
+- **Gün sonu ekranındayken oyun kapanırsa** (Kemal: "Gün bitmiş sayılsın"): gün bitmiş sayılır; ertesi açılış yeni günün sabahıyla başlar ("Tamam"a basılmış gibi). Kazanç, yevmiye, exp kayıtta kalır. Önceden aynı gün baştan oynanıyordu.
+- **Arabada geçen günün hedefleri** (Kemal: "Arabaya uygun hedefler"): oyuncu tezgaha geçmediği ve gün gerçekte kısa sürdüğü için yalnız **kazanç** hedefi çıkar (arabanın satışı da sayılır). MÜKEMMEL top, beş yıldız, müşteri, waffle ve içecek hedefi o gün çıkmaz.
+- **Arabada kapanış** (0.18 "fazla mesai şişmesin"): kapanışta yardımcıların elindeki sipariş biter; sırada bekleyenler, kimsenin bakmadığı istasyondaki gibi cezasız gider. Önceden sıra yardımcıların yavaş elinde saatlerce sürüyor, gün 02.55'e uzuyor, 3 saat fazla mesai yazılıyordu.
+- **Ekran:** ikinci sabah eğitim eli "Ürünler"i gösterir (ortalanmış menü şeridinin kayması hesaba katıldı); tezgahta "İpucunu geç" günlük hedeflerin altında durur; gün sonunda "Tamam" satırların altında ayrı durur, satırlar kendi içinde kayar.
 
 ## 1. Oyunun özeti ve vizyonu
 
@@ -828,8 +837,11 @@ Uygulamada **olan**:
 
 | Kişiselleştirme / görünüş (0.11, C paketi) | Bitti (14–15 Ekim). Geliştir → Görünüş: dış boya, iç duvar, çerçeve, tente, zemin, çatı (düz dam, teras, kiremit, ahşap + pergola), tabelalar (çatı, direk, neon, iskele kemeri; akşam yanar); almadan önce deneme. Dekorasyon'da halı ve tablo (tablo duvara asılır). Önlük şimdilik kaldırıldı |
 | Toparlama (0.12) | Bitti (15 Ekim). Belge ve CLAUDE.md güncel kararlarla düzenlendi, açık sorular yeniden yazıldı, `#deneme` ve `#hizli` kaldırıldı |
-| Seyyar araba, ilk parça (0.18) | Öneri PR'ı (4 Kasım 2026, `ajans/seyyar-araba`). Dekorasyon gibi alınır ve dışarı konur; sabah "Seyyar araba" seçilince dükkânı yardımcılar işletir, saat hızlı akar, araba az çeşitle kendi satar; gün sonunda dükkân / araba ayrımı. Sayılar [Kemal] deneme değeri |
+| Exp, seviyeler, yetenekler, günlük hedefler (0.12, yol haritası 8) | Bitti (#42, #43, #44) |
+| Hafif stok (0.13, yol haritası 9c) | Bitti (#49) |
+| İçecekler: tek istasyon, 15 içecek (0.13, yol haritası 9d) | Bitti (#57) |
+| Seyyar araba, ilk parça (0.18) | Bitti (#69, 5 Kasım 2026). Dekorasyon gibi alınır ve dışarı konur; sabah "Seyyar araba" seçilince dükkânı yardımcılar işletir, saat hızlı akar, araba az çeşitle kendi satar; gün sonunda dükkân / araba ayrımı. Sayılar [Kemal] deneme değeri |
 
-Uygulamada **olmayan** ama belgede geçenler: 0.12'deki işlerin hepsi (sıra
+Uygulamada **olmayan** ama belgede geçenler: 0.12'den kalan işler (sıra
 `docs/yol-haritasi.md`'de), Kemal'in müziği (şimdilik kodla geçici ezgi),
-exp sistemi, hafif stok, yeni içecekler.
+pul ve ayın görevi (0.19), seyyar arabanın ikinci parçası (0.18).

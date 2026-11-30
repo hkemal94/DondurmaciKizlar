@@ -47,8 +47,11 @@ export function egitimHedefi(d: Durum, vitrinAcik: boolean): Hedef | null {
 // Hedef ekranın altına yakınsa el ters döner, yukarıdan gösterir
 export const EL_BOYU = 72;
 
-// Düğmenin arayüz içindeki yeri (ekran çevrilse de doğru: dönüşümden önceki düzen)
-function arayuzdekiYer(oge: HTMLElement, kok: HTMLElement) {
+// Öğenin arayüz içindeki sol üst köşesi (ekran çevrilse de doğru: dönüşümden önceki düzen).
+// Yolda kaydırılmış (translate) ya da içi kaydırılmış (scroll) kaplar da hesaba katılır:
+// menü şeridi ortalanmak için yarı eni kadar sola kaydırılmış; el önceden şeridin
+// yarısı kadar sağı gösteriyordu (30 Kasım 2026)
+function arayuzdekiKose(oge: HTMLElement, kok: HTMLElement) {
   let x = 0;
   let y = 0;
   let e: HTMLElement | null = oge;
@@ -57,6 +60,27 @@ function arayuzdekiYer(oge: HTMLElement, kok: HTMLElement) {
     y += e.offsetTop;
     e = e.offsetParent as HTMLElement | null;
   }
+  for (let a: HTMLElement | null = oge; a && a !== kok; a = a.parentElement) {
+    const t = getComputedStyle(a).transform;
+    if (t && t !== 'none') {
+      const d = new DOMMatrixReadOnly(t);
+      // Yalnız kaydırma: dönen ya da büyüyen öğede (basılı düğme) hesap değişmez
+      if (d.a === 1 && d.b === 0 && d.c === 0 && d.d === 1) {
+        x += d.e;
+        y += d.f;
+      }
+    }
+    if (a !== oge) {
+      x -= a.scrollLeft;
+      y -= a.scrollTop;
+    }
+  }
+  return { x, y };
+}
+
+// Düğmenin arayüz içindeki yeri: elin parmak ucu buraya gelir
+function arayuzdekiYer(oge: HTMLElement, kok: HTMLElement) {
+  const { x, y } = arayuzdekiKose(oge, kok);
   return { x: x + oge.offsetWidth / 2, y: y + oge.offsetHeight * 0.62 };
 }
 
@@ -64,6 +88,7 @@ export function EgitimEli({ vitrinAcik }: { vitrinAcik: boolean }) {
   const durum = useDurum();
   const hedef = egitimHedefi(durum, vitrinAcik);
   const ref = useRef<HTMLDivElement>(null);
+  const gecRef = useRef<HTMLButtonElement>(null);
   const anahtar = hedef ? (hedef.tur === 'kuvet' ? `kuvet-${hedef.cesit}` : hedef.ad) : '';
 
   // Küvet hedefini sahneye bildir
@@ -94,6 +119,32 @@ export function EgitimEli({ vitrinAcik }: { vitrinAcik: boolean }) {
     return () => cancelAnimationFrame(kare);
   }, [anahtar, hedef]);
 
+  // "İpucunu geç" günlük hedeflerin hemen altında durur, ilk satırı örtmez (30 Kasım 2026);
+  // hedef kutusu yoksa stil dosyasındaki yerinde kalır
+  const elVar = !!hedef;
+  useEffect(() => {
+    if (!elVar) return;
+    let kare = 0;
+    const olc = () => {
+      const gec = gecRef.current;
+      const kok = gec?.parentElement;
+      const kutu = kok?.querySelector<HTMLElement>('.gunluk-hedefler');
+      if (gec && kok) {
+        if (kutu && kutu.offsetHeight > 0) {
+          const { x, y } = arayuzdekiKose(kutu, kok);
+          gec.style.left = `${x}px`;
+          gec.style.top = `${y + kutu.offsetHeight + 6}px`;
+        } else {
+          gec.style.left = '';
+          gec.style.top = '';
+        }
+      }
+      kare = requestAnimationFrame(olc);
+    };
+    olc();
+    return () => cancelAnimationFrame(kare);
+  }, [elVar]);
+
   if (!hedef) return null;
   return (
     <>
@@ -119,7 +170,7 @@ export function EgitimEli({ vitrinAcik }: { vitrinAcik: boolean }) {
         </svg>
         </span>
       </div>
-      <button className="dugme egitim-gec" onClick={egitimiAtla}>
+      <button className="dugme egitim-gec" ref={gecRef} onClick={egitimiAtla}>
         {m('egitim.gec')}
       </button>
     </>
