@@ -2950,17 +2950,26 @@ li.tamam .hedef-ad {
   display: none;
 }
 
-/* Gün sonu: sol sütun kendi içinde kayar, Tamam hep altta görünür; sağ üstte yedek çarpı */
+/* Gün sonu: satırlar kendi içinde kayar, Tamam hep altta ve satırların dışında görünür
+   (30 Kasım 2026: araba gününde Tamam "Kasadaki para"nın üstüne biniyordu); sağ üstte yedek çarpı */
 .gun-sonu.gun-sonu-genis {
   position: relative;
 }
 .gun-sonu-genis .gun-sonu-sol {
   max-height: calc(100dvh - 150px);
+  overflow: hidden;
+  gap: 6px;
+}
+.gun-sonu-genis .gun-sonu-sol dl {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  gap: 0;
+  padding-right: 2px;
 }
 .gun-sonu-genis .gun-sonu-sol .dugme-yeni-gun {
-  position: sticky;
-  bottom: 0;
+  flex: none;
+  margin-top: 0;
 }
 .gun-sonu-genis .gun-sonu-satir {
   padding-top: 2px;

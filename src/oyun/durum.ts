@@ -1181,6 +1181,14 @@ export function zamanIlerlet(gecenMs: number) {
   const bakan = (ist: Istasyon) => ist === oyuncuIstasyonu() || durum.yardimcilar.some((y) => y.istasyon === ist);
   if (durum.musteriler.some((m) => m.hal === 'sirada' && !bakan(m.urun)))
     guncelle({ musteriler: durum.musteriler.map((m) => (m.hal === 'sirada' && !bakan(m.urun) ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
+  // Arabada geçen gün (belge 0.18, "fazla mesai şişmesin"): oyuncu dükkânda değil; kapanışta
+  // sıra yardımcıların yavaş elinde saatlerce uzuyordu (30 Kasım 2026: 02.55'e kadar). Kapanınca
+  // yardımcıların elindeki sipariş biter, sırada bekleyenler yukarıdaki gibi cezasız gider.
+  if (durum.arabada) {
+    const elde = new Set(Object.values(durum.yardimciIsleri).map((i) => i.musteri));
+    if (durum.musteriler.some((m) => m.hal === 'sirada' && !elde.has(m.id)))
+      guncelle({ musteriler: durum.musteriler.map((m) => (m.hal === 'sirada' && !elde.has(m.id) ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
+  }
   const bekleyen = durum.musteriler.some((m) => m.hal === 'sirada');
   if (!bekleyen && durum.asama === 'altlikSec') {
     // Yardımcıların yevmiyesi (belge 0.5): para 0'ın altına inmez, ceza yok
@@ -2685,6 +2693,9 @@ interface Kayit {
   havaPlani?: HavaPlani;
   yarinHava?: HavaPlani | null;
   gedikliler?: Gedikli[];
+  // Gün sonu ekranı açıkken kaydedildiyse: gün bitmiş sayılır (Kemal, 30 Kasım 2026)
+  gunSonu?: boolean;
+  satislar?: number[];
 }
 
 function kaydet() {
@@ -2737,6 +2748,9 @@ function kaydet() {
     havaPlani: durum.havaPlani,
     yarinHava: durum.yarinHava,
     gedikliler: durum.gedikliler,
+    // Gün sonu ekranındayken oyun kapanırsa ertesi açılış yeni günün sabahıyla başlar;
+    // bugünün satışları otomatik vitrin için yanında durur
+    ...(durum.gunSonu ? { gunSonu: true, satislar: durum.satislar } : {}),
   };
   try {
     const ham = JSON.stringify(k);
@@ -2808,6 +2822,12 @@ export function kaydiYukle() {
     // Eski parçaların parası geri verildiyse hemen kaydedilir (bir kez verilsin)
     if (eskiParcaIadesi(k) > 0) kaydet();
     if (durum.para < GELISTIRME_JETONU) guncelle({ para: GELISTIRME_JETONU });
+    // Gün sonu ekranında kapanmış oyun (Kemal, 30 Kasım 2026: "Gün bitmiş sayılsın"):
+    // kazanç, yevmiye ve exp zaten kayıtta; "Tamam"a basılmış gibi ertesi sabaha geçilir
+    if (k.gunSonu === true) {
+      guncelle({ gunSonu: true, satislar: Array.isArray(k.satislar) ? k.satislar.map((x) => (typeof x === 'number' ? x : 0)) : [] });
+      gunSonunuKapat();
+    }
   } catch {
     // Bozuk ya da okunamayan kayıt: baştan başlanır.
   }
@@ -3455,10 +3475,16 @@ function bahsisHesapla(seri: number) {
 
 // ---- Günlük hedefler, yorumlar, sıranın dalgası (belge 0.12, 8c) ----
 const HEDEF_TURLERI: HedefTuru[] = ['musteri', 'mukemmel', 'kazanc', 'besYildiz', 'waffle', 'icecek'];
+const ARABA_HEDEFLERI: HedefTuru[] = ['kazanc'];
 
 function hedefleriUret(): Hedef[] {
   const h = AYAR.hedef;
-  const adaylar = HEDEF_TURLERI.filter((t) => (t === 'waffle' ? istasyonKurulu('waffle') : t === 'icecek' ? istasyonKurulu('icecek') : true));
+  // Arabada geçen gün (Kemal, 30 Kasım 2026: "Arabaya uygun hedefler"): oyuncu tezgaha geçmez,
+  // gün gerçekte kısa sürer; yalnız arabanın da katkı verdiği kazanç hedefi çıkar
+  // (MÜKEMMEL top, yıldız ve müşteri sayısı oyuncunun elinden ve dükkânın gerçek süresinden gelir)
+  const adaylar = durum.arabada
+    ? ARABA_HEDEFLERI
+    : HEDEF_TURLERI.filter((t) => (t === 'waffle' ? istasyonKurulu('waffle') : t === 'icecek' ? istasyonKurulu('icecek') : true));
   const secilen: HedefTuru[] = [];
   while (secilen.length < Math.min(h.sayi, adaylar.length)) {
     const t = adaylar[Math.floor(Math.random() * adaylar.length)];
