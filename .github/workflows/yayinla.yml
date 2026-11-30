@@ -1,5 +1,5 @@
 # Ana dala her birleştirmede oyunu derleyip GitHub Pages'te yayınlar.
-# Bağlantı: https://hkemal94.github.io/DondumaciKizlar/
+# Bağlantı: https://hkemal94.github.io/DondurmaciKizlar/
 # İlk sefer için deponun Settings → Pages → Source kısmı "GitHub Actions" olmalı.
 name: Yayınla
 
