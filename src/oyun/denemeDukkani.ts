@@ -108,6 +108,8 @@ export const DENEME_KAYDI = {
     { esya: 'saksi', hucre: '-8,3', yon: 0 },
     { esya: 'saksi', hucre: '10,0', yon: 0 },
     { esya: 'paspas', hucre: '-7,0', yon: 0 },
+    // Kafe köşesi (30 Kasım 2026): salonun ortasında, iki masanın solunda
+    { esya: 'kafeKosesi', hucre: '0,1', yon: 0 },
   ],
   egitimGoruldu: ['ilkSiparis', 'susleme', 'tepsi', 'vitrin'],
 };

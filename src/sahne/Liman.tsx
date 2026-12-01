@@ -5,6 +5,7 @@ import { renk } from './renkler';
 import { HazirModel } from './HazirModel';
 import { Mahalle } from './Mahalle';
 import { KumsalSusleri } from './KumsalSusleri';
+import { DukkanOnu } from './DukkanOnu';
 import { LimanCanliligi } from './LimanCanliligi';
 
 // Liman (belge 0.10; Kemal, 14 Ekim gece): Kemal'in KKM "2D · kur"
@@ -298,6 +299,7 @@ export function Liman() {
     <group>
       <Kumsal />
       <KumsalSusleri />
+      <DukkanOnu />
       <LimanCanliligi />
       <YolVeZemin />
       <TIskele />

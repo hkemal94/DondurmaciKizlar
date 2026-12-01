@@ -148,10 +148,26 @@ function Solgun({ miktar, children }: { miktar: number; children: ReactNode }) {
   return <group ref={grup}>{children}</group>;
 }
 
+// Kafe köşesi (30 Kasım 2026): KayKit Furniture Bits koltuk, sehpa ve lambader,
+// sehpanın yanında Tiny Treats House Plants saksısı (hepsi CC0). 2 × 2 m; önü
+// eşyanın önüne (-z) bakar. Müşteri oturmaz, yalnız süs.
+function KafeKosesi() {
+  return (
+    <group>
+      <HazirModel yol="kafe/armchair_pillows" ayar={{ grup: 'dukkan', yukseklik: 0.85 }} konum={[-0.4, 0, 0.35]} donus={Math.PI + 0.35} />
+      <HazirModel yol="kafe/table_low" ayar={{ grup: 'dukkan', en: 0.8 }} konum={[0.4, 0, -0.35]} donus={0.2} />
+      <HazirModel yol="kafe/lamp_standing" ayar={{ grup: 'dukkan', yukseklik: 1.6 }} konum={[0.6, 0, 0.6]} />
+      <HazirModel yol="bitkiler/sansevieria_plant_medium_potted" ayar={{ grup: 'dukkan', yukseklik: 0.7 }} konum={[-0.65, 0, -0.65]} />
+    </group>
+  );
+}
+
 export function EsyaModeli({ esya, renkId }: { esya: Esya; renkId?: string }) {
   const secilen = esyaRengi(renkId);
   if (esyaKatmani(esya) !== 'esya') return <IcSus esya={esya} />;
-  if (esya === 'saksi') return <HazirModel yol="mobilya/pottedPlant" ayar={{ grup: 'dukkan', yukseklik: 0.95 }} />;
+  // Saksı: Tiny Treats House Plants (CC0; 30 Kasım 2026, eskisi Kenney Furniture Kit)
+  if (esya === 'saksi') return <HazirModel yol="bitkiler/monstera_plant_small_potted" ayar={{ grup: 'dukkan', yukseklik: 0.95 }} />;
+  if (esya === 'kafeKosesi') return <KafeKosesi />;
   if (esya === 'masa') return <KafeMasasi renkAdi={secilen} />;
   if (esya === 'bank') return <HazirModel yol="mobilya/benchCushion" ayar={{ grup: 'dukkan', en: 1.15, boya: minder(secilen) }} donus={Math.PI} />;
   if (esya === 'karaTahta') return <KaraTahta />;

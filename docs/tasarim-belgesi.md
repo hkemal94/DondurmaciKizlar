@@ -2,7 +2,7 @@
 
 **Proje:** Dondurmacı Kızlar (Kems Company)
 **Aşama:** Oynanabilir sürüm var; görsel kalite ve yeni sistemler sürüyor
-**Son güncelleme:** 30 Kasım 2026 — hata paketi (bölüm 0.22); dönem 2020 sonrası 4 Kasım (bölüm 0.17); toparlama 15 Ekim (bölüm 0.12). Bölüm 0'daki
+**Son güncelleme:** 30 Kasım 2026 — hata paketi (bölüm 0.22); CC0 paketlerden yeni süsler (bölüm 0.23); dönem 2020 sonrası 4 Kasım (bölüm 0.17); toparlama 15 Ekim (bölüm 0.12). Bölüm 0'daki
 tarihli kararlar sırayla eklendi; sonradan değişenlerin yanında yeni kararın
 bölümü yazar. **Güncel sıra ve açık işler:** `docs/yol-haritasi.md`.
 **Açık sorular:** bölüm 7. Taslak görseller `docs/gorseller/` altında
@@ -648,6 +648,21 @@ Oyun Tasarımcısı'nın 30 Kasım bakışında bulunan hatalar; pul ve ayın g�
 - **Arabada kapanış** (0.18 "fazla mesai şişmesin"): kapanışta yardımcıların elindeki sipariş biter; sırada bekleyenler, kimsenin bakmadığı istasyondaki gibi cezasız gider. Önceden sıra yardımcıların yavaş elinde saatlerce sürüyor, gün 02.55'e uzuyor, 3 saat fazla mesai yazılıyordu.
 - **Ekran:** ikinci sabah eğitim eli "Ürünler"i gösterir (ortalanmış menü şeridinin kayması hesaba katıldı); tezgahta "İpucunu geç" günlük hedeflerin altında durur; gün sonunda "Tamam" satırların altında ayrı durur, satırlar kendi içinde kayar.
 
+### 0.23 CC0 paketlerden yeni süsler (30 Kasım 2026; Kemal: "keyfine bak sen seç", Kems Ajans seçti)
+
+0.16'daki "3B model kaynağı (süslemeler dahil)" sorusunun ilk denemesi; öneri PR'ı, Kemal birleştirmeden oyuna girmez. Seçilen dört paketin üçü ücretsiz sürümüyle indirildi (lisans sayfadan ve paketten CC0 diye doğrulandı, `docs/lisanslar.md`); her paketten yalnız kullanılan modeller alındı, hepsi tasarım diliyle (0.7) palete ve ölçüye oturur.
+
+| Ne | Nerede | Paket |
+|---|---|---|
+| Dükkânın önü | Korkuluğun önünde, kumda (oyuncunun alabileceği karelerin dışı; müşteri yoluna ve eşya yerlerine dokunmaz): denize bakan iki bank, iskele girişinin iki yanında iki fener (geceleri yanar; korkuluktaki fenerler orada boşluk bırakıyordu), bankların yanında üç çalı-çiçek öbeği. Liman paletinde, mor ve sarı yok; çiçekler pembe sıva ve kiremit tonunda (paketteki beyaz ve mavi taşa benziyordu) | Tiny Treats Pretty Park |
+| Saksı (Dekorasyon) | Aynı eşya, yeni model: Kenney saksısı yerine yapraklı bitki. Mağaza resmi yenilendi | Tiny Treats House Plants |
+| Kafe köşesi (Dekorasyon, yeni eşya) | Dükkânın içine konur, 2 × 2 m: koltuk, alçak sehpa, lambader, küçük saksı. Müşteri oturmaz, yalnız süs. Fiyat 260, kilit dükkân seviyesi 4 **[Kemal] deneme değeri** (kilimle aynı fiyat; fiyattan kilit kuralı ≤300 → 4); konfor ve çekicilik şimdilik 0 [Kemal]. Deneme dükkânının salonunda bir tane var | KayKit Furniture Bits + House Plants |
+
+- **Neden eşya:** dükkânın içi oyuncunun yerleştirdiği eşyalarla dolar (başta tezgahla dolu); içeriye sabit süs koymak oyuncunun yerini alırdı. Bu yüzden kafe köşesi Dekorasyon'da yeni eşya oldu, saksı da mevcut eşyanın modeli değişerek yenilendi.
+- **Ağaçlar değişmedi:** Kenney Nature Kit'in sayfası bu oturumdan açılamadı (erişim engeli); indirilemedi, ölçülemedi. Kodla çizilen zeytin, çam ve begonvil yerinde.
+- **Telefon:** yeni modeller 166–1.156 üçgen (model rehberindeki sınırların içinde); oyun paketine ~0,39 MB eklendi. Gerçek telefonda kare hızı ölçülmedi.
+- Önce / sonra: adresin sonuna `#tasarim=PARK` ve `#tasarim=KAFE` (ham hâli `-ham`). Ekran görüntüleri `docs/ekran/3b-paketler/`.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet
@@ -841,6 +856,7 @@ Uygulamada **olan**:
 | Hafif stok (0.13, yol haritası 9c) | Bitti (#49) |
 | İçecekler: tek istasyon, 15 içecek (0.13, yol haritası 9d) | Bitti (#57) |
 | Seyyar araba, ilk parça (0.18) | Bitti (#69, 5 Kasım 2026). Dekorasyon gibi alınır ve dışarı konur; sabah "Seyyar araba" seçilince dükkânı yardımcılar işletir, saat hızlı akar, araba az çeşitle kendi satar; gün sonunda dükkân / araba ayrımı. Sayılar [Kemal] deneme değeri |
+| CC0 paketlerden yeni süsler (0.23) | Öneri PR'ı (30 Kasım 2026, `ajans/3b-paketler-cc0`). Dükkânın önünde kumda bank, fener, çalı ve çiçek; saksı yeni model; Dekorasyon'da kafe köşesi (fiyatı [Kemal] deneme değeri). Ağaçlar değişmedi (Nature Kit indirilemedi) |
 
 Uygulamada **olmayan** ama belgede geçenler: 0.12'den kalan işler (sıra
 `docs/yol-haritasi.md`'de), Kemal'in müziği (şimdilik kodla geçici ezgi),

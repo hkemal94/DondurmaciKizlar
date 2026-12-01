@@ -26,6 +26,7 @@ export type Esya =
   | 'tabloBos'
   // Duvar lambası (Kemal, 15 Ekim gece: "dükkânın iş kısmına ışık"); tablo gibi duvara asılır
   | 'aplik'
+  | 'kafeKosesi'
   // Mutfak eşyaları (belge 0.14): yalnız mutfak karelerine konur
   | 'buzdolabi'
   | 'mutfakRafi'
@@ -66,6 +67,9 @@ export const ESYALAR: { id: Esya; fiyat: number; grup: 'oturma' | 'dis' | 'ic' |
   { id: 'tabloDeniz', fiyat: 180, grup: 'ic', iceri: true, konfor: 1, cekicilik: 1 },
   { id: 'tabloBos', fiyat: 60, grup: 'ic', iceri: true, konfor: 0, cekicilik: 0 },
   { id: 'aplik', fiyat: 120, grup: 'ic', iceri: true, konfor: 1, cekicilik: 1 },
+  // Kafe köşesi (30 Kasım 2026, CC0 paket denemesi): koltuk, sehpa, lambader, saksı.
+  // Fiyatı ve kilidi ayar dosyasında ([Kemal] deneme değeri); konfor / çekicilik [Kemal]: şimdilik 0
+  { id: 'kafeKosesi', fiyat: 260, grup: 'ic', iceri: true, konfor: 0, cekicilik: 0 },
   { id: 'buzdolabi', fiyat: 300, grup: 'mutfak', iceri: true, mutfak: true, konfor: 0, cekicilik: 0 },
   { id: 'mutfakRafi', fiyat: 120, grup: 'mutfak', iceri: true, mutfak: true, konfor: 0, cekicilik: 0 },
   { id: 'kasaYigini', fiyat: 40, grup: 'mutfak', iceri: true, mutfak: true, konfor: 0, cekicilik: 0 },
@@ -193,6 +197,7 @@ export const ESYA_BOYU: Record<Esya, { en: number; boy: number }> = {
   tabloDeniz: { en: 1, boy: 1 },
   tabloBos: { en: 1, boy: 1 },
   aplik: { en: 1, boy: 1 },
+  kafeKosesi: { en: 2, boy: 2 },
   buzdolabi: { en: 2, boy: 2 },
   mutfakRafi: { en: 2, boy: 1 },
   kasaYigini: { en: 1, boy: 1 },
