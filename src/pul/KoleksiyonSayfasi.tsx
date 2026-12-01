@@ -3,11 +3,12 @@ import { ceyreginAylari, pulDurumu, type Ceyrek, type PulDurumu } from './seri';
 
 // Pul koleksiyonu sayfası (ortak standart: Kems Ajans docs/pul-koleksiyonu.md; kart oyunundaki
 // src/pul/KoleksiyonSayfasi.tsx'in uyarlaması). Oyundan bağımsız: girdi "kazanılan aylar"
-// ("YYYY-AA"), bugün ve koleksiyonun ilk ayı. Yazılar oyunun metin dosyasından gelir; oyun onları
+// ("YYYY-AA"), sıradaki pulun ayı ve koleksiyonun ilk ayı. Yazılar oyunun metin dosyasından gelir; oyun onları
 // `yazilar` ile verir (bu klasör metin dosyasını kendisi okumaz).
 // Sayfa: her yıl bir bölüm (yeniden eskiye); her çeyrek: üç aylık pul ve yanında büyük 4. pul,
 // altında çeyreğin ayları ve yılı. Yatay ekranda çeyrekler yan yana dizilir. Pullar yazısız.
-// Koleksiyon başlamadan (bugün ilk aydan önce) ilk yıl kilitli görünür, üstte "henüz başlamadı".
+// Bu oyunda pul takvimle değil toplam kazanımla gelir (belge 0.19, 1 Aralık 2026): sıradaki pul
+// "kazanılmadı", ondan sonrakiler kilitli; üstte sıradaki pulun eşiği ve ilerlemesi (`ilerleme`).
 
 export interface PulYazilari {
   yil: (yil: number) => string; // bölüm başlığı
@@ -15,24 +16,24 @@ export interface PulYazilari {
   ayEtiketi: (yil: number, ay: number, durum: PulDurumu) => string; // ekran okuyucu
   buyukEtiketi: (yil: number, ceyrek: Ceyrek, durum: PulDurumu) => string; // ekran okuyucu
   sayac: (ayPulu: number, buyukPul: number) => string;
-  baslamadi: string; // koleksiyon henüz başlamadıysa
   not: string; // sayfanın altında kısa kural
 }
 
 interface Ozellik {
   kazanilanAylar: string[];
-  bugun: string; // "YYYY-AA" ya da "YYYY-AA-GG"
+  siradaki: string; // sıradaki pulun ayı "YYYY-AA"; ondan sonraki pullar kilitli
   ilkAy: string; // "YYYY-AA"
+  ilerleme: string; // "Sıradaki pul: 64 / 100 müşteri"
   yazilar: PulYazilari;
 }
 
-export function KoleksiyonSayfasi({ kazanilanAylar, bugun, ilkAy, yazilar }: Ozellik) {
+export function KoleksiyonSayfasi({ kazanilanAylar, siradaki, ilkAy, ilerleme, yazilar }: Ozellik) {
   // İlk aydan önceki aylar koleksiyonda sayılmaz
-  const k = pulDurumu(kazanilanAylar.filter((a) => a >= ilkAy), bugun, Number(ilkAy.slice(0, 4)));
-  const basladi = bugun.slice(0, 7) >= ilkAy;
+  const k = pulDurumu(kazanilanAylar.filter((a) => a >= ilkAy), siradaki, Number(ilkAy.slice(0, 4)));
   return (
     <div className="pul-koleksiyonu">
-      <p className="pul-sayac">{basladi ? yazilar.sayac(k.ayPulu, k.buyukPul) : yazilar.baslamadi}</p>
+      <p className="pul-sayac">{yazilar.sayac(k.ayPulu, k.buyukPul)}</p>
+      <p className="pul-ilerleme">{ilerleme}</p>
       {[...k.yillar].reverse().map((y) => (
         <section key={y.yil} className="pul-yil">
           <h3>{yazilar.yil(y.yil)}</h3>

@@ -2367,6 +2367,7 @@ a.dugme {
 .pul.gelecek .pul-sus { fill: rgba(251, 241, 227, 0.22); }
 .pul-kilit { fill: none; stroke: rgba(251, 241, 227, 0.45); stroke-width: 0.9; }
 .pul-sayac { margin: 0; font-size: 13px; font-weight: 600; text-align: center; }
+.pul-ilerleme { margin: 0; font-size: 12px; text-align: center; }
 .pul-yil {
   background: var(--mor-koyu);
   color: var(--krem);

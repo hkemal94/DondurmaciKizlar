@@ -5,7 +5,7 @@ import { pulGorseli } from './pullar';
 // Bir posta pulu (Kemal, 15 Kasım akşam): tırtıklı kenar, krem zemin, lacivert ince çizgi. Pul
 // yazısızdır. Görseli kayıtta yoksa (pullar.ts) içi boş yer tutucu çerçeve çizilir.
 // Büyük pul (çeyreğin 4. pulu) aynı çerçevenin daha büyük ve daha süslü hâli: çift çerçeve ve
-// köşelerde küçük süs. Kazanılmamış pul soluk; gelecek ayın pulu çok soluk ve kilitli.
+// köşelerde küçük süs. Kazanılmamış (sıradaki) pul soluk; ondan sonrakiler çok soluk ve kilitli.
 // Renkler CSS'ten (stil.css: .pul): bu dosyada oyuna özgü bir şey yok. Kart oyunundaki src/pul/Pul.tsx'in
 // kopyası; tek ek: kazanılmış ama görseli olmayan pulun içi dolu (.pul-ic).
 // Kazanılmış pulun görseli varsa (pullar.ts) görsel pulun tamamıdır: dişli kenarı, kâğıdı ve
@@ -84,7 +84,7 @@ export function Pul({ anahtar, durum, buyuk = false, etiket }: Ozellik) {
         </>
       )}
       {durum === 'gelecek' && (
-        // Kilit: gelecek ayın pulu henüz açılmadı
+        // Kilit: sıradaki puldan sonraki pul henüz açılmadı
         <g className="pul-kilit" transform={`translate(${o.en / 2} ${o.boy / 2})`}>
           <path d="M-3.2 -1 V-3.4 A3.2 3.2 0 0 1 3.2 -3.4 V-1" />
           <rect x={-4.6} y={-1} width={9.2} height={7} rx={1.2} />

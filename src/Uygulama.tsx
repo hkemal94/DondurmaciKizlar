@@ -4,15 +4,11 @@ import { Arayuz } from './arayuz/Arayuz';
 import { SesOlaylari } from './ses/SesOlaylari';
 import { kaydiYukle, musteriDongusu, zamanIlerlet } from './oyun/durum';
 import { bulutuBaslat } from './oyun/bulut';
-import { buAy, pulAyiniKazan } from './pul/kazanma';
 
 // Önceki oyunun kaydı varsa oradan devam edilir.
 kaydiYukle();
 // Google'a bağlanılmışsa oturum gelir, bulut ile karşılaştırılır (paket E)
 bulutuBaslat();
-// Pul koleksiyonu, DENEME kuralı (Kemal onaylamadı; belge 0.19, 1 Aralık 2026): oyun bu ay açılınca
-// bu ayın pulu gelir (koleksiyon Ocak 2027'den başlar). Ayın görevi kodlanınca bu satır görevin bittiği yere taşınır.
-pulAyiniKazan(buAy());
 
 // Oyun her zaman yatay görünür. Telefon dik tutuluyorsa (ekran döndürme
 // kilidi açık olabilir) bütün oyun ekranda 90° çevrilir; oyuncu telefonu

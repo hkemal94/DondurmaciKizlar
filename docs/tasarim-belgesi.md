@@ -576,22 +576,19 @@ Dışarıdaki eşyalar konduktan ya da boyandıktan 5 gün sonra güneşte yava�
 - Arabadaki seçim kaydedilmez: her sabah yeniden seçilir.
 - **Sonraki parça (yol haritasında):** arabada elle servis (arabanın önüne müşteri gelir, kepçeyle), arabaya kamera yakın planı, arabanın yeri için plaj / yol kenarı (0.16 satır "Sonraki fikirler"), arabada çeşit seçimi, hava etkisi. Hangisinin olacağı Kemal'in.
 
-### 0.19 Ödül: pul koleksiyonu (Kemal, 15 Kasım 2026)
+### 0.19 Ödül: pul koleksiyonu (Kemal, 15 Kasım 2026; kazanma 1 Aralık 2026)
 
 - Posta pulları bütün oyunlarımızın **ortak ödül sistemi**; Dondurmacı Kızlar da buna katılır.
-- **Her ay bir pul.** Bir çeyreğin üç aylık pulu toplanınca daha büyük ve süslü **4. pul** gelir ("3+1" seri). Kazanılan pul kaybolmaz.
+- Pullar sırayla kazanılır; bir çeyreğin üç pulu toplanınca daha büyük ve süslü **4. pul** gelir ("3+1" seri). Kazanılan pul kaybolmaz.
 - Gerçek posta pulu gibi (tırtıklı kenar, ince çerçeve); **her pul ayrı tasarlanır**, tek şablon yok. **Pulun üstünde yazı yok**; çeyrek ve yıl pulun altında, sayfada yazar. Tasarlanana kadar sade yer tutucu durur; görseller Kemal onaylayınca girer.
 - Oyunlar arasında ortak bir **koleksiyon sayfası** dili: her yıl bir bölüm, her çeyrekte üç aylık pul ve yanında büyük pul; kazanılan tam renkli, kazanılmayan soluk. 3B oyun olduğu için sayfa 2B arayüz olarak gelir.
-- **Ayın pulu, o ayın görevi bitince gelir** (Kemal, 15 Kasım 2026). Her ay oyunda tek bir büyük görev olur.
-- **Ayın büyük görevi her ay farklı, sırayla** (Kemal, 16 Kasım 2026): 1) ay içinde [sayı: Kemal] günlük hedef tut → 2) ay içinde [sayı: Kemal] MÜKEMMEL top yap → 3) ay içinde [sayı: Kemal] beş yıldızlı yorum al; sonra başa döner. Üçü de oyunda olan mekaniklere dayanır (günlük hedefler, kepçede MÜKEMMEL, yıldızlı yorumlar; 0.12). Görev cezasızdır: tutmazsa hiçbir şey kaybedilmez. Aday listesi: Kems-Ajans `oneriler/aylik-gorev-adaylari-16-11-2026.md`.
-- **Sayılar, ay ve geçen ayın görevi** (Kemal, 22 Kasım 2026; KKM):
-  - Sayılar ajansın **DENEME** sayıları; web denemesinden sonra düzeltilir: ay içinde **20** günlük hedef tut · **60** MÜKEMMEL top yap · **20** beş yıldızlı yorum al. MÜKEMMEL top ve beş yıldızlı yorum sayıları kaba tahmin (oyunda ölçülmedi).
-  - "Ay" **takvim ayıdır**, minigolfteki gibi: telefonun tarihine bakılır, ayın 1'inde yeni görev gelir. Oyun içi 30 günlük "ay" (albüm, 0.12) bundan ayrıdır.
-  - Geçen ayın görevi **sonradan bitirilebilir**, minigolfteki gibi: yeni ay başlayınca eski görev kapanmaz, kaldığı yerden sürer ve yeni ayın göreviyle birlikte ilerler; bitince o ayın pulu gelir.
+- **Pul toplam kazanımla gelir, takvime bakmaz** (Kemal, 1 Aralık 2026; KKM). Her geçilen eşik **sıradaki** pulu verir: ilk eşik Ocak 2027 pulunu, sonraki Şubat 2027 pulunu… Pul anahtarları (`YYYY-AA`, `YYYY-Q1…Q4`) ve koleksiyon sayfası aynı kalır; "gelecek ay kilitli" takvim kilidi yerine sıradaki pul "sıradaki", ondan sonrakiler kilitli görünür. Çeyreğin üç pulu tamamlanınca büyük pul gelir.
+- **Eşik türleri sırayla döner** (Kemal, 1 Aralık 2026): toplam müşteri → toplam MÜKEMMEL top → toplam 5 yıldızlı yorum → toplam tutulan günlük hedef → başa. Her tür kendi toplamına bakar. Eşik sayıları Kemal'in (7. bölüm); şimdilik ayar dosyasında (`src/oyun/ayarlar.json` → `pul`) **DENEME** değerler: 100 müşteri ve 1000 MÜKEMMEL top (Kemal'in örneği), 50 beş yıldızlı yorum ve 30 tutulan günlük hedef (ajansın deneme değeri, oyunda ölçülmedi). Her turda eşik büyür: 2. turda iki katı, 3. turda üç katı (DENEME; büyüme kuralı da Kemal'in).
+- **Toplam sayaçlar** (Kemal, 1 Aralık 2026): bu cihazda, dükkân kaydından ayrı (`src/oyun/toplamlar.ts`); "Yeni oyun" silmez. Sayım kodun geldiği günden başlar. Her gün sonunda o günün sayıları eklenir (müşteri, MÜKEMMEL top, 5 yıldızlı yorum günün özetindeki gibi sayılır: waffle ve içecekte mükemmel servis de 1 MÜKEMMEL sayılır; tutulan günlük hedef o günün tamamlanan hedefleri). Deneme dükkânının günleri sayılmaz.
+- **Ayın görevi kalktı** (Kemal, 1 Aralık 2026): aylık büyük görev, sayıları ve "geçen ayın görevi" yok; eski DENEME kuralı ("oyun o ay açılınca o ayın pulu") koddan kaldırıldı. Oyun yayınlanmadığı için geçiş kodu yok.
 - **Mevcut ödüller pulla birlikte durur, pula dönüşmez** (Kemal, 15 Kasım 2026): seviye ödülleri ve hediye eşya olduğu gibi kalır.
-- Ayrıntı: Kems-Ajans deposunda `docs/pul-koleksiyonu.md`. Kod yapısı kart oyunundaki `src/pul/` klasörü örnek alınarak kurulacak.
-- **Pul koleksiyonu ekranı oyunda** (1 Aralık 2026, öneri; `ajans/pul-koleksiyonu`): Galeri'de üçüncü sekme **Pullar** (Galeri açılış ekranından ve mola menüsünden açılır). Koleksiyon **Ocak 2027**'den başlar (Kems Ajans `kkm/pullar.json`); o güne kadar üstte "henüz başlamadı" yazar, 2027'nin pulları kilitli görünür. Her yıl bir kutu (yeniden eskiye), çeyrekler ikişer ikişer: üç aylık pul ve yanında büyük pul, altında çeyreğin ayları ve yılı. Kazanılan pul dolu yer tutucu çerçeve (onaylı pul görseli yok; `src/pul/pullar.ts` boş, görsel gelince tek satır), kazanılmayan soluk, gelecek ay kilitli; üstte kaç aylık ve büyük pul kazanıldığı. Kod kart oyunundaki `src/pul/` yapısıyla aynı. **Kazanma kuralı DENEME** (Kemal onaylamadı): ayın görevi kodda olmadığı için şimdilik oyun o takvim ayında açılınca o ayın pulu gelir (`src/pul/kazanma.ts`, `src/Uygulama.tsx`); pul bu cihazda saklanır, "Yeni oyun" silmez. Ayın görevi gelince yalnız çağrılan yer değişir. Soru 7. bölümde.
-- Ayın görevi henüz kodda yok (yol haritası 12).
+- Ayrıntı: Kems-Ajans deposunda `docs/pul-koleksiyonu.md`. Kod yapısı kart oyunundaki `src/pul/` klasörü örnek alınarak kuruldu.
+- **Pul koleksiyonu ekranı oyunda** (1 Aralık 2026; #84, toplam kazanım `ajans/toplam-kazanim-pul`): Galeri'de üçüncü sekme **Pullar** (Galeri açılış ekranından ve mola menüsünden açılır). Koleksiyon **Ocak 2027** pulundan başlar (Kems Ajans `kkm/pullar.json`). Üstte kaç aylık ve büyük pul kazanıldığı, altında tek satır ilerleme: "Sıradaki pul: 64 / 100 müşteri". Her yıl bir kutu (yeniden eskiye), çeyrekler ikişer ikişer: üç pul ve yanında büyük pul, altında çeyreğin ayları ve yılı. Kazanılan pul dolu yer tutucu çerçeve (onaylı pul görseli yok; `src/pul/pullar.ts` boş, görsel gelince tek satır), sıradaki soluk, sonrakiler kilitli. Kod kart oyunundaki `src/pul/` yapısıyla aynı; kazanma `src/pul/kazanma.ts`.
 
 ### 0.20 Eşya taşıma telefonda (16 Kasım 2026; Kemal onayladı, Kems Ajans)
 
@@ -642,7 +639,7 @@ denendi; bulunanlar ve yapılanlar (oynanış değişmedi, dokunarak koyma ve ka
 
 ### 0.22 Hata paketi (Kemal, 30 Kasım 2026: "Önce hata paketi")
 
-Oyun Tasarımcısı'nın 30 Kasım bakışında bulunan hatalar; pul ve ayın görevinden önce, tek öneri PR'ında.
+Oyun Tasarımcısı'nın 30 Kasım bakışında bulunan hatalar; pul işinden önce, tek öneri PR'ında.
 
 - **Gün sonu ekranındayken oyun kapanırsa** (Kemal: "Gün bitmiş sayılsın"): gün bitmiş sayılır; ertesi açılış yeni günün sabahıyla başlar ("Tamam"a basılmış gibi). Kazanç, yevmiye, exp kayıtta kalır. Önceden aynı gün baştan oynanıyordu.
 - **Arabada geçen günün hedefleri** (Kemal: "Arabaya uygun hedefler"): oyuncu tezgaha geçmediği ve gün gerçekte kısa sürdüğü için yalnız **kazanç** hedefi çıkar (arabanın satışı da sayılır). MÜKEMMEL top, beş yıldız, müşteri, waffle ve içecek hedefi o gün çıkmaz.
@@ -789,10 +786,11 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 | Mahalle evleri | Paket adayları gösterilip Kemal seçecek |
 | Seyyar araba sayıları (0.18) | Deneme değerleri: fiyat 500, kilit seviye 6, saat 3 kat, 15 oyun dakikasında bir satış, 3 çeşit, tek araba, konfor / çekicilik 0. Kemal onaylayacak |
 | Seyyar arabada oynanış (0.18) | İlk parçada araba kendi satıyor (rölanti). Elle servis, kamera, yer (plaj / yol kenarı) Kemal'in kararı |
-| ~~Pul koleksiyonu (0.19): bu oyunda bir ayın pulu nasıl kazanılır?~~ | Cevaplandı (Kemal, 15 Kasım): o ayın görevi bitince; her ay tek büyük görev |
-| ~~Pul koleksiyonu (0.19): ayın büyük görevi ne olsun?~~ | Cevaplandı (Kemal, 16 Kasım): her ay farklı, sırayla: günlük hedef tut → MÜKEMMEL top yap → 5 yıldızlı yorum al, sonra başa (0.19) |
+| ~~Pul koleksiyonu (0.19): bu oyunda bir ayın pulu nasıl kazanılır?~~ | Cevaplandı (Kemal, 1 Aralık 2026; 15 Kasım'daki "ayın görevi" cevabının yerine): pul toplam kazanımla gelir, her eşik sıradaki pulu verir, takvime bakmaz (0.19) |
+| ~~Pul koleksiyonu (0.19): eşikler hangi sayaçlardan gelsin?~~ | Cevaplandı (Kemal, 1 Aralık 2026): sırayla toplam müşteri → MÜKEMMEL top → 5 yıldızlı yorum → tutulan günlük hedef, sonra başa. Ayın görevi kalktı (0.19) |
 | ~~Pul koleksiyonu (0.19): mevcut seviye ödülleri ve hediye eşya pulla birlikte mi durur, pula mı dönüşür?~~ | Cevaplandı (Kemal, 15 Kasım): pulla birlikte durur, pula dönüşmez |
-| Pul koleksiyonu (0.19, 1 Aralık 2026): ayın görevi kodlanana kadar pul nasıl gelsin? | Açık. Şimdilik DENEME: oyun o ay açılınca o ayın pulu gelir. Seçenekler: (a, önerilen) görev gelene kadar DENEME kalsın, görev gelince pul görevle gelir; (b) pul hiç gelmesin, ekran yalnız boş çerçeveleri göstersin; (c) başka bir geçici kural [Kemal] |
+| ~~Pul koleksiyonu (0.19): ayın görevi kodlanana kadar pul nasıl gelsin?~~ | Cevaplandı (Kemal, 1 Aralık 2026): ayın görevi ve "oyun o ay açılınca pul" DENEME kuralı kalktı; pul toplam kazanımla gelir (0.19) |
+| Pul koleksiyonu (0.19, 1 Aralık 2026): eşik sayıları ve turdan tura büyüme | Açık (Kemal verecek). Şimdilik DENEME, `src/oyun/ayarlar.json` → `pul`: 100 müşteri, 1000 MÜKEMMEL top (Kemal'in örneği), 50 beş yıldızlı yorum, 30 tutulan günlük hedef; her turda eşik bir öncekinin katı (2. tur ×2, 3. tur ×3) |
 | ~~Eşya taşıma (0.20): eline aldığın eşyayla "Bitti"ye basınca~~ | ~~Açık~~ → Kemal 16 Kasım: eski yerine dönsün (0.20, 2. tur) |
 | ~~Eşya taşıma (0.20): konmuş eşyayı yerinde çevirmek~~ | ~~Açık~~ → Kemal 16 Kasım: eşyaya dokununca üstünde küçük düğmeler: Çevir, Depoya kaldır (0.20, 2. tur) |
 | ~~Eşya taşıma (0.20): depodan yeni eşya koyarken~~ | ~~Açık~~ → Kemal 16 Kasım: dokununca soluk önizleme, onaylayınca konsun (0.20, 2. tur) |
@@ -858,9 +856,10 @@ Uygulamada **olan**:
 | Hafif stok (0.13, yol haritası 9c) | Bitti (#49) |
 | İçecekler: tek istasyon, 15 içecek (0.13, yol haritası 9d) | Bitti (#57) |
 | Seyyar araba, ilk parça (0.18) | Bitti (#69, 5 Kasım 2026). Dekorasyon gibi alınır ve dışarı konur; sabah "Seyyar araba" seçilince dükkânı yardımcılar işletir, saat hızlı akar, araba az çeşitle kendi satar; gün sonunda dükkân / araba ayrımı. Sayılar [Kemal] deneme değeri |
-| Pul koleksiyonu ekranı (0.19) | Öneri PR'ı (1 Aralık 2026, `ajans/pul-koleksiyonu`). Galeri → Pullar; kazanma DENEME (oyun o ay açılınca); görsel yok, dolu yer tutucu çerçeve |
+| Pul koleksiyonu ekranı (0.19) | Bitti (#84, 1 Aralık 2026). Galeri → Pullar; görsel yok, dolu yer tutucu çerçeve |
+| Pul: toplam kazanım (0.19) | Öneri PR'ı (1 Aralık 2026, `ajans/toplam-kazanim-pul`). Toplam sayaçlar gün sonunda işlenir, her eşik sıradaki pulu verir; Pullar'da "Sıradaki pul: X / Y …". Eşik sayıları DENEME |
 | CC0 paketlerden yeni süsler (0.23) | Öneri PR'ı (30 Kasım 2026, `ajans/3b-paketler-cc0`). Dükkânın önünde kumda bank, fener, çalı ve çiçek; saksı yeni model; Dekorasyon'da kafe köşesi (fiyatı [Kemal] deneme değeri). Ağaçlar değişmedi (Nature Kit indirilemedi) |
 
 Uygulamada **olmayan** ama belgede geçenler: 0.12'den kalan işler (sıra
 `docs/yol-haritasi.md`'de), Kemal'in müziği (şimdilik kodla geçici ezgi),
-ayın görevi (0.19; pul ekranı var, kazanma DENEME), seyyar arabanın ikinci parçası (0.18).
+seyyar arabanın ikinci parçası (0.18).

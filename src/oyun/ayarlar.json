@@ -2293,6 +2293,36 @@
           "birim": "ms"
         }
       }
+    },
+    "pul": {
+      "ad": "Pul eşikleri",
+      "aciklama": "Belge 0.19 (Kemal, 1 Aralık 2026): pul toplam kazanımla gelir. Eşikler sırayla döner: toplam müşteri → toplam MÜKEMMEL top → toplam 5 yıldızlı yorum → toplam tutulan günlük hedef, sonra başa. Her geçilen eşik sıradaki pulu verir (Ocak 2027, Şubat 2027…). Her turda eşik büyür: 2. turda iki katı, 3. turda üç katı (DENEME). Sayıların hepsi DENEME; Kemal verince kesinleşir",
+      "ayarlar": {
+        "musteri": {
+          "ad": "Eşik: toplam müşteri",
+          "deger": 100,
+          "birim": "müşteri",
+          "not": "DENEME (Kemal'in örneği, 1 Aralık 2026): Kemal sayıyı verince kesinleşir"
+        },
+        "mukemmel": {
+          "ad": "Eşik: toplam MÜKEMMEL top",
+          "deger": 1000,
+          "birim": "top",
+          "not": "DENEME (Kemal'in örneği, 1 Aralık 2026): Kemal sayıyı verince kesinleşir"
+        },
+        "besYildiz": {
+          "ad": "Eşik: toplam 5 yıldızlı yorum",
+          "deger": 50,
+          "birim": "yorum",
+          "not": "DENEME (ajansın deneme değeri, 1 Aralık 2026; oyunda ölçülmedi): Kemal sayıyı verince kesinleşir"
+        },
+        "hedef": {
+          "ad": "Eşik: toplam tutulan günlük hedef",
+          "deger": 30,
+          "birim": "hedef",
+          "not": "DENEME (ajansın deneme değeri, 1 Aralık 2026; oyunda ölçülmedi): Kemal sayıyı verince kesinleşir"
+        }
+      }
     }
   }
 }
