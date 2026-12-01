@@ -57,12 +57,25 @@ export function GunSonuHedefleri() {
 // Müşterinin küçük yüzü: görünümüne göre renkli daire (kurgu yok)
 const YUZ_RENKLERI = ['#f3cfae', '#c98e66', '#e3b08a', '#9a6545', '#6b4430'];
 
+// Yorum cümlesi (Kemal onayladı, 1 Aralık 2026: "Hepsi girsin"): her nedenin beş cümlesinden biri.
+// "Güzeldi" ekranda 3 yıldız ya da altındaysa olumlu cümle yıldızla çelişmesin diye ayrı dört cümle.
+// Seçim kararlı: yorumun günün listesindeki sırası ve müşterinin görünümünden; ekran yenilenince,
+// dil değişince aynı cümle (aynı sıradaki karşılığı) kalır.
+const CUMLE_SAYISI = 5;
+const DUSUK_CUMLE_SAYISI = 4;
+function yorumCumlesi(y: Yorum, sira: number) {
+  const dusuk = y.neden === 'iyi' && Math.round(y.yildiz) <= 3;
+  const liste = dusuk ? 'iyiDusuk' : y.neden;
+  const sayi = dusuk ? DUSUK_CUMLE_SAYISI : CUMLE_SAYISI;
+  const n = ((sira * 7 + y.gorunum * 3) % sayi) + 1;
+  return m(`yorum.cumle.${liste}.${n}` as MetinAnahtari);
+}
+
 // Gün sonu kartı: en iyi ve en düşük iki yorum
 export function GunSonuYorumlari() {
   const { yorumlar } = useDurum();
-  const sirali = [...yorumlar].sort((a, b) => b.yildiz - a.yildiz);
-  const secilen: Yorum[] = sirali.length <= 4 ? sirali : [...sirali.slice(0, 2), ...sirali.slice(-2)];
-  const yorumCumlesi = m('yorum.yerTutucu');
+  const sirali = yorumlar.map((y, sira) => ({ y, sira })).sort((a, b) => b.y.yildiz - a.y.yildiz);
+  const secilen = sirali.length <= 4 ? sirali : [...sirali.slice(0, 2), ...sirali.slice(-2)];
   return (
     <div className="gun-sonu-kutu">
       <div className="gun-yeni-baslik">{m('yorum.baslik')}</div>
@@ -70,13 +83,12 @@ export function GunSonuYorumlari() {
         <p className="gel-not">{m('yorum.yok')}</p>
       ) : (
         <ul className="yorum-liste">
-          {secilen.map((y, i) => (
-            <li key={i}>
+          {secilen.map(({ y, sira }) => (
+            <li key={sira}>
               <span className="yorum-yuz" style={{ background: YUZ_RENKLERI[y.gorunum % YUZ_RENKLERI.length] }} aria-hidden />
               <span className="yorum-govde">
                 <span className="yorum-yildiz">{yildizYazisi(y.yildiz)}</span> {m(`yorum.${y.neden}` as MetinAnahtari)}
-                {/* Yorum cümlesi kurgu, Kemal'in (CLAUDE.md). Cümleler gelene kadar boş: ekranda yalnız yıldız ve neden görünür. */}
-                {yorumCumlesi && <span className="yorum-cumle">{yorumCumlesi}</span>}
+                <span className="yorum-cumle">{yorumCumlesi(y, sira)}</span>
               </span>
             </li>
           ))}
