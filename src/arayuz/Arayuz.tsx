@@ -61,6 +61,7 @@ import { ArabaResmi, IstasyonSecimi, MakineDugmeleri, MakineGostergesi, MakineSi
 import { InsaatPaneli } from './InsaatPaneli';
 import { KameraDugmeleri } from './KameraDugmeleri';
 import { HaberSeridi } from './HaberSeridi';
+import { Galeri } from './Galeri';
 import type { Hava } from '../oyun/hava';
 import { AcilisEkrani, BulutSecimi } from './AcilisEkrani';
 import { AyarlarEkrani } from './AyarlarEkrani';
@@ -486,8 +487,12 @@ function ArabaPaneli() {
 // Gün sonu ekranı (belge: dükkân kapanınca gün biter, gün sonu ekranı gelir).
 function GunSonu({ stokAc }: { stokAc: () => void }) {
   const durum = useDurum();
+  const [pullar, setPullar] = useState(false);
   if (!durum.gunSonu) return null;
+  // Yeni pul satırına dokununca Galeri → Pullar açılır; kapatınca gün sonuna dönülür (belge 0.19)
+  if (pullar) return <Galeri ilkSekme="pul" kapat={() => setPullar(false)} />;
   const g = durum.gunluk;
+  const yeniPul = g.yeniPul ?? 0;
   const ortalama = g.puanlar.length ? g.puanlar.reduce((a, b) => a + b, 0) / g.puanlar.length : null;
   const satirlar: [string, React.ReactNode][] = [
     [m('gunSonu.musteri'), g.musteri],
@@ -533,6 +538,21 @@ function GunSonu({ stokAc }: { stokAc: () => void }) {
         <div className="gun-sonu-govde">
           <div className="gun-sonu-sol">
             <dl>
+              {/* Yeni pul (belge 0.19; Kemal, 1 Aralık 2026): o gün pul kazanıldıysa, birden çoksa sayısıyla */}
+              {yeniPul > 0 && (
+                <div className="gun-sonu-satir yeni-pul-satiri">
+                  <dt>
+                    <button className="yeni-pul" onClick={() => setPullar(true)}>
+                      {m(yeniPul > 1 ? 'gunSonu.yeniPulSayili' : 'gunSonu.yeniPul', { sayi: yeniPul })}
+                    </button>
+                  </dt>
+                  <dd>
+                    <button className="yeni-pul" onClick={() => setPullar(true)}>
+                      {m('gunSonu.pullaraBak')}
+                    </button>
+                  </dd>
+                </div>
+              )}
               {satirlar.map(([ad, deger]) => (
                 <div key={ad} className="gun-sonu-satir">
                   <dt>{ad}</dt>

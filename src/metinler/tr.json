@@ -711,5 +711,10 @@
   "gunSonu.araba": "Seyyar araba ({sayi} satış)",
   "yenilik.pullar": "Galeri'de yeni sekme: Pullar (pul koleksiyonu)",
   "yenilik.yeniModeller": "Dükkânın önünde banklar, fenerler ve çiçekler; saksılar yenilendi; Dekorasyon'da yeni eşya: kafe köşesi (koltuk, sehpa, lambader)",
-  "yenilik.seyyarAraba": "Seyyar dondurma arabası: Dekorasyon'dan alınır, dışarı konur; sabah \"Seyyar araba\" seçilince dükkânı yardımcılar işletir, saat hızlı akar"
+  "yenilik.seyyarAraba": "Seyyar dondurma arabası: Dekorasyon'dan alınır, dışarı konur; sabah \"Seyyar araba\" seçilince dükkânı yardımcılar işletir, saat hızlı akar",
+  "gunSonu.yeniPul": "Yeni pul!",
+  "gunSonu.yeniPulSayili": "Yeni pul! ({sayi})",
+  "gunSonu.pullaraBak": "Pullar ›",
+  "haber.yeniPul": "Yeni pul! Galeri → Pullar",
+  "haber.yeniPulSayili": "Yeni pul! ({sayi}) · Galeri → Pullar"
 }

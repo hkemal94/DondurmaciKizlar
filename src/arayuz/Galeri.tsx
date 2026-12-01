@@ -8,8 +8,8 @@ import { PulEkrani } from './PulEkrani';
 // çekilenler, "Albüm" ayda bir kendiliğinden çekilen dükkân fotoğrafları.
 // Üçüncü sekme "Pullar" (belge 0.19, 1 Aralık 2026): pul koleksiyonu.
 // Fotoğrafa dokununca büyür; oradan indirilir ya da silinir.
-export function Galeri({ kapat }: { kapat: () => void }) {
-  const [sekme, setSekme] = useState<FotoTuru | 'pul'>('gezme');
+export function Galeri({ kapat, ilkSekme = 'gezme' }: { kapat: () => void; ilkSekme?: FotoTuru | 'pul' }) {
+  const [sekme, setSekme] = useState<FotoTuru | 'pul'>(ilkSekme);
   const [liste, setListe] = useState<Foto[] | null>(null);
   const [secili, setSecili] = useState<Foto | null>(null);
   const [siliyor, setSiliyor] = useState(false);

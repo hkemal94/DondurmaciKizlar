@@ -218,6 +218,7 @@ export interface Haber {
   anahtar: string;
   degerler?: Record<string, string | number>;
   zaman: number;
+  gecis?: number; // öncelikli haber (yeni pul): tek başına kaç kez geçer
 }
 const EN_COK_HABER = 5;
 
@@ -422,10 +423,12 @@ export interface GunlukOzet {
   // Seyyar araba (belge 0.18): arabanın kazancı (günün kazancına dahil) ve satış sayısı
   araba: number;
   arabaSatis: number;
+  // Pul (belge 0.19): bu gün sonunda kazanılan pul sayısı (gün sonu satırı ve ertesi sabahki duyuru)
+  yeniPul: number;
 }
 
 function bosOzet(): GunlukOzet {
-  return { musteri: 0, kazanc: 0, mukemmel: 0, bahsis: 0, puanlar: [], yevmiye: 0, mesai: 0, mesaiSaati: 0, besYildiz: 0, waffle: 0, icecek: 0, araba: 0, arabaSatis: 0 };
+  return { musteri: 0, kazanc: 0, mukemmel: 0, bahsis: 0, puanlar: [], yevmiye: 0, mesai: 0, mesaiSaati: 0, besYildiz: 0, waffle: 0, icecek: 0, araba: 0, arabaSatis: 0, yeniPul: 0 };
 }
 
 // Gösterge ayarları
@@ -1205,7 +1208,8 @@ export function zamanIlerlet(gecenMs: number) {
     // sıradaki pulu verir. Deneme dükkânının günleri sayılmaz.
     if (!denemedeMi()) {
       const g = durum.gunluk;
-      pullariKontrolEt(toplamaEkle({ musteri: g.musteri, mukemmel: g.mukemmel, besYildiz: g.besYildiz, hedef: durum.hedefler.filter((h) => h.tamam).length }));
+      const yeni = pullariKontrolEt(toplamaEkle({ musteri: g.musteri, mukemmel: g.mukemmel, besYildiz: g.besYildiz, hedef: durum.hedefler.filter((h) => h.tamam).length }));
+      if (yeni.length) guncelle({ gunluk: { ...durum.gunluk, yeniPul: yeni.length } });
     }
   }
 }
@@ -1277,6 +1281,9 @@ export function saatYazisi(d: Durum = durum) {
 export function gunSonunuKapat() {
   if (!durum.gunSonu) return;
   birikenMs = 0;
+  // Yeni pul (belge 0.19; Kemal, 1 Aralık 2026): pul gün sonunda işlenir; gün sonu ekranı haber
+  // şeridini örttüğü için duyuru şeridin ilk göründüğü yerde, ertesi sabah gelir ve iki kez geçer
+  const yeniPul = durum.gunluk.yeniPul ?? 0;
   const dunkuSatislar = durum.satislar;
   guncelle({
     dunkuSatislar,
@@ -1300,6 +1307,7 @@ export function gunSonunuKapat() {
     susleme: [],
     tepsi: [],
   });
+  if (yeniPul > 0) haberVer(yeniPul > 1 ? 'haber.yeniPulSayili' : 'haber.yeniPul', { sayi: yeniPul }, 2);
   kaydet();
 }
 
@@ -1321,8 +1329,9 @@ export function havaNe(d: Durum = durum) {
   return anlikHava(d.havaPlani, d.dakika);
 }
 
-export function haberVer(anahtar: string, degerler?: Haber['degerler']) {
-  guncelle({ haberler: [{ anahtar, degerler, zaman: performance.now() }, ...durum.haberler].slice(0, EN_COK_HABER) });
+// gecis: verilirse haber önce ve tek başına bu kadar kez geçer, sonradan gelen haber onu kesmez (yeni pul, 0.19)
+export function haberVer(anahtar: string, degerler?: Haber['degerler'], gecis?: number) {
+  guncelle({ haberler: [{ anahtar, degerler, zaman: performance.now(), ...(gecis ? { gecis } : {}) }, ...durum.haberler].slice(0, EN_COK_HABER) });
 }
 
 function gunuBaslat() {

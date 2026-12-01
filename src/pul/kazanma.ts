@@ -5,7 +5,8 @@ import { toplamlar, type ToplamTuru, type Toplamlar } from '../oyun/toplamlar';
 // Pul kazanma (belge 0.19; Kemal, 1 Aralık 2026): pul takvimle değil, TOPLAM kazanımla gelir.
 // Her geçilen eşik sıradaki pulu verir: ilk eşik koleksiyonun ilk ayının pulunu (2027-01), sonraki
 // bir sonrakini (2027-02)… Takvime bakılmaz. Çeyreğin üç pulu tamamlanınca büyük pul seri.ts'ten gelir.
-// Eşik türleri sırayla döner (ESIK_SIRASI); sayılar ayar dosyasında (`pul`, hepsi DENEME). Her turda
+// Eşik türleri sırayla döner (ESIK_SIRASI); sayılar ayar dosyasında (`pul`; Oyun Tasarımcısı önerisi,
+// 1 Aralık 2026, gerekçe belge 0.19a). Her turda
 // eşik büyür: n. turda ayardaki sayının n katı (DENEME).
 //
 // Kazanılan pullar bu cihazda saklanır ("YYYY-AA" listesi; seri.ts bunu okur). Kazanılan pul
