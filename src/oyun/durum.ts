@@ -119,6 +119,8 @@ import {
   type CalisanGorunumu,
 } from './calisan';
 import { DENEME_KAYDI } from './denemeDukkani';
+import { toplamaEkle } from './toplamlar';
+import { pullariKontrolEt } from '../pul/kazanma';
 import { AYAR } from './ayarlar';
 import { anlikHava, havaGelisCarpani, havaIcecekCarpani, havaPlaniOku, havaPlaniUret, type HavaPlani } from './hava';
 import { BASLANGIC_URUNLERI, TEZGAH_URUNLERI, dizilisiOku, varsayilanDizilis, yuvaSayisi } from './tezgahUrunleri';
@@ -1199,6 +1201,12 @@ export function zamanIlerlet(gecenMs: number) {
     const mesai = Math.min(durum.para - yevmiye, mesaiSaati * durum.yardimcilar.length * AYAR.yardimci.mesaiSaatlik);
     guncelle({ gunSonu: true, para: durum.para - yevmiye - mesai, gunluk: { ...durum.gunluk, yevmiye, mesai, mesaiSaati }, yarinHava: durum.yarinHava ?? havaPlaniUret() });
     kaydet();
+    // Pul (belge 0.19, 1 Aralık 2026): günün sayıları toplam sayaçlara eklenir, geçilen eşik
+    // sıradaki pulu verir. Deneme dükkânının günleri sayılmaz.
+    if (!denemedeMi()) {
+      const g = durum.gunluk;
+      pullariKontrolEt(toplamaEkle({ musteri: g.musteri, mukemmel: g.mukemmel, besYildiz: g.besYildiz, hedef: durum.hedefler.filter((h) => h.tamam).length }));
+    }
   }
 }
 

@@ -1,19 +1,30 @@
 import { PUL_BASLANGIC } from './pullar';
+import { AYAR } from '../oyun/ayarlar';
+import { toplamlar, type ToplamTuru, type Toplamlar } from '../oyun/toplamlar';
 
-// Kazanılan aylar: bu cihazda saklanır ("YYYY-AA" listesi; seri.ts bunu okur). Kazanılan pul
-// kaybolmaz; "Yeni oyun" da silmez (koleksiyon dükkândan ayrı).
+// Pul kazanma (belge 0.19; Kemal, 1 Aralık 2026): pul takvimle değil, TOPLAM kazanımla gelir.
+// Her geçilen eşik sıradaki pulu verir: ilk eşik koleksiyonun ilk ayının pulunu (2027-01), sonraki
+// bir sonrakini (2027-02)… Takvime bakılmaz. Çeyreğin üç pulu tamamlanınca büyük pul seri.ts'ten gelir.
+// Eşik türleri sırayla döner (ESIK_SIRASI); sayılar ayar dosyasında (`pul`, hepsi DENEME). Her turda
+// eşik büyür: n. turda ayardaki sayının n katı (DENEME).
 //
-// Pulun nasıl kazanılacağı belgede belli (0.19: ayın pulu o ayın görevi bitince gelir), ama ayın
-// görevi henüz kodda yok (yol haritası 12). O gelene kadar DENEME kuralı (Kemal onaylamadı;
-// 1 Aralık 2026): oyun o ay açılınca o ayın pulu kazanılır (Uygulama.tsx). Görev gelince yalnız
-// `pulAyiniKazan` çağrılan yer değişir (görevin bittiği yer); bu dosyadaki kayıt aynı kalır.
+// Kazanılan pullar bu cihazda saklanır ("YYYY-AA" listesi; seri.ts bunu okur). Kazanılan pul
+// kaybolmaz; "Yeni oyun" da silmez (koleksiyon dükkândan ayrı).
 
 const ANAHTAR = 'dondurmaci-kizlar-pul';
 const AY_BICIMI = /^\d{4}-(0[1-9]|1[0-2])$/;
 
-// Telefonun takvim ayı: "YYYY-AA"
-export function buAy(simdi: Date = new Date()): string {
-  return `${simdi.getFullYear()}-${String(simdi.getMonth() + 1).padStart(2, '0')}`;
+export const ESIK_SIRASI: ToplamTuru[] = ['musteri', 'mukemmel', 'besYildiz', 'hedef'];
+
+export interface Esik {
+  tur: ToplamTuru;
+  hedef: number;
+}
+
+// Koleksiyonun ilk ayından n ay sonrası: ayEkle('2027-01', 13) → '2028-02'
+function ayEkle(ay: string, n: number): string {
+  const sira = Number(ay.slice(0, 4)) * 12 + Number(ay.slice(5, 7)) - 1 + n;
+  return `${Math.floor(sira / 12)}-${String((sira % 12) + 1).padStart(2, '0')}`;
 }
 
 export function kazanilanAylar(): string[] {
@@ -26,16 +37,35 @@ export function kazanilanAylar(): string[] {
   return [];
 }
 
-// Bir ayın pulunu verir (koleksiyonun ilk ayından önceki aylar sayılmaz). Yeni kazanıldıysa true.
-export function pulAyiniKazan(ay: string): boolean {
-  if (!AY_BICIMI.test(ay) || ay < PUL_BASLANGIC) return false;
+// n. eşik (0'dan): türü sıradan, sayısı ayardan × tur
+export function esik(n: number): Esik {
+  const tur = ESIK_SIRASI[n % ESIK_SIRASI.length];
+  const kat = Math.floor(n / ESIK_SIRASI.length) + 1;
+  return { tur, hedef: Math.max(1, AYAR.pul[tur]) * kat };
+}
+
+// Sıradaki pul: hangi ay ve hangi eşikle gelir
+export function siradakiPul(kazanilan: string[] = kazanilanAylar()) {
+  return { ay: ayEkle(PUL_BASLANGIC, kazanilan.length), esik: esik(kazanilan.length) };
+}
+
+// Toplamlar eşiği geçtiyse sıradaki pulu (gerekirse arka arkaya birkaçını) verir.
+// Yeni kazanılan ayları döndürür.
+export function pullariKontrolEt(t: Toplamlar = toplamlar()): string[] {
   const liste = kazanilanAylar();
-  if (liste.includes(ay)) return false;
-  liste.push(ay);
-  try {
-    localStorage.setItem(ANAHTAR, JSON.stringify(liste.sort()));
-  } catch {
-    // Saklanamadı; oyun sürer.
+  const yeni: string[] = [];
+  for (;;) {
+    const s = siradakiPul(liste);
+    if (t[s.esik.tur] < s.esik.hedef) break;
+    liste.push(s.ay);
+    yeni.push(s.ay);
   }
-  return true;
+  if (yeni.length) {
+    try {
+      localStorage.setItem(ANAHTAR, JSON.stringify(liste));
+    } catch {
+      // Saklanamadı; oyun sürer.
+    }
+  }
+  return yeni;
 }
