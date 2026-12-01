@@ -51,6 +51,24 @@
       "baslik": "Tezgah yakın planı, sipariş",
       "tarih": "2026-11-03",
       "cihaz": "masaüstü (1440x900)"
+    },
+    {
+      "dosya": "pul-acilis-pullar-844x390-tr.png",
+      "baslik": "Galeri → Pullar: kazanılmamış pullarda kenar net, içi düz siluet rengi; Şubat 2027 pulu açıldıktan sonra (öneri dalı ajans/pul-gorunum-animasyon)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (yatay, 844x390)"
+    },
+    {
+      "dosya": "pul-acilis-pullar-640x360-tr.png",
+      "baslik": "Galeri → Pullar, küçük telefon (öneri dalı ajans/pul-gorunum-animasyon)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (yatay, 640x360)"
+    },
+    {
+      "dosya": "pul-acilis-kareler.png",
+      "baslik": "Yeni pulun açılışı, dört kare (soldan sağa ~0 / 0,45 / 0,7 / 1,05 sn): soluktan renkliye, hafif büyüyüp yerine oturur (öneri dalı ajans/pul-gorunum-animasyon)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (yatay, 844x390), yakın plan"
     }
   ],
   "logo": "public/gorseller/logo-kulahli.webp"
