@@ -9,6 +9,7 @@ import { ceyreginAylari, pulDurumu, type Ceyrek, type PulDurumu } from './seri';
 // altında çeyreğin ayları ve yılı. Yatay ekranda çeyrekler yan yana dizilir. Pullar yazısız.
 // Bu oyunda pul takvimle değil toplam kazanımla gelir (belge 0.19, 1 Aralık 2026): sıradaki pul
 // "kazanılmadı", ondan sonrakiler kilitli; üstte sıradaki pulun eşiği ve ilerlemesi (`ilerleme`).
+// Yeni kazanılan pul burada ilk kez görünüyorsa açılışı bir kez oynar (acilis.ts).
 
 export interface PulYazilari {
   yil: (yil: number) => string; // bölüm başlığı
@@ -44,9 +45,9 @@ export function KoleksiyonSayfasi({ kazanilanAylar, siradaki, ilkAy, ilerleme, y
                 <figure key={c.anahtar} className="pul-ceyrek">
                   <div className="pul-seri">
                     {c.aylar.map((a) => (
-                      <Pul key={a.anahtar} anahtar={a.anahtar} durum={a.durum} etiket={yazilar.ayEtiketi(a.yil, a.ay, a.durum)} />
+                      <Pul key={a.anahtar} anahtar={a.anahtar} durum={a.durum} acilabilir etiket={yazilar.ayEtiketi(a.yil, a.ay, a.durum)} />
                     ))}
-                    <Pul anahtar={c.anahtar} durum={c.buyuk} buyuk etiket={yazilar.buyukEtiketi(c.yil, c.ceyrek, c.buyuk)} />
+                    <Pul anahtar={c.anahtar} durum={c.buyuk} buyuk acilabilir etiket={yazilar.buyukEtiketi(c.yil, c.ceyrek, c.buyuk)} />
                   </div>
                   <figcaption>{yazilar.ceyrek(c.yil, ilk, son)}</figcaption>
                 </figure>

@@ -5,7 +5,10 @@ uygulaması. Ortak standart: Kems Ajans deposunda `docs/pul-koleksiyonu.md`. Kar
 `src/pul/` klasöründen kopyalandı (1 Aralık 2026); belge 0.19.
 
 - `seri.ts`: 3+1 hesabı. Girdi: kazanılan aylar (`"YYYY-AA"` listesi) ve kilit sınırı (bu oyunda sıradaki pulun ayı). Saf; ekrana dokunmaz.
-- `Pul.tsx`: pul çerçevesi (tırtıklı kenar, krem zemin, lacivert ince çizgi) ve büyük pul (çift çerçeve).
+- `Pul.tsx`: pul çerçevesi (tırtıklı kenar, krem zemin, lacivert ince çizgi) ve büyük pul (çift çerçeve). Soluk pulda
+  kenar tam, resim siluet; açılışta soluk hâlin üstünde renkli hâl belirir.
+- `acilis.ts`: pulun açılışı (1 Aralık 2026). Yeni kazanılan pul Galeri → Pullar'da ilk görünüşünde bir kez açılır;
+  gösterilenler bu cihazda (`dondurmaci-kizlar-pul-acilislari`). Kart oyunundakinin kopyası, yalnız kaydın adı farklı.
 - `KoleksiyonSayfasi.tsx`: koleksiyon sayfası. Yazıları oyun verir (`yazilar`, `src/arayuz/PulEkrani.tsx`).
 - `pullar.ts`: görsel kaydı (boş; onaylı pul yok) ve koleksiyonun ilk ayı (`PUL_BASLANGIC`, 2027-01).
   Onaylı pul gelince tek satır: `'2027-01': 'pullar/2027-01.webp'` (görsel `public/pullar/`).
