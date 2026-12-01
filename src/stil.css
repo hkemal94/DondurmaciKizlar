@@ -571,6 +571,21 @@ body,
   gap: 6px;
   font-variant-numeric: tabular-nums;
 }
+.gun-sonu-satir.yeni-pul-satiri {
+  background: var(--sari);
+  border-radius: 8px;
+  border-bottom: none;
+  padding: 3px 8px;
+}
+.yeni-pul {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--mor-koyu);
+  cursor: pointer;
+}
 .gun-sonu .yildiz {
   color: rgba(78, 36, 112, 0.2);
 }

@@ -711,5 +711,10 @@
   "gunSonu.araba": "Ice cream cart ({sayi} sales)",
   "yenilik.pullar": "New tab in the Gallery: Stamps (stamp collection)",
   "yenilik.yeniModeller": "Benches, lanterns and flowers in front of the shop; new potted plants; new in Decoration: café corner (armchair, side table, floor lamp)",
-  "yenilik.seyyarAraba": "Ice cream cart: buy it in Decoration and place it outside; pick \"Ice cream cart\" in the morning and your helpers run the shop while time runs faster"
+  "yenilik.seyyarAraba": "Ice cream cart: buy it in Decoration and place it outside; pick \"Ice cream cart\" in the morning and your helpers run the shop while time runs faster",
+  "gunSonu.yeniPul": "New stamp!",
+  "gunSonu.yeniPulSayili": "New stamps! ({sayi})",
+  "gunSonu.pullaraBak": "Stamps ›",
+  "haber.yeniPul": "New stamp! Gallery → Stamps",
+  "haber.yeniPulSayili": "New stamps! ({sayi}) · Gallery → Stamps"
 }
