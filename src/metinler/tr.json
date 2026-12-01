@@ -523,7 +523,7 @@
   "yorum.altin": "Altın sarı waffle",
   "yorum.pisme": "Waffle tam pişmemişti",
   "yorum.baslik": "Bugünün yorumları",
-  "yorum.yerTutucu": "[YER TUTUCU] yorum cümlesi",
+  "yorum.yerTutucu": "",
   "yorum.yok": "Bugün yorum yok",
   "hedef.baslik": "Günlük hedefler",
   "hedef.musteri": "{hedef} müşteri",
