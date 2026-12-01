@@ -1,6 +1,7 @@
 // Giriş ekranındaki "Yenilikler" (belge 0.14): son eklenenler, en yenisi başta.
 // Yazılar çeviri dosyasında (yenilik.<anahtar>). Yeni bir şey eklenince başa yazılır.
 export const YENILIKLER: { tarih: string; anahtar: string }[] = [
+  { tarih: '01.12', anahtar: 'pullar' },
   { tarih: '30.11', anahtar: 'yeniModeller' },
   { tarih: '04.11', anahtar: 'seyyarAraba' },
   { tarih: '16.10', anahtar: 'yipranma' },

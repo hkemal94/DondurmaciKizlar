@@ -590,7 +590,8 @@ Dışarıdaki eşyalar konduktan ya da boyandıktan 5 gün sonra güneşte yava�
   - Geçen ayın görevi **sonradan bitirilebilir**, minigolfteki gibi: yeni ay başlayınca eski görev kapanmaz, kaldığı yerden sürer ve yeni ayın göreviyle birlikte ilerler; bitince o ayın pulu gelir.
 - **Mevcut ödüller pulla birlikte durur, pula dönüşmez** (Kemal, 15 Kasım 2026): seviye ödülleri ve hediye eşya olduğu gibi kalır.
 - Ayrıntı: Kems-Ajans deposunda `docs/pul-koleksiyonu.md`. Kod yapısı kart oyunundaki `src/pul/` klasörü örnek alınarak kurulacak.
-- Henüz kod yok; bu yalnız karar kaydı.
+- **Pul koleksiyonu ekranı oyunda** (1 Aralık 2026, öneri; `ajans/pul-koleksiyonu`): Galeri'de üçüncü sekme **Pullar** (Galeri açılış ekranından ve mola menüsünden açılır). Koleksiyon **Ocak 2027**'den başlar (Kems Ajans `kkm/pullar.json`); o güne kadar üstte "henüz başlamadı" yazar, 2027'nin pulları kilitli görünür. Her yıl bir kutu (yeniden eskiye), çeyrekler ikişer ikişer: üç aylık pul ve yanında büyük pul, altında çeyreğin ayları ve yılı. Kazanılan pul dolu yer tutucu çerçeve (onaylı pul görseli yok; `src/pul/pullar.ts` boş, görsel gelince tek satır), kazanılmayan soluk, gelecek ay kilitli; üstte kaç aylık ve büyük pul kazanıldığı. Kod kart oyunundaki `src/pul/` yapısıyla aynı. **Kazanma kuralı DENEME** (Kemal onaylamadı): ayın görevi kodda olmadığı için şimdilik oyun o takvim ayında açılınca o ayın pulu gelir (`src/pul/kazanma.ts`, `src/Uygulama.tsx`); pul bu cihazda saklanır, "Yeni oyun" silmez. Ayın görevi gelince yalnız çağrılan yer değişir. Soru 7. bölümde.
+- Ayın görevi henüz kodda yok (yol haritası 12).
 
 ### 0.20 Eşya taşıma telefonda (16 Kasım 2026; Kemal onayladı, Kems Ajans)
 
@@ -791,6 +792,7 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 | ~~Pul koleksiyonu (0.19): bu oyunda bir ayın pulu nasıl kazanılır?~~ | Cevaplandı (Kemal, 15 Kasım): o ayın görevi bitince; her ay tek büyük görev |
 | ~~Pul koleksiyonu (0.19): ayın büyük görevi ne olsun?~~ | Cevaplandı (Kemal, 16 Kasım): her ay farklı, sırayla: günlük hedef tut → MÜKEMMEL top yap → 5 yıldızlı yorum al, sonra başa (0.19) |
 | ~~Pul koleksiyonu (0.19): mevcut seviye ödülleri ve hediye eşya pulla birlikte mi durur, pula mı dönüşür?~~ | Cevaplandı (Kemal, 15 Kasım): pulla birlikte durur, pula dönüşmez |
+| Pul koleksiyonu (0.19, 1 Aralık 2026): ayın görevi kodlanana kadar pul nasıl gelsin? | Açık. Şimdilik DENEME: oyun o ay açılınca o ayın pulu gelir. Seçenekler: (a, önerilen) görev gelene kadar DENEME kalsın, görev gelince pul görevle gelir; (b) pul hiç gelmesin, ekran yalnız boş çerçeveleri göstersin; (c) başka bir geçici kural [Kemal] |
 | ~~Eşya taşıma (0.20): eline aldığın eşyayla "Bitti"ye basınca~~ | ~~Açık~~ → Kemal 16 Kasım: eski yerine dönsün (0.20, 2. tur) |
 | ~~Eşya taşıma (0.20): konmuş eşyayı yerinde çevirmek~~ | ~~Açık~~ → Kemal 16 Kasım: eşyaya dokununca üstünde küçük düğmeler: Çevir, Depoya kaldır (0.20, 2. tur) |
 | ~~Eşya taşıma (0.20): depodan yeni eşya koyarken~~ | ~~Açık~~ → Kemal 16 Kasım: dokununca soluk önizleme, onaylayınca konsun (0.20, 2. tur) |
@@ -856,8 +858,9 @@ Uygulamada **olan**:
 | Hafif stok (0.13, yol haritası 9c) | Bitti (#49) |
 | İçecekler: tek istasyon, 15 içecek (0.13, yol haritası 9d) | Bitti (#57) |
 | Seyyar araba, ilk parça (0.18) | Bitti (#69, 5 Kasım 2026). Dekorasyon gibi alınır ve dışarı konur; sabah "Seyyar araba" seçilince dükkânı yardımcılar işletir, saat hızlı akar, araba az çeşitle kendi satar; gün sonunda dükkân / araba ayrımı. Sayılar [Kemal] deneme değeri |
+| Pul koleksiyonu ekranı (0.19) | Öneri PR'ı (1 Aralık 2026, `ajans/pul-koleksiyonu`). Galeri → Pullar; kazanma DENEME (oyun o ay açılınca); görsel yok, dolu yer tutucu çerçeve |
 | CC0 paketlerden yeni süsler (0.23) | Öneri PR'ı (30 Kasım 2026, `ajans/3b-paketler-cc0`). Dükkânın önünde kumda bank, fener, çalı ve çiçek; saksı yeni model; Dekorasyon'da kafe köşesi (fiyatı [Kemal] deneme değeri). Ağaçlar değişmedi (Nature Kit indirilemedi) |
 
 Uygulamada **olmayan** ama belgede geçenler: 0.12'den kalan işler (sıra
 `docs/yol-haritasi.md`'de), Kemal'in müziği (şimdilik kodla geçici ezgi),
-pul ve ayın görevi (0.19), seyyar arabanın ikinci parçası (0.18).
+ayın görevi (0.19; pul ekranı var, kazanma DENEME), seyyar arabanın ikinci parçası (0.18).
