@@ -764,7 +764,7 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 | Para modelinin ayrıntıları | Makyaj paketleri satılabilir (14 Ekim); gerisi açık |
 | Çalışanın, yardımcıların, mekânların adları | Kemal'in |
 | Müşteri yorum cümleleri, hikâye kırıntıları | Kemal'in; o zamana kadar [YER TUTUCU] |
-| Boş çerçeve resimleri | ~~Açık~~ → Kemal 16 Kasım: Boş çerçeve eşyası boş kalır; iki tablo dondurma ve deniz resimlerini gösterir (#73) |
+| Boş çerçeve resimleri | ~~Açık~~ → Kemal 16 Kasım: Boş çerçeve eşyası boş kalır; iki tablo dondurma ve deniz resimlerini gösterir (#73). Kemal 30 Kasım: eşyanın adı sade "Boş çerçeve" (yer tutucu işareti kalktı) |
 | Festival / bayram günleri, adları ve özel çeşitleri | Sonra; Kemal'in |
 | Ayar panelinin oyuna yazma yolu | ~~Açık~~ → **GitHub anahtarı** (Kemal, 15 Ekim): KKM → Oyun → Ayarlar'da "Oyuna gönder" oyunun deposunda PR açar; anahtar yalnız o tarayıcıda durur |
 | Exp sisteminin sayıları | ~~Açık~~ → tablo sunuldu, Kemal "Başla" dedi (15 Ekim); bölüm 0.12 exp tablosu. KKM → Ayarlar'dan değişir |

@@ -1044,7 +1044,7 @@
           "birim": "jeton"
         },
         "tabloBos": {
-          "ad": "Boş çerçeve [YER TUTUCU]",
+          "ad": "Boş çerçeve",
           "deger": 60,
           "birim": "jeton"
         },
@@ -1591,7 +1591,7 @@
           "birim": "dükkân seviyesi"
         },
         "esya.tabloBos": {
-          "ad": "Boş çerçeve [YER TUTUCU]",
+          "ad": "Boş çerçeve",
           "deger": 1,
           "birim": "dükkân seviyesi"
         },
