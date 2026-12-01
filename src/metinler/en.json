@@ -523,7 +523,7 @@
   "yorum.altin": "Golden waffle",
   "yorum.pisme": "Waffle wasn't baked right",
   "yorum.baslik": "Today's reviews",
-  "yorum.yerTutucu": "[PLACEHOLDER] review sentence",
+  "yorum.yerTutucu": "",
   "yorum.yok": "No reviews today",
   "hedef.baslik": "Daily goals",
   "hedef.musteri": "{hedef} customers",

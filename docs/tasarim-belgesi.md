@@ -823,7 +823,7 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 | Mevsim / kış dönemi ne zaman | İlk sürümden sonra (21 Ekim, 0.16) |
 | Para modelinin ayrıntıları | Makyaj paketleri satılabilir (14 Ekim); gerisi açık |
 | Çalışanın, yardımcıların, mekânların adları | Kemal'in |
-| Müşteri yorum cümleleri, hikâye kırıntıları | Kemal'in; o zamana kadar [YER TUTUCU] |
+| Müşteri yorum cümleleri, hikâye kırıntıları | Kemal'in; o zamana kadar ekranda boş (1 Aralık 2026: yorumda yalnız yıldız ve kısa neden görünür; aday cümleler Kemal'e soru) |
 | Boş çerçeve resimleri | ~~Açık~~ → Kemal 16 Kasım: Boş çerçeve eşyası boş kalır; iki tablo dondurma ve deniz resimlerini gösterir (#73). Kemal 30 Kasım: eşyanın adı sade "Boş çerçeve" (yer tutucu işareti kalktı) |
 | Festival / bayram günleri, adları ve özel çeşitleri | Sonra; Kemal'in |
 | Ayar panelinin oyuna yazma yolu | ~~Açık~~ → **GitHub anahtarı** (Kemal, 15 Ekim): KKM → Oyun → Ayarlar'da "Oyuna gönder" oyunun deposunda PR açar; anahtar yalnız o tarayıcıda durur |

@@ -62,6 +62,7 @@ export function GunSonuYorumlari() {
   const { yorumlar } = useDurum();
   const sirali = [...yorumlar].sort((a, b) => b.yildiz - a.yildiz);
   const secilen: Yorum[] = sirali.length <= 4 ? sirali : [...sirali.slice(0, 2), ...sirali.slice(-2)];
+  const yorumCumlesi = m('yorum.yerTutucu');
   return (
     <div className="gun-sonu-kutu">
       <div className="gun-yeni-baslik">{m('yorum.baslik')}</div>
@@ -74,7 +75,8 @@ export function GunSonuYorumlari() {
               <span className="yorum-yuz" style={{ background: YUZ_RENKLERI[y.gorunum % YUZ_RENKLERI.length] }} aria-hidden />
               <span className="yorum-govde">
                 <span className="yorum-yildiz">{yildizYazisi(y.yildiz)}</span> {m(`yorum.${y.neden}` as MetinAnahtari)}
-                <span className="yorum-cumle">{m('yorum.yerTutucu')}</span>
+                {/* Yorum cümlesi kurgu, Kemal'in (CLAUDE.md). Cümleler gelene kadar boş: ekranda yalnız yıldız ve neden görünür. */}
+                {yorumCumlesi && <span className="yorum-cumle">{yorumCumlesi}</span>}
               </span>
             </li>
           ))}
