@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { kayitYuvasi } from '../oyun/durum';
 import { fotolar, fotoSil, galeriDegisince, type Foto, type FotoTuru } from '../oyun/galeri';
 import { m, yerel } from '../metinler';
+import { PulEkrani } from './PulEkrani';
 
-// Galeri (belge 0.12, 5. adım): iki sekme. "Fotoğraflarım" dükkânı gezerken
+// Galeri (belge 0.12, 5. adım): "Fotoğraflarım" dükkânı gezerken
 // çekilenler, "Albüm" ayda bir kendiliğinden çekilen dükkân fotoğrafları.
+// Üçüncü sekme "Pullar" (belge 0.19, 1 Aralık 2026): pul koleksiyonu.
 // Fotoğrafa dokununca büyür; oradan indirilir ya da silinir.
 export function Galeri({ kapat }: { kapat: () => void }) {
-  const [sekme, setSekme] = useState<FotoTuru>('gezme');
+  const [sekme, setSekme] = useState<FotoTuru | 'pul'>('gezme');
   const [liste, setListe] = useState<Foto[] | null>(null);
   const [secili, setSecili] = useState<Foto | null>(null);
   const [siliyor, setSiliyor] = useState(false);
@@ -75,13 +77,15 @@ export function Galeri({ kapat }: { kapat: () => void }) {
       <div className="gun-sonu galeri" role="dialog" aria-labelledby="galeri-baslik">
         <h2 id="galeri-baslik">{m('galeri.baslik')}</h2>
         <div className="gel-sekmeler">
-          {(['gezme', 'album'] as const).map((t) => (
+          {(['gezme', 'album', 'pul'] as const).map((t) => (
             <button key={t} className={sekme === t ? 'secili' : ''} onClick={() => setSekme(t)}>
-              {m(t === 'gezme' ? 'galeri.fotolar' : 'galeri.album')}
+              {m(t === 'gezme' ? 'galeri.fotolar' : t === 'album' ? 'galeri.album' : 'galeri.pullar')}
             </button>
           ))}
         </div>
-        {liste && gosterilen.length === 0 ? (
+        {sekme === 'pul' ? (
+          <PulEkrani />
+        ) : liste && gosterilen.length === 0 ? (
           <p className="gel-not galeri-bos">{m(sekme === 'gezme' ? 'galeri.bos' : 'galeri.albumBos')}</p>
         ) : (
           <div className="galeri-izgara">

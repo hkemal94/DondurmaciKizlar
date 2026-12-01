@@ -2340,6 +2340,50 @@ a.dugme {
   padding: 18px 8px;
 }
 
+/* Pul koleksiyonu (src/pul; belge 0.19, 1 Aralık 2026). Kart oyunundaki pul dili: krem zemin, lacivert
+   ince çizgi, tırtıklı kenar; yıl kutusu oyunun koyu morunda. Kazanılan pul dolu, kazanılmayan soluk,
+   gelecek ay çok soluk ve kilitli. Yatay ekranda çeyrekler yan yana. */
+.pul-koleksiyonu {
+  --pul-cizgi: #0e1c4f;
+  align-self: stretch;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pul { display: block; flex: none; width: 32px; height: auto; overflow: visible; }
+.pul.buyuk { width: 42px; }
+.pul-zemin { fill: var(--krem); }
+.pul-ic { fill: rgba(255, 201, 40, 0.3); }
+.pul-cizgi { fill: none; stroke: var(--pul-cizgi); stroke-width: 0.7; }
+.pul-sus { fill: var(--pul-cizgi); }
+.pul.kazanildi { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
+.pul.eksik .pul-zemin { fill: rgba(251, 241, 227, 0.28); }
+.pul.eksik .pul-cizgi { stroke: rgba(251, 241, 227, 0.45); }
+.pul.eksik .pul-sus { fill: rgba(251, 241, 227, 0.45); }
+.pul.gelecek .pul-zemin { fill: rgba(251, 241, 227, 0.09); }
+.pul.gelecek .pul-cizgi { stroke: rgba(251, 241, 227, 0.22); }
+.pul.gelecek .pul-sus { fill: rgba(251, 241, 227, 0.22); }
+.pul-kilit { fill: none; stroke: rgba(251, 241, 227, 0.45); stroke-width: 0.9; }
+.pul-sayac { margin: 0; font-size: 13px; font-weight: 600; text-align: center; }
+.pul-yil {
+  background: var(--mor-koyu);
+  color: var(--krem);
+  border-radius: 12px;
+  padding: 6px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pul-yil h3 { margin: 0; font-size: 12px; font-weight: 600; opacity: 0.7; letter-spacing: 0.04em; }
+.pul-ceyrekler { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 8px; }
+.pul-ceyrek { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.pul-seri { display: flex; align-items: center; gap: 4px; }
+.pul-seri .pul.buyuk { margin-left: 3px; }
+.pul-ceyrek figcaption { font-size: 10px; opacity: 0.75; white-space: nowrap; }
+.pul-not { margin: 0; font-size: 11px; opacity: 0.7; text-align: center; }
+
 /* Deneyim ve seviyeler (belge 0.12, 8. adım) */
 .seviye-rozet-kap {
   position: relative;
