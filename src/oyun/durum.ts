@@ -1040,7 +1040,7 @@ export function servisEt() {
         puanlar: [...durum.gunluk.puanlar, puan],
         besYildiz: durum.gunluk.besYildiz + (puan >= 4.5 ? 1 : 0),
       },
-      yorumlar: [...durum.yorumlar, { yildiz: puan, neden: dondurmaNedeni(butunToplar.map((t) => t.sonuc), pahalilik), gorunum: musteri.gorunum }],
+      yorumlar: [...durum.yorumlar, { yildiz: puan, neden: dondurmaNedeni(butunToplar.map((t) => t.sonuc), pahalilik, puan), gorunum: musteri.gorunum }],
       musteriler: durum.musteriler.map((m) => (m.id === id ? { ...m, hal: 'gidiyor', mutlu: true } : m)),
       egitimGoruldu: egitimEkle('ilkSiparis'),
     });
@@ -3556,7 +3556,10 @@ function hedefKontrol() {
 }
 
 // Dondurmanın yorumu: oyunun verisinden tek bir neden
-function dondurmaNedeni(sonuclar: Sonuc[], pahalilik: number): YorumNedeni {
+// Ekranda 5 yıldız görünen yorumda "top küçük", "top büyük", "biraz pahalı" gelmez;
+// yerine olumlu neden gelir (Kemal, 1 Aralık 2026)
+function dondurmaNedeni(sonuclar: Sonuc[], pahalilik: number, puan: number): YorumNedeni {
+  if (Math.round(puan) >= 5) return sonuclar.every((x) => x === 'mukemmel') ? 'mukemmel' : 'iyi';
   if (pahalilik > 0.3) return 'pahali';
   if (sonuclar.every((x) => x === 'mukemmel')) return 'mukemmel';
   if (sonuclar.includes('kucuk')) return 'kucuk';
