@@ -121,6 +121,7 @@ import {
 import { DENEME_KAYDI } from './denemeDukkani';
 import { toplamaEkle } from './toplamlar';
 import { pullariKontrolEt } from '../pul/kazanma';
+import { bekleyenPulDuyurusu, pulDuyurusuEkle, pulDuyurusuGosterildi } from '../pul/duyuru';
 import { AYAR } from './ayarlar';
 import { anlikHava, havaGelisCarpani, havaIcecekCarpani, havaPlaniOku, havaPlaniUret, type HavaPlani } from './hava';
 import { BASLANGIC_URUNLERI, TEZGAH_URUNLERI, dizilisiOku, varsayilanDizilis, yuvaSayisi } from './tezgahUrunleri';
@@ -1209,7 +1210,9 @@ export function zamanIlerlet(gecenMs: number) {
     if (!denemedeMi()) {
       const g = durum.gunluk;
       const yeni = pullariKontrolEt(toplamaEkle({ musteri: g.musteri, mukemmel: g.mukemmel, besYildiz: g.besYildiz, hedef: durum.hedefler.filter((h) => h.tamam).length }));
-      if (yeni.length) guncelle({ gunluk: { ...durum.gunluk, yeniPul: yeni.length } });
+      // Duyuru bekletilir (0.19a): oyun gün sonunda kapanırsa ertesi açılışta kayan yazıda çıkar;
+      // önceki günlerden gösterilmemiş pul varsa satır toplam sayıyı yazar
+      if (yeni.length) guncelle({ gunluk: { ...durum.gunluk, yeniPul: pulDuyurusuEkle(yeni.length) } });
     }
   }
 }
@@ -1283,7 +1286,6 @@ export function gunSonunuKapat() {
   birikenMs = 0;
   // Yeni pul (belge 0.19; Kemal, 1 Aralık 2026): pul gün sonunda işlenir; gün sonu ekranı haber
   // şeridini örttüğü için duyuru şeridin ilk göründüğü yerde, ertesi sabah gelir ve iki kez geçer
-  const yeniPul = durum.gunluk.yeniPul ?? 0;
   const dunkuSatislar = durum.satislar;
   guncelle({
     dunkuSatislar,
@@ -1307,8 +1309,31 @@ export function gunSonunuKapat() {
     susleme: [],
     tepsi: [],
   });
-  if (yeniPul > 0) haberVer(yeniPul > 1 ? 'haber.yeniPulSayili' : 'haber.yeniPul', { sayi: yeniPul }, 2);
+  pulDuyurusunuVer();
   kaydet();
+}
+
+// Bekleyen "Yeni pul!" duyurusu (belge 0.19a): cihazda saklanan gösterilmemiş pul sayısı kayan yazıya
+// konur; şeritte zaten varsa ikinci kez konmaz. Deneme dükkânında duyurulmaz (pul orada kazanılmaz).
+const PUL_HABERI = /^haber\.yeniPul/;
+function pulDuyurusunuVer() {
+  if (denemedeMi()) {
+    // Asıl dükkândan şeritte kalmış duyuru deneme dükkânında geçmez; bekleyen kayıtta durur
+    if (durum.haberler.some((h) => PUL_HABERI.test(h.anahtar))) guncelle({ haberler: durum.haberler.filter((h) => !PUL_HABERI.test(h.anahtar)) });
+    return;
+  }
+  if (durum.haberler.some((h) => PUL_HABERI.test(h.anahtar))) return;
+  const sayi = bekleyenPulDuyurusu();
+  if (sayi > 0) haberVer(sayi > 1 ? 'haber.yeniPulSayili' : 'haber.yeniPul', { sayi }, 2);
+}
+
+// Öncelikli haberin geçişleri bitti (HaberSeridi): şeritten çıkar; yeni pul duyurusuysa
+// bekleyen kayıttan düşülür, bir daha çıkmaz
+export function oncelikliHaberBitti(zaman: number) {
+  const h = durum.haberler.find((x) => x.zaman === zaman && x.gecis);
+  if (!h) return;
+  guncelle({ haberler: durum.haberler.filter((x) => x !== h) });
+  if (PUL_HABERI.test(h.anahtar) && !denemedeMi()) pulDuyurusuGosterildi(Number(h.degerler?.sayi) || 1);
 }
 
 // Güne başla: makine istasyonu ya da yardımcı varsa önce istasyon seçilir (belge 0.5)
@@ -2845,6 +2870,8 @@ export function kaydiYukle() {
       guncelle({ gunSonu: true, satislar: Array.isArray(k.satislar) ? k.satislar.map((x) => (typeof x === 'number' ? x : 0)) : [] });
       gunSonunuKapat();
     }
+    // Önceki açılışta duyurusu bitmemiş pul varsa kayan yazıda çıkar (belge 0.19a)
+    pulDuyurusunuVer();
   } catch {
     // Bozuk ya da okunamayan kayıt: baştan başlanır.
   }

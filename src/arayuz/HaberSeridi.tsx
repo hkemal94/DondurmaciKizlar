@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useDurum } from '../oyun/durum';
+import { oncelikliHaberBitti, useDurum } from '../oyun/durum';
 import { m, type MetinAnahtari } from '../metinler';
 
 // Haber şeridi (belge 0.8; Kemal, 14 Ekim gece): üstte saat ile jeton
@@ -18,11 +18,16 @@ export function HaberSeridi({ ipucu }: { ipucu: string | null }) {
   const enYeni = haberler.find((h) => !h.gecis);
   const oncelikliMetin = oncelikli ? m(oncelikli.anahtar as MetinAnahtari, oncelikli.degerler) : '';
   const oncelikliSure = Math.max(6, oncelikliMetin.length * HARF_SURESI);
+  // Biten öncelikli haber şeritten ve (yeni pulsa) bekleyen duyuru kaydından düşer (belge 0.19a)
+  const bitir = (zaman: number) => {
+    setBitenOncelikli((b) => (b.includes(zaman) ? b : [...b, zaman]));
+    oncelikliHaberBitti(zaman);
+  };
   // Hareket kapalıysa (erişilebilirlik ayarı) kayma bitmez; süresi dolunca yine kalkar
   useEffect(() => {
     if (!oncelikli) return;
     const zaman = oncelikli.zaman;
-    const z = setTimeout(() => setBitenOncelikli((b) => (b.includes(zaman) ? b : [...b, zaman])), oncelikliSure * (oncelikli.gecis ?? 1) * 1000 + 500);
+    const z = setTimeout(() => bitir(zaman), oncelikliSure * (oncelikli.gecis ?? 1) * 1000 + 500);
     return () => clearTimeout(z);
   }, [oncelikli, oncelikliSure]);
   if (oncelikli) {
@@ -33,7 +38,7 @@ export function HaberSeridi({ ipucu }: { ipucu: string | null }) {
           key={`oncelikli|${oncelikli.zaman}`}
           className="haber-kayan"
           style={{ animationDuration: `${oncelikliSure}s`, animationIterationCount: oncelikli.gecis }}
-          onAnimationEnd={() => setBitenOncelikli((b) => (b.includes(oncelikli.zaman) ? b : [...b, oncelikli.zaman]))}
+          onAnimationEnd={() => bitir(oncelikli.zaman)}
         >
           <span>{metin}</span>
           <span aria-hidden>{metin}</span>

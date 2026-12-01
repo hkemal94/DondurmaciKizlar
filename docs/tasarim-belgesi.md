@@ -588,7 +588,7 @@ Dışarıdaki eşyalar konduktan ya da boyandıktan 5 gün sonra güneşte yava�
 - **Ayın görevi kalktı** (Kemal, 1 Aralık 2026): aylık büyük görev, sayıları ve "geçen ayın görevi" yok; eski DENEME kuralı ("oyun o ay açılınca o ayın pulu") koddan kaldırıldı. Oyun yayınlanmadığı için geçiş kodu yok.
 - **Mevcut ödüller pulla birlikte durur, pula dönüşmez** (Kemal, 15 Kasım 2026): seviye ödülleri ve hediye eşya olduğu gibi kalır.
 - Ayrıntı: Kems-Ajans deposunda `docs/pul-koleksiyonu.md`. Kod yapısı kart oyunundaki `src/pul/` klasörü örnek alınarak kuruldu.
-- **Yeni pul duyurusu** (Kemal, 1 Aralık 2026): o gün pul kazanıldıysa gün sonu ekranında en üstte "Yeni pul!" satırı (birden çoksa sayısıyla, "Yeni pul! (2)"); dokununca Galeri → Pullar açılır. Pul gün sonunda işlendiği ve gün sonu ekranı kayan yazıyı örttüğü için ertesi sabah (sabah menüsünde) üstteki kayan yazıda "Yeni pul! Galeri → Pullar" iki kez geçip kaybolur; bu sırada gelen öbür haberler onu kesmez, sonra sırayla gelir.
+- **Yeni pul duyurusu** (Kemal, 1 Aralık 2026): o gün pul kazanıldıysa gün sonu ekranında en üstte "Yeni pul!" satırı (birden çoksa sayısıyla, "Yeni pul! (2)"); dokununca Galeri → Pullar açılır. Pul gün sonunda işlendiği ve gün sonu ekranı kayan yazıyı örttüğü için ertesi sabah (sabah menüsünde) üstteki kayan yazıda "Yeni pul! Galeri → Pullar" iki kez geçip kaybolur; bu sırada gelen öbür haberler onu kesmez, sonra sırayla gelir. **Duyuru kaybolmaz** (Kemal, 1 Aralık 2026; ayrıntı 0.19a sonu).
 - **Pul koleksiyonu ekranı oyunda** (1 Aralık 2026; #84, toplam kazanım `ajans/toplam-kazanim-pul`): Galeri'de üçüncü sekme **Pullar** (Galeri açılış ekranından ve mola menüsünden açılır). Koleksiyon **Ocak 2027** pulundan başlar (Kems Ajans `kkm/pullar.json`). Üstte kaç aylık ve büyük pul kazanıldığı, altında tek satır ilerleme: "Sıradaki pul: 64 / 100 müşteri". Her yıl bir kutu (yeniden eskiye), çeyrekler ikişer ikişer: üç pul ve yanında büyük pul, altında çeyreğin ayları ve yılı. Kazanılan pul dolu yer tutucu çerçeve (onaylı pul görseli yok; `src/pul/pullar.ts` boş, görsel gelince tek satır), sıradaki soluk, sonrakiler kilitli. Kod kart oyunundaki `src/pul/` yapısıyla aynı; kazanma `src/pul/kazanma.ts`.
 
 ### 0.19a Pul eşiklerinin gerekçesi (Oyun Tasarımcısı önerisi, 1 Aralık 2026)
@@ -628,6 +628,14 @@ sonraki turlarda en yavaş tür (hedef) tempoyu belirler, arada iki pul aynı g�
 gününde gelir; düzenli oyuncu için ilk pul ≈ 2,5–3 haftada, sonrakiler ortalama ≈ 1–1,5 haftada bir (birkaç günle iki
 hafta arası); koleksiyonun ilk yılı (12 aylık pul + 4 büyük pul) ≈ 3 ayda dolar. Eski DENEME sayılarıyla ilk pul 5.
 günde, ilk 4 pul ≈ 2 haftada geliyordu. Gerçek oyunda ölçülünce (web denemesi) sayılar ayar dosyasından düzeltilebilir.
+
+**Duyuru kaybolmaz** (Kemal, 1 Aralık 2026; öneri `ajans/yeni-pul-kalici`). Oyun gün sonu ekranındayken kapanırsa açılış
+yeni günün sabahıyla başlar (0.22), gün sonu ekranı yeniden gösterilmez; bu yüzden duyuru sabah kayan yazıda gelir.
+Gösterilmemiş pul sayısı bu cihazda ayrıca saklanır (`src/pul/duyuru.ts`; yalnız duyuru bekletme kaydı, pul vermez).
+Kayan yazıdaki "Yeni pul!" iki turunu bitirince bu sayı düşülür; tur bitmeden oyun yine kapanırsa bir sonraki açılışta
+duyuru yeniden gelir. Birden çok gün birikirse tek duyuru toplam sayıyla çıkar ("Yeni pul! (2)"); gün sonu satırı da
+birikmiş toplamı yazar. Aynı duyuru şeritte iki kez durmaz. Deneme dükkânında duyuru geçmez, bekleyen sayı asıl dükkânda
+gelir. "Yeni oyun" bekleyen duyuruyu silmez (pul koleksiyonu gibi).
 
 ### 0.20 Eşya taşıma telefonda (16 Kasım 2026; Kemal onayladı, Kems Ajans)
 
@@ -897,7 +905,7 @@ Uygulamada **olan**:
 | Seyyar araba, ilk parça (0.18) | Bitti (#69, 5 Kasım 2026). Dekorasyon gibi alınır ve dışarı konur; sabah "Seyyar araba" seçilince dükkânı yardımcılar işletir, saat hızlı akar, araba az çeşitle kendi satar; gün sonunda dükkân / araba ayrımı. Sayılar [Kemal] deneme değeri |
 | Pul koleksiyonu ekranı (0.19) | Bitti (#84, 1 Aralık 2026). Galeri → Pullar; görsel yok, dolu yer tutucu çerçeve |
 | Pul: toplam kazanım (0.19) | Bitti (#85, 1 Aralık 2026). Toplam sayaçlar gün sonunda işlenir, her eşik sıradaki pulu verir; Pullar'da "Sıradaki pul: X / Y …" |
-| Pul eşikleri ve "Yeni pul!" (0.19, 0.19a) | Öneri PR'ı (1 Aralık 2026, `ajans/pul-esikleri`). Eşikler 1200 / 1200 / 900 / 250 (Oyun Tasarımcısı). Gün sonunda o gün pul geldiyse en üstte sarı "Yeni pul!" satırı (birden çoksa "Yeni pul! (2)"), dokununca Galeri → Pullar açılır, kapatınca gün sonuna dönülür. Ertesi sabah üstteki kayan yazıda "Yeni pul! Galeri → Pullar" iki kez geçip kaybolur (gün sonu ekranı şeridi örttüğü için duyuru şeridin ilk göründüğü yerde, sabah menüsünde gelir; Güne başla ya da yeni haber onu kesmez) |
+| Pul eşikleri ve "Yeni pul!" (0.19, 0.19a) | Öneri PR'ı (1 Aralık 2026, `ajans/pul-esikleri`). Eşikler 1200 / 1200 / 900 / 250 (Oyun Tasarımcısı). Gün sonunda o gün pul geldiyse en üstte sarı "Yeni pul!" satırı (birden çoksa "Yeni pul! (2)"), dokununca Galeri → Pullar açılır, kapatınca gün sonuna dönülür. Ertesi sabah üstteki kayan yazıda "Yeni pul! Galeri → Pullar" iki kez geçip kaybolur (gün sonu ekranı şeridi örttüğü için duyuru şeridin ilk göründüğü yerde, sabah menüsünde gelir; Güne başla ya da yeni haber onu kesmez). Duyuru kaybolmaz: gün sonunda kapanan oyunda ertesi açılışta kayan yazıda gelir, birikirse toplam sayıyla (öneri `ajans/yeni-pul-kalici`) |
 | CC0 paketlerden yeni süsler (0.23) | Öneri PR'ı (30 Kasım 2026, `ajans/3b-paketler-cc0`). Dükkânın önünde kumda bank, fener, çalı ve çiçek; saksı yeni model; Dekorasyon'da kafe köşesi (fiyatı [Kemal] deneme değeri). Ağaçlar değişmedi (Nature Kit indirilemedi) |
 
 Uygulamada **olmayan** ama belgede geçenler: 0.12'den kalan işler (sıra

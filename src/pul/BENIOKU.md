@@ -14,6 +14,8 @@ uygulaması. Ortak standart: Kems Ajans deposunda `docs/pul-koleksiyonu.md`. Kar
   verir (2027-01, 2027-02…). Eşik sayıları `src/oyun/ayarlar.json` → `pul` (hepsi DENEME); n. turda n katı.
   Kazanılan aylar bu cihazda (`dondurmaci-kizlar-pul`). Toplam sayaçlar `src/oyun/toplamlar.ts`
   (`dondurmaci-kizlar-toplam`); ikisini de "Yeni oyun" silmez. Gün sonunda `src/oyun/durum.ts` işler.
+- `duyuru.ts`: gösterilmemiş "Yeni pul!" duyurusunun sayısı (`dondurmaci-kizlar-pul-duyurusu`; belge 0.19a). Gün sonunda
+  eklenir, kayan yazı iki turunu bitirince düşülür; oyun arada kapanırsa duyuru bir sonraki açılışta gelir. Pul vermez.
 - Renkler `src/stil.css`'te, `.pul` ile başlayan kurallarda.
 
 Ekranda: Galeri → **Pullar** sekmesi (açılış ekranından ve mola menüsünden); üstte "Sıradaki pul: X / Y …".
