@@ -35,7 +35,7 @@ Taslakla çelişen yerde bu bölüm geçerli.
 | Karakterler | Küçük hikâye kırıntıları: müşteri konuşmalarından adadaki olaylar sızar |
 | Oyuncu | ~~İsimsiz — oyuncu kendini koyar~~ → 13 Ekim: kişiselleştirilebilir çalışan (aşağıda) |
 | Kanon | Liman Mahallesi, iskelenin yakını. Oyun dükkânın **kuruluş hikâyesi** |
-| Dönem | ~~2000'lerin başı~~ → 4 Kasım 2026: **2020 sonrası** (bölüm 0.17) |
+| Dönem | ~~2000'lerin başı~~ → 4 Kasım 2026: ~~2020 sonrası~~ → 2 Aralık 2026: **2020** (bölüm 0.17) |
 | Mevsim | Kışın tatlıcı / kafe: menü ve görünüm mevsimle değişir. İlk sürümde değil |
 | Para modeli | **Makyaj paketleri satılabilir** (Kemal, 14 Ekim): mevsim paketleri gibi, oyunun görünüşünü değiştiren ürünler ayrıca satılabilir. Ayrıntılar (fiyat, mağaza) sonra |
 | Öncelik | Dondurmacı Kızlar önce; The Imperial (resepsiyon oyunu) bekliyor |
@@ -791,7 +791,7 @@ ayarlanır, dükkân için yeni masa, bitki ve dekorasyon alınır.
 ## 5. Dünya ve kurgu
 
 - **Yer:** Düzada, Liman Mahallesi, iskelenin yakını.
-- **Dönem:** 2020 sonrası — dükkânın açılış yılları (4 Kasım 2026, bölüm 0.17).
+- **Dönem:** 2020 — dükkânın açılış yılı ve sonrası (2 Aralık 2026, Kemal; bölüm 0.17).
 - **Hikâye:** Dükkânın kuruluş hikâyesi: küçük başlar, adanın bilinen
   dükkânına dönüşür.
 - **Oyuncu:** Tezgahın arkasında oyuncunun kişiselleştirdiği bir çalışan (bölüm 0, 13 Ekim); hikâyesi yazılmaz.
