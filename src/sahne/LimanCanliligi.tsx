@@ -2,7 +2,8 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { YURUYUS_Z } from '../oyun/dekorasyon';
-import { durumuOku, havaNe, useDurum } from '../oyun/durum';
+import { durumuOku, havaNe, kisMi, useDurum } from '../oyun/durum';
+import { AYAR } from '../oyun/ayarlar';
 import { useEkranAyari } from '../arayuz/ekranAyari';
 import { HazirModel } from './HazirModel';
 import { InsanKarakter, type Hareket } from './InsanKarakter';
@@ -295,10 +296,13 @@ export function LimanCanliligi() {
       baslangic: (i * 173) % (2 * YOL_SONU),
     }));
   }, [kalabalik]);
-  const gezenler = [0, 4, 7][kalabalik];
   // Giriş ekranında liman daha canlı (belge 0.14): dükkânın önünde kısa
   // yürüyenler ve alçaktan dönen martılar
-  const { acilis } = useDurum();
+  const d = useDurum();
+  const { acilis } = d;
+  // Kışın gezen azalır (belge 0.25), payı ayar dosyasında (DENEME)
+  const kis = !acilis && kisMi(d);
+  const gezenler = Math.round([0, 4, 7][kalabalik] * (kis ? Math.max(0, AYAR.mevsim.kisGezen) / 100 : 1));
   const girisGezenleri = acilis ? [3, 5, 6][kalabalik] : 0;
   return (
     <group>

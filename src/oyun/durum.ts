@@ -125,6 +125,7 @@ import { pullariKontrolEt } from '../pul/kazanma';
 import { bekleyenPulDuyurusu, pulDuyurusuEkle, pulDuyurusuGosterildi } from '../pul/duyuru';
 import { AYAR } from './ayarlar';
 import { anlikHava, arabaHavaCarpani, havaGelisCarpani, havaIcecekCarpani, havaPlaniOku, havaPlaniUret, type HavaPlani } from './hava';
+import { kisaKalanGun, kisiGosterAcik, kisiGosterYaz, mevsimHesapla, mevsimIlkGunu, type Mevsim } from './mevsim';
 import { BASLANGIC_URUNLERI, TEZGAH_URUNLERI, dizilisiOku, varsayilanDizilis, yuvaSayisi } from './tezgahUrunleri';
 import { altlikAnahtari, artir, azalt, birimMaliyet, dondurmaAnahtari, eksik, icecekAnahtari, kapasite, miktar, stokKalemleri, stokuOku, suslemeAnahtari, type Stok } from './stok';
 import { ekranAyariniOku } from '../arayuz/ekranAyari';
@@ -353,6 +354,8 @@ export interface Durum {
   // Hava durumu (belge 0.15): bugünün planı; yarınki gün sonunda belli olur
   havaPlani: HavaPlani;
   yarinHava: HavaPlani | null;
+  // Mevsim takviminin başladığı gün (belge 0.25): yeni oyunda 1, eski kayıtta yüklendiği gün
+  mevsimBasi: number;
   gedikliler: Gedikli[];
   // Seyyar araba (belge 0.18): oyuncu bugün arabada; dükkânı yardımcılar işletir (kaydedilmez)
   arabada: boolean;
@@ -512,6 +515,7 @@ let durum: Durum = {
   acikIcecekler: [...BASLANGIC_ICECEKLERI],
   havaPlani: { sabah: 'gunesli', degisim: null },
   yarinHava: null,
+  mevsimBasi: 1,
   gedikliler: [],
   arabada: false,
   arabaModu: 'elle',
@@ -899,7 +903,7 @@ export function musteriDongusu(simdi: number) {
       ? AYAR.sira.grupAraligi
       : siradaki === 0
         ? 1500
-        : ((en + Math.random() * (enCok - en)) * gelisCarpani()) / (saatYogunlugu() * havaGelisCarpani(havaNe()));
+        : ((en + Math.random() * (enCok - en)) * gelisCarpani()) / (saatYogunlugu() * havaGelisCarpani(havaNe()) * mevsimGelisCarpani());
   if (grupKalan > 0) grupKalan--;
   const siparis = egitim ? { altlik: 'kulah' as const, kuvetler: [durum.vitrin[0]], susleme: [] } : urun === 'dondurma' ? rastgeleSiparis() : rastgeleDondurma(3, false);
   if (!siparis && urun === 'dondurma') {
@@ -1207,9 +1211,52 @@ export function haftaSonuMu(d: Durum = durum) {
   return haftaGunu(d) >= 5;
 }
 
+// ---- Mevsim (belge 0.25; Kemal, 5 Aralık 2026) ----
+// Kış oyunun kendi takviminde gelir (src/oyun/mevsim.ts). Kışın: daha az müşteri, içeride oturan
+// çok, saatler kısa; yağmurlu ve poyrazlı günler çoğalır; sahil toplanır, gezen azalır; seyyar
+// araba depoda. Menü bu parçada değişmez. Sayılar ayar dosyasında (mevsim), DENEME.
+export function mevsimNe(d: Durum = durum, gun = d.gun): Mevsim {
+  return mevsimHesapla(gun, d.mevsimBasi);
+}
+export function kisMi(d: Durum = durum) {
+  return mevsimNe(d) === 'kis';
+}
+// Deneme modunda "Kışı göster" (Ayarlar): gün başlamadıysa bugünün havası mevsime göre yeniden seçilir.
+// Burada kaydedilmez (açılış ekranında kayıt yokken boş kayıt açılmasın); sonraki kayıtta yazılır.
+export function kisiGosterAyarla(ac: boolean) {
+  kisiGosterYaz(ac);
+  guncelle({
+    ...(durum.hazirlik ? { havaPlani: havaPlaniUret(kisMi()), arabada: false } : {}),
+    yarinHava: null,
+  });
+}
+export { kisiGosterAcik };
+
+// Sabah haberleri (belge 0.25): kış gelmeden önce her sabah; kışın ve yazın ilk günü; poyrazlı
+// sabah ara sıra feribot. Şeritte sonradan gelen haber öncekini örttüğü için bunlar yeni pul gibi
+// öncelikli geçer (iki kez, kesilmez); en son eklenen önce geçer. Yazılar yer tutucu (Kemal'in).
+const MEVSIM_HABERI_GECIS = 2;
+function mevsimHaberleri() {
+  if (kisMi() && durum.havaPlani.sabah === 'bulutlu') feribotHaberi();
+  const kalan = kisiGosterAcik() ? null : kisaKalanGun(durum.gun, durum.mevsimBasi);
+  if (kalan !== null && kalan <= AYAR.mevsim.haberGun) haberVer('haber.kisYaklasiyor', { gun: kalan }, MEVSIM_HABERI_GECIS);
+  if (!kisiGosterAcik() && durum.gun !== durum.mevsimBasi && mevsimIlkGunu(durum.gun, durum.mevsimBasi))
+    haberVer(kisMi() ? 'haber.kisBasladi' : 'haber.yazBasladi', undefined, MEVSIM_HABERI_GECIS);
+}
+function feribotHaberi() {
+  if (Math.random() * 100 < AYAR.mevsim.feribotOlasilik) haberVer('haber.feribot', undefined, MEVSIM_HABERI_GECIS);
+}
+
 // O günün açılış ve kapanışı (gece yarısından sonrası 24+ olarak)
 export function calismaSaatleri(d: Durum = durum) {
   const g = AYAR.gun;
+  // Kış saatleri daha kısa (belge 0.25; Kemal, 5 Aralık 2026), DENEME
+  if (kisMi(d)) {
+    const k = AYAR.mevsim;
+    return haftaSonuMu(d)
+      ? { acilis: k.kisHaftaSonuAcilis * 60, kapanis: k.kisHaftaSonuKapanis * 60 }
+      : { acilis: k.kisHaftaIciAcilis * 60, kapanis: k.kisHaftaIciKapanis * 60 };
+  }
   return haftaSonuMu(d)
     ? { acilis: g.haftaSonuAcilis * 60, kapanis: g.haftaSonuKapanis * 60 }
     : { acilis: g.haftaIciAcilis * 60, kapanis: g.haftaIciKapanis * 60 };
@@ -1251,7 +1298,11 @@ export function zamanIlerlet(gecenMs: number) {
       const dakika = Math.min(uzunluk, durum.dakika + adim * ADIM);
       // Hava gün içinde değişti (belge 0.15): kayan yazıda haber
       const dg = durum.havaPlani.degisim;
-      if (dg && durum.dakika < dg.dakika && dakika >= dg.dakika) haberVer(`haber.hava.${dg.hava}`);
+      if (dg && durum.dakika < dg.dakika && dakika >= dg.dakika) {
+        haberVer(`haber.hava.${dg.hava}`);
+        // Kışın gün içinde poyraz çıkarsa feribot haberi de gelebilir (belge 0.25)
+        if (dg.hava === 'bulutlu' && kisMi()) feribotHaberi();
+      }
       const onceki = durum.dakika;
       guncelle({ dakika, acik: dakika < uzunluk });
       if (durum.arabada && durum.arabaModu === 'kendi') arabaSatislari(onceki, dakika);
@@ -1291,7 +1342,7 @@ export function zamanIlerlet(gecenMs: number) {
     // her yardımcıya ek ücret; para yine 0'ın altına inmez
     const mesaiSaati = Math.ceil(Math.max(0, durum.dakika - gunUzunlugu()) / 60);
     const mesai = Math.min(durum.para - yevmiye, mesaiSaati * durum.yardimcilar.length * AYAR.yardimci.mesaiSaatlik);
-    guncelle({ gunSonu: true, para: durum.para - yevmiye - mesai, gunluk: { ...durum.gunluk, yevmiye, mesai, mesaiSaati }, yarinHava: durum.yarinHava ?? havaPlaniUret() });
+    guncelle({ gunSonu: true, para: durum.para - yevmiye - mesai, gunluk: { ...durum.gunluk, yevmiye, mesai, mesaiSaati }, yarinHava: durum.yarinHava ?? havaPlaniUret(mevsimNe(durum, durum.gun + 1) === 'kis') });
     kaydet();
     // Pul (belge 0.19, 1 Aralık 2026): günün sayıları toplam sayaçlara eklenir, geçilen eşik
     // sıradaki pulu verir. Deneme dükkânının günleri sayılmaz.
@@ -1322,8 +1373,9 @@ export function arabaYerinde(d: Durum = durum) {
   return d.yerlesim.find((y) => y.esya === ARABA) ?? null;
 }
 // Arabaya geçmek için: araba yere konmuş ve dükkânı işletecek en az bir yardımcı var
+// Kışın araba depoda (belge 0.25; Kemal, 5 Aralık 2026): kart kapalı görünür, yaz gelince açılır
 export function arabaSecilebilir(d: Durum = durum) {
-  return !!arabaYerinde(d) && d.yardimcilar.length > 0;
+  return !!arabaYerinde(d) && d.yardimcilar.length > 0 && !kisMi(d);
 }
 // Bugün oyuncu arabada kendi eliyle mi satıyor (belge 0.18b)
 export function arabaElleMi(d: Durum = durum) {
@@ -1424,7 +1476,7 @@ export function gunSonunuKapat() {
     ...(durum.otomatikVitrin ? { vitrin: otomatikVitrin(dunkuSatislar) } : {}),
     gun: durum.gun + 1,
     dakika: 0,
-    havaPlani: durum.yarinHava ?? havaPlaniUret(),
+    havaPlani: durum.yarinHava ?? havaPlaniUret(mevsimNe(durum, durum.gun + 1) === 'kis'),
     yarinHava: null,
     acik: true,
     gunSonu: false,
@@ -1441,6 +1493,7 @@ export function gunSonunuKapat() {
     tepsi: [],
   });
   pulDuyurusunuVer();
+  mevsimHaberleri();
   kaydet();
 }
 
@@ -1487,7 +1540,9 @@ export function havaNe(d: Durum = durum) {
 
 // gecis: verilirse haber önce ve tek başına bu kadar kez geçer, sonradan gelen haber onu kesmez (yeni pul, 0.19)
 export function haberVer(anahtar: string, degerler?: Haber['degerler'], gecis?: number) {
-  guncelle({ haberler: [{ anahtar, degerler, zaman: performance.now(), ...(gecis ? { gecis } : {}) }, ...durum.haberler].slice(0, EN_COK_HABER) });
+  // Aynı anda verilen haberlerin zamanı ayrı olsun (öncelikli haberler zamanla tanınır; mevsim haberleri, 0.25)
+  const zaman = Math.max(performance.now(), ...durum.haberler.map((h) => h.zaman + 0.01));
+  guncelle({ haberler: [{ anahtar, degerler, zaman, ...(gecis ? { gecis } : {}) }, ...durum.haberler].slice(0, EN_COK_HABER) });
 }
 
 function gunuBaslat() {
@@ -1637,6 +1692,11 @@ export function fiyatlariKaydet() {
 
 // Hafta sonu daha kalabalık (Kemal, 13 Ekim): müşteriler daha sık gelir
 const HAFTA_SONU_CARPANI = AYAR.gun.haftaSonuCarpani;
+
+// Kışın daha az müşteri (belge 0.25), DENEME: büyük = daha sık
+function mevsimGelisCarpani() {
+  return kisMi() ? Math.max(0.05, AYAR.mevsim.kisGelis / 100) : 1;
+}
 
 function gelisCarpani() {
   const haftaSonu = haftaSonuMu() ? HAFTA_SONU_CARPANI : 1;
@@ -2881,6 +2941,7 @@ interface Kayit {
   acikIcecekler?: string[];
   havaPlani?: HavaPlani;
   yarinHava?: HavaPlani | null;
+  mevsimBasi?: number;
   gedikliler?: Gedikli[];
   arabaModu?: ArabaModu;
   arabaSecimi?: number[];
@@ -2939,6 +3000,7 @@ function kaydet() {
     acikIcecekler: durum.acikIcecekler,
     havaPlani: durum.havaPlani,
     yarinHava: durum.yarinHava,
+    mevsimBasi: durum.mevsimBasi,
     gedikliler: durum.gedikliler,
     arabaModu: durum.arabaModu,
     arabaSecimi: durum.arabaSecimi,
@@ -3006,6 +3068,8 @@ export function kaydiYukle() {
       oyuncuAdi: typeof k.oyuncuAdi === 'string' ? k.oyuncuAdi.slice(0, OYUNCU_ADI_EN_UZUN) : '',
       havaPlani: havaPlaniOku(k.havaPlani) ?? { sabah: 'gunesli', degisim: null },
       yarinHava: havaPlaniOku(k.yarinHava),
+      // Mevsim (belge 0.25): eski kayıtta yok; takvim yüklendiği günden başlar, oyuncu habersiz kışa düşmez
+      mevsimBasi: typeof k.mevsimBasi === 'number' ? k.mevsimBasi : typeof k.gun === 'number' ? k.gun : 1,
       gedikliler: Array.isArray(k.gedikliler)
         ? k.gedikliler
             .filter((g) => g && typeof g.gorunum === 'number' && typeof g.cesit === 'number' && CESITLER[g.cesit])
@@ -3266,6 +3330,7 @@ function durumuSifirla() {
     acikIcecekler: [...BASLANGIC_ICECEKLERI],
     havaPlani: { sabah: 'gunesli', degisim: null },
     yarinHava: null,
+    mevsimBasi: 1,
     gedikliler: [],
     arabaModu: 'elle',
     arabaSecimi: [],

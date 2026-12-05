@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { bastanBasla, egitimiYenidenGoster } from '../oyun/durum';
+import { bastanBasla, egitimiYenidenGoster, kisiGosterAcik, kisiGosterAyarla } from '../oyun/durum';
 import { DILLER, dilSec, m, useDil, type MetinAnahtari } from '../metinler';
 import { logoAdresi } from '../sahne/logo';
 import { sesAyariniOku, sesAyariniYaz, type SesAyari } from '../ses/ses';
@@ -17,6 +17,7 @@ export function AyarlarEkrani({ kapat, egitimSonrasi }: { kapat: () => void; egi
   // Gizli deneme anahtarı (Kemal, 5 Aralık 2026; src/oyun/denemeAnahtari.ts)
   const [deneme, setDeneme] = useState(denemeModuAcik);
   const [kodAcik, setKodAcik] = useState(false);
+  const [kisGoster, setKisGoster] = useState(kisiGosterAcik);
   const sesDegistir = (yeni: SesAyari) => {
     setSes(yeni);
     sesAyariniYaz(yeni);
@@ -143,6 +144,20 @@ export function AyarlarEkrani({ kapat, egitimSonrasi }: { kapat: () => void; egi
                   {m('denemeAnahtari.kapat')}
                 </button>
               </div>
+            )}
+            {/* Deneme modunda kışı beklemeden görmek için (belge 0.25) */}
+            {deneme && (
+              <label className="ekran-satir" data-deneme="kisi-goster">
+                <input
+                  type="checkbox"
+                  checked={kisGoster}
+                  onChange={(e) => {
+                    kisiGosterAyarla(e.target.checked);
+                    setKisGoster(e.target.checked);
+                  }}
+                />
+                <span>{m('denemeAnahtari.kisiGoster')}</span>
+              </label>
             )}
           </section>
         </div>
