@@ -31,3 +31,37 @@ Tablo resimleri (`public/gorseller/tablolar/`): **Tablo: dondurma** (`dondurma.w
 Kodla kurulan modeller (dış kaynak yok, lisans gerekmez): seyyar dondurma arabası (`src/sahne/DisSusler.tsx`, `SeyyarAraba`; 4 Kasım 2026, belge 0.18). Depodaki hazır paketlerde seyyar araba yoktu. Mağaza resmi `public/gorseller/esyalar/seyyarAraba.webp` bu modelden çekildi.
 
 Uygulama ikonu (`public/ikon/ikon-1024.png` ve boyları: `ikon-512`, `ikon-192`, `ikon-32`, `ikon-16`, `favicon.ico`, `apple-touch-icon`; 30 Kasım 2026): Kems Ajans hazırladı, Kemal onayladı; ortadaki külahlı logo Kemal'in logosu, değiştirilmedi. Boylar `araclar/ikon-boyutlari.py` ile.
+
+## Mağaza ve arka tezgah resimleri (`public/gorseller/urunler/`, `public/gorseller/esyalar/`)
+
+Bu resimler dışarıdan alınmadı: oyundaki 3B modelden, oyunun içinde çekildi (adresin sonuna `#onizleme=<eşya>` ya da `#onizleme=urun.<ürün>`; `src/sahne/Onizleme.tsx`, PR #9 "oyundaki modelinden çekilmiş küçük bir resim"). Her resmin lisansı, çekildiği modelin lisansıdır. Model kaynağı koddan bulundu (`src/oyun/tezgahUrunleri.ts`, `src/sahne/Dukkan.tsx` → `TezgahUrunuModeli`, `src/sahne/Dekorlar.tsx` → `EsyaModeli`, `src/sahne/DisSusler.tsx`, `src/sahne/IcSusler.tsx`, `src/sahne/Mutfak.tsx`); ilk ekleniş tarihi `git log --follow`'dan. 5 Aralık 2026'da yazıldı; resimlerin o günkü modelle yeniden çekilip çekilmediği yalnız tarihlerden anlaşılır, resim resim karşılaştırılmadı.
+
+Arka tezgah ürünleri (`public/gorseller/urunler/`, 29 dosya):
+
+| Dosya | Model | Kaynak | Lisans | İlk ekleniş |
+|---|---|---|---|---|
+| `kavanozlar`, `kaplar`, `eskiKahve`, `eskiKasa` | Kodla kurulan (`TezgahUrunuModeli`) | Dış kaynak yok | Gerekmez | 15 Ekim 2026 (`76f2271`, PR #53) |
+| `cayBardaklari`, `kahveFincanlari`, `cezve`, `caydanlik`, `suIsiticisi` | Kodla kurulan yerel eşyalar ("İzinli paketlerde yok; koddan çizildi", commit `95f8901`) | Dış kaynak yok | Gerekmez | 15 Ekim 2026 (`95f8901`, PR #54); çay bardağı, cezve, çaydanlık yeniden çekildi (`099bdec`, PR #55) |
+| `kahveMakinesi`, `blender` | `tezgah/kitchenCoffeeMachine`, `tezgah/kitchenBlender` | Kenney Furniture Kit | CC0 1.0 | 15 Ekim 2026 (`76f2271`, PR #53) |
+| `espresso`, `yazarKasa`, `sariKupa` | `tezgah/coffee_machine`, `tezgah/cash_register`, `tezgah/mug_A_yellow` | Tiny Treats Bakery Interior | CC0 1.0 | 15 Ekim 2026 (`76f2271`, PR #53) |
+| `kettle` | `tezgah/kettle` | Tiny Treats Charming Kitchen | CC0 1.0 | 15 Ekim 2026 (`76f2271`, PR #53) |
+| `kavanozMavi`, `kavanozKahve` | `tezgah/jar_A_medium`, `tezgah/jar_C_medium` | KayKit Restaurant Bits | CC0 1.0 | 15 Ekim 2026 (`76f2271`, PR #53) |
+| `kahveFincani`, `fincanTabagi`, `limonataBardagi`, `gazozSisesi`, `kutuIcecek`, `kulahlar`, `sundae`, `kremSanti`, `limonlar`, `portakallar`, `cilekler`, `kirazlar` | `tezgah/cup-coffee`, `cup-saucer`, `soda-glass`, `soda-bottle`, `soda-can`, `ice-cream-cne`, `sundae`, `whipped-cream`, `lemon`, `orange`, `strawberry`, `cherries` | Kenney Food Kit | CC0 1.0 | 15 Ekim 2026 (`76f2271`, PR #53) |
+
+Dekorasyon eşyaları (`public/gorseller/esyalar/`, 26 dosya; `seyyarAraba` yukarıda):
+
+| Dosya | Model | Kaynak | Lisans | İlk ekleniş |
+|---|---|---|---|---|
+| `masa` | `pastane/table_round_B` ve `pastane/chair` | Tiny Treats Bakery Interior | CC0 1.0 | 15 Ekim 2026 (`26943f3`, PR #43) |
+| `semsiyeliMasa` | Masa ve sandalye Tiny Treats Bakery Interior; şemsiye kodla kurulan (`Semsiye`) | Tiny Treats Bakery Interior + dış kaynak yok | CC0 1.0 | 15 Ekim 2026 (`26943f3`, PR #43) |
+| `bank`, `copKutusu` | `mobilya/benchCushion`, `mobilya/trashcan` | Kenney Furniture Kit | CC0 1.0 | 15 Ekim 2026 (`26943f3`, PR #43) |
+| `saksi` | `bitkiler/monstera_plant_small_potted` | Tiny Treats House Plants | CC0 1.0 | 30 Kasım 2026'da yeni modelle yeniden çekildi (`62d6389`, PR #83); ilki 15 Ekim (Kenney Furniture Kit) |
+| `kafeKosesi` | `kafe/armchair_pillows`, `kafe/table_low`, `kafe/lamp_standing`, `bitkiler/sansevieria_plant_medium_potted` | KayKit Furniture Bits + Tiny Treats House Plants | CC0 1.0 | 30 Kasım 2026 (`62d6389`, PR #83) |
+| `buzdolabi`, `kasaYigini`, `mutfakTezgahi` | `mutfak/fridge_A`, `mutfak/crate`, `mutfak/kitchencounter_straight_A_decorated` | KayKit Restaurant Bits | CC0 1.0 | 15 Ekim 2026 (`76f2271`, PR #53) |
+| `mutfakRafi` | Kodla kurulan (`MutfakRafiModeli`) | Dış kaynak yok | Gerekmez | 15 Ekim 2026 (`76f2271`, PR #53) |
+| `karaTahta`, `kulahFiguru`, `flama`, `cicekKasasi`, `bisiklet`, `sokakLambasi` | Kodla kurulan (`src/sahne/DisSusler.tsx`; kara tahta deseni de kodla çizilir) | Dış kaynak yok | Gerekmez | 15 Ekim 2026 (`26943f3`, PR #43) |
+| `isikliTabela` | Kodla kurulan (`IsikliTabela`); üstünde Kemal'in külahlı logosu (`public/gorseller/logo-kulahli.webp`) | Dış kaynak yok; logo Kemal'in | Gerekmez (logo Kemal'in) | 15 Ekim 2026 (`26943f3`, PR #43) |
+| `aplik`, `paspas`, `haliYuvarlak`, `haliKilim`, `tabloSoyut`, `tabloBos` | Kodla kurulan, desenler kodla çizilir (`src/sahne/IcSusler.tsx`) | Dış kaynak yok | Gerekmez | `aplik` 15 Ekim 2026 (`76f2271`); öbürleri 15 Ekim 2026 (`26943f3`, PR #43) |
+| `tabloDondurma`, `tabloDeniz` | Kodla kurulan çerçeve; içindeki resim yukarıdaki "Tablo resimleri" (Kems Ajans, Canva yapay zekâ üretimi, Kemal onaylı) | Çerçeve dış kaynak yok; resim Canva | Kemal onaylı (14 Kasım 2026) | 16 Kasım 2026'da yeni resimle yeniden çekildi (`902d3aa`, PR #73) |
+
+Kaynağı bulunamayan dosya yok (54 dosyanın 54'ü). Not: resimli mağaza ilk kez PR #9 (14 Ekim 2026) ile geldi; dosya geçmişi git'te 15 Ekim'den (PR #42, #43) öncesine izlenemiyor, bu yüzden "İlk ekleniş" o tarihi gösterir.
