@@ -154,6 +154,20 @@ export function kuvetKonumu(cesit: number, vitrin: number[]) {
   };
 }
 
+// Seyyar arabanın küvetleri (belge 0.18b): tek sıra, arabanın üstüne sığacak kadar sık.
+// Yakın plan tezgahınkiyle aynı bakış; yer tezgahın küvet hizasına göre
+export const ARABA_KUVET_ARALIGI = 0.45;
+export function arabaKuvetKonumu(cesit: number, cesitler: number[]) {
+  const sira = Math.max(0, cesitler.indexOf(cesit));
+  return {
+    x: (sira - (cesitler.length - 1) / 2) * ARABA_KUVET_ARALIGI,
+    z: KUVET_Z,
+    olcekX: ARABA_KUVET_ARALIGI / 0.62,
+    olcekZ: 0.8,
+    arkada: false,
+  };
+}
+
 export function vitrinGenisligi(sayi: number) {
   const n = siradakiSayi(sayi);
   return n * (sayi > 6 ? ikiSiraAraligi(n) : kuvetAraligi(n)) + 0.34;

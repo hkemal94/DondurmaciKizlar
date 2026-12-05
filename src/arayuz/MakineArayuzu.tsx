@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { AYAR } from '../oyun/ayarlar';
+import { arabaHavaCarpani } from '../oyun/hava';
 import { CESITLER } from '../oyun/kuvetler';
 import { Kilit } from './Seviye';
 import { adOner } from '../oyun/adOnerileri';
@@ -10,8 +11,13 @@ import {
   IYI_PAYI,
   mukemmelAraligi,
   adaylariGetir,
+  arabaCesidiDegistir,
+  arabaCesitSayisi,
   arabaCesitleri,
+  arabaModuSec,
+  arabaOtomatikSec,
   arabaSec,
+  havaNe,
   arabaSecilebilir,
   arabaYerinde,
   durumuOku,
@@ -374,12 +380,7 @@ export function IstasyonSecimi() {
           )}
         </div>
         {/* Araba seçiliyken: bugün ne olacağı ve arabadaki çeşitler */}
-        {durum.arabada && (
-          <p className="gel-not istasyon-araba-not">
-            {m('istasyon.arabaNot', { carpan: AYAR.araba.rolanti })} ·{' '}
-            {m('istasyon.arabaCesit', { cesitler: arabaCesitleri(durum).map((c) => m(`cesit.${CESITLER[c].ad}` as MetinAnahtari)).join(', ') })}
-          </p>
-        )}
+        {durum.arabada && <ArabaSecimi />}
         {durum.yardimcilar.length > 0 && (
           <>
             <div className="gel-baslik">{m('istasyon.yardimcilar')}</div>
@@ -400,6 +401,63 @@ export function IstasyonSecimi() {
             {m('istasyon.basla')}
           </button>
         </div>
+      </div>
+    </div>
+  );
+}
+
+// Seyyar araba, 2. parça (belge 0.18b; Kemal, 5 Aralık 2026): elle servis ya da araba kendi
+// satar; arabadaki çeşitler bugünkü vitrinden elle ya da "Otomatik" (vitrin ekranı gibi).
+// Hava satışı hafifçe değiştirir; oranı burada görünür.
+function ArabaSecimi() {
+  const durum = useDurum();
+  const elle = durum.arabaModu === 'elle';
+  const secili = arabaCesitleri(durum);
+  const boy = arabaCesitSayisi(durum);
+  const hava = havaNe(durum);
+  const oran = Math.round(arabaHavaCarpani(hava) * 100);
+  return (
+    <div className="araba-secimi">
+      <div className="araba-mod" role="group">
+        {(['elle', 'kendi'] as const).map((mod) => (
+          <button key={mod} className={`dugme araba-mod-dugme ${durum.arabaModu === mod ? 'secili' : ''}`} aria-pressed={durum.arabaModu === mod} onClick={() => arabaModuSec(mod)}>
+            {m(mod === 'elle' ? 'istasyon.arabaElle' : 'istasyon.arabaKendi')}
+          </button>
+        ))}
+      </div>
+      <p className="gel-not istasyon-araba-not">
+        {m(elle ? 'istasyon.arabaElleNot' : 'istasyon.arabaNot', { carpan: AYAR.araba.rolanti })} ·{' '}
+        {m('istasyon.arabaHava', { hava: m(`hava.${hava}` as MetinAnahtari), oran })}
+      </p>
+      <div className="araba-cesitler">
+        <span className="gel-baslik araba-cesit-baslik">{m('istasyon.arabaCesitBaslik', { sayi: secili.length, boy })}</span>
+        <button
+          className={`vitrin-cesit araba-otomatik ${durum.arabaOtomatik ? 'secili' : ''}`}
+          aria-pressed={durum.arabaOtomatik}
+          title={m('istasyon.arabaOtomatikAciklama')}
+          onClick={() => arabaOtomatikSec(!durum.arabaOtomatik)}
+        >
+          <span className="vitrin-kutu" aria-hidden>
+            {durum.arabaOtomatik ? '✓' : ''}
+          </span>
+          {m('vitrin.otomatik')}
+        </button>
+        {/* Arabadakiler önde: yana kaydırmadan görünsünler */}
+        {[...secili, ...durum.vitrin.filter((c) => !secili.includes(c))].map((c) => {
+          const icinde = secili.includes(c);
+          return (
+            <button
+              key={c}
+              className={`vitrin-cesit ${icinde ? 'secili' : ''}`}
+              aria-pressed={icinde}
+              disabled={!icinde && secili.length >= boy}
+              onClick={() => arabaCesidiDegistir(c)}
+            >
+              <span className="gel-renk" style={{ background: CESITLER[c].renk }} aria-hidden />
+              {m(`cesit.${CESITLER[c].ad}` as MetinAnahtari)}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

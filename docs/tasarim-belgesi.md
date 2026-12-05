@@ -575,7 +575,43 @@ Dışarıdaki eşyalar konduktan ya da boyandıktan 5 gün sonra güneşte yava�
 - **Arabada satış (ilk parça: kendiliğinden):** Dükkân açıkken her **15 oyun dakikasında** [Kemal] bir tek toplu külah satılır. Çeşitler vitrinin ilk **3** çeşidi [Kemal]; fiyat o çeşidin dükkândaki top fiyatı. Stok dükkânla ortak (çeşit ve külah düşer); biten çeşit satılmaz, ceza yok. Para dükkâna exp verir (yıldız yok); günün kazanç hedefine sayılır.
 - **Gün sonu:** Araba günü "Günün kazancı"nın altında iki satır: "Dükkân (yardımcılar)" ve "Seyyar araba (N satış)".
 - Arabadaki seçim kaydedilmez: her sabah yeniden seçilir.
-- **Sonraki parça (yol haritasında):** arabada elle servis (arabanın önüne müşteri gelir, kepçeyle), arabaya kamera yakın planı, arabanın yeri için plaj / yol kenarı (0.16 satır "Sonraki fikirler"), arabada çeşit seçimi, hava etkisi. Hangisinin olacağı Kemal'in.
+- **Sonraki parça:** 0.18b (Kemal, 5 Aralık 2026: "hepsi tek pakette").
+
+### 0.18b Seyyar araba, ikinci parça (Kemal, 5 Aralık 2026; öneri `ajans/seyyar-araba-2`)
+
+Oyun Tasarımcısı'nın soru seti (Kems Ajans, 5 Aralık 2026) ve Kemal'in cevapları. 0.18'deki deneme sayıları **aynen kalır** (fiyat 500, kilit seviye 6, saat 3 kat, 15 oyun dakikasında bir satış, 3 çeşit, tek araba; Kemal: "şimdilik kalsın", oynayıp KKM → Ayarlar'dan düzeltir).
+
+| Konu | Karar |
+|---|---|
+| Sıra | Çeşit seçimi, hava, elle servis ve yakın kamera **hepsi tek pakette** |
+| Yer | **Oyuncunun dış karelerinde** (bugünkü gibi); plaj / yol kenarı yok |
+| Çeşit seçimi | **Sabah seçim ekranı, "Otomatik" düğmesiyle** (vitrin ekranı gibi) |
+| Hava | **Hafif etki:** sıcakta daha çok, yağmurda daha az satış; ceza yok. Oranlar DENEME, Kemal onaylar |
+| Elle servis | Oyuncu arabada kendi eliyle satar, arabaya yakın kamera; **"araba kendi satsın" seçeneği de kalır** |
+| Elle serviste saat | **Saat hızlı kalsın, müşterinin sabrı gerçek saniyeyle sayılsın** |
+| Elle servis gününün hedefleri | **Normal hedefler:** müşteri, MÜKEMMEL top, 5 yıldız, kazanç |
+
+**Nasıl çalışır (bu pakette yapılan):**
+
+- **Sabah:** istasyon ekranında "Seyyar araba" seçilince altında iki düğme çıkar: **Elle servis** · **Araba kendi satsın** (seçim kayıtta saklanır; ilk açılışta Elle servis). Altında tek satır: bugünün durumu ve havanın arabaya etkisi ("Güneşli: arabada satış %100"). Sonra **Arabadaki çeşitler 3/3**: önce **Otomatik**, yanında bugünkü vitrinin çeşitleri (tek sıra, yana kaydırılır). Seçilen çeşitler sarı; üç seçiliyken öbürleri soluk. Bir çeşide dokununca Otomatik kapanır. Çeşitler bugünkü vitrinden seçilir, çünkü stok dükkânla ortak ve stokta yalnız vitrindekiler var. Seçim ve Otomatik kayıtta saklanır, her sabah görünür.
+- **Otomatik:** vitrindeki çeşitlerden dün en çok satan üçü; dün satış yoksa vitrinin ilk üçü (ilk parçadaki kural).
+- **Elle servis günü:** dükkânı yine yardımcılar işletir (0.18), saat 3 kat hızlı akar. Arabanın önüne ayrı bir sıra gelir (en çok 3 kişi, DENEME); müşteriler yürüyüş yolundan arabanın önüne yürür, dükkânın arkasındaysa yanından dolaşır, arabaya bakarak sıra olur. Sipariş dükkândaki gibidir (külah / kap / kup, 1–3 top, süsleme), yalnız arabanın çeşitlerinden ve tek dondurma (tepsi yok). Müşteri gelince kamera arabanın yakın planına geçer (Ayarlar'da otomatik kamera kapalıysa sağ alttaki **Arabaya geç** düğmesi parlar). Yakın plan tezgahınkiyle aynı bakış: arabanın arkasından, şemsiyenin altından; arabanın üstünde üç açık küvet (krem kasa, önü mor), kepçe, altlık, Külah / Kap / Kup, süsleme, Geri al ve Servis et dükkândakiyle aynı. Yakın planda şemsiyenin direği bakışı kesmesin diye görünmez. Genel görünümde arabanın kapakları açık, küvetler görünür; çalışan arabanın yanında durur.
+- **Sabır gerçek saniyeyle:** saat 3 kat hızlıyken de arabadaki müşterinin sabrı, saat normal hızdaymış gibi akar (dükkândaki 80 oyun dakikası ≈ 12 saniye; yeni sayı yok). Duraklatınca sabır da durur.
+- **Para, yıldız, sayaçlar:** elle satış dükkândaki servis gibi sayılır: para, bahşiş, yıldız ve yorum, MÜKEMMEL top, çalışan ve dükkân exp'i; günün müşteri / MÜKEMMEL / 5 yıldız sayılarına ve pul toplamlarına (0.19) girer. Gün sonunda "Seyyar araba (N satış)" satırı elle satışları da gösterir.
+- **Hedefler:** elle servis günü hedefler müşteri, MÜKEMMEL top, 5 yıldız ve kazanç arasından seçilir (waffle ve içecek hedefi çıkmaz; oyuncu o gün o istasyonlarda değil). Sayılar dükkândaki gibi (seviyeyle büyür). Araba kendi sattığı gün yalnız kazanç (0.22).
+- **Kapanış:** dükkân kapanınca arabanın sırasındakilere dükkândaki gibi servis sürer, sabırları azalmaz; dükkânın sırası 0.22'deki gibi cezasız dağılır. Kapanıştan sonra saat normal hızda akar.
+- **Araba kendi satsın (rölanti):** ilk parçadaki gibi (15 oyun dakikasında bir tek toplu külah), çeşitler artık sabah seçilenler.
+- **Hava (DENEME, Oyun Geliştiricisi önerisi, 5 Aralık 2026):** ayar dosyasında `araba` bölümü: çok sıcakta **%130**, bulutluda **%90**, yağmurda **%60** (güneşli %100). Araba kendi satarken satış sayısını çarpar (kesirler birikir, gün içinde dengelenir); elle serviste arabaya gelen müşteri sıklığını çarpar. Havanın dükkâna etkisi (0.15) ayrıca sürer.
+- **Yeni ayarlar** (KKM → Ayarlar'da görünür, hepsi DENEME): `araba.siraEnCok` 3 (ikinci servis noktasının sırasıyla aynı), `araba.sicakSatis` 130, `araba.bulutluSatis` 90, `araba.yagmurluSatis` 60. Arabaya müşteri gelme aralığı dükkândakiyle aynı ayar (`gun.gelisEnAz` / `gelisEnCok`, gerçek saniyeyle).
+- **Denenmeyen:** gerçek telefonda denenmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) Deneme dükkânında denendi: seçim ekranı (Türkçe ve İngilizce), arabaya müşteri gelişi, yakın plan, kepçe, servis, sabırla giden müşteri, kapanış ve gün sonu (iki modda). Ekran görüntüleri `docs/ekran/seyyar-araba-2/`.
+
+**Makyaj paketleri (Kemal, 5 Aralık 2026; yalnız karar, bu pakette kod yok):**
+
+- Paket eşyaları **yalnız görünüştür**: konfor ve çekicilik puanları bedava muadilleriyle aynı (parayla kolaylık yok).
+- **Mağaza kurulana kadar paket içleri oyuna hiç girmez** (jetonla alınan eşya olarak da, Deneme dükkânında da).
+- Şenlik, mevsim ve bayram süsleri: **almaya hak kazanıldıysa oyuncu istediği zaman koyar** (takvime bağlanmaz).
+- Bayrak ve bayram süsleri **satılır** (öbür paketler gibi).
+- Paket adları, fiyatları ve içerikleri Kemal'in; aday listesi Kems Ajans'ta (`mesai/oyun-tasarimcisi/dondurmaci-makyaj-ve-araba-05-12.md`).
 
 ### 0.19 Ödül: pul koleksiyonu (Kemal, 15 Kasım 2026; kazanma 1 Aralık 2026)
 
@@ -836,7 +872,7 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 |---|---|
 | Oyunun adı | Yayına yaklaşınca (21 Ekim, 0.16) |
 | Mevsim / kış dönemi ne zaman | İlk sürümden sonra (21 Ekim, 0.16) |
-| Para modelinin ayrıntıları | Makyaj paketleri satılabilir (14 Ekim); gerisi açık |
+| Para modelinin ayrıntıları | Makyaj paketleri satılabilir (14 Ekim); 5 Aralık 2026: paket eşyaları yalnız görünüş, mağaza kurulana kadar oyuna girmez, süsler hak kazanılınca istenen zaman konur, bayrak ve bayram süsleri satılır (0.18b). Fiyat, mağaza ve paket içerikleri açık |
 | Çalışanın, yardımcıların, mekânların adları | Kemal'in |
 | Müşteri yorum cümleleri, hikâye kırıntıları | Yorum cümleleri: ~~Açık~~ → Kemal 1 Aralık 2026: listedeki 8 neden × 5 cümle ve düşük yıldızlı "Güzeldi" için 4 cümle oyuna girdi (0.12). Hikâye kırıntıları Kemal'in, açık |
 | ~~Yorum nedeni (0.12): 5 yıldızlı yorumda "top küçük", "top büyük", "biraz pahalı" görünsün mü?~~ | Cevaplandı (Kemal, 1 Aralık 2026): görünmesin; yerine "MÜKEMMEL toplar" ya da "güzeldi" gelir (0.12) |
@@ -847,8 +883,8 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 | ~~DK Lite deposu, erime kuralı~~ | ~~Açık (0.16)~~ → geçersiz (4 Kasım): DK Lite ayrı depoda (`hkemal94/DK-Lite`); erime kuralı o deponun konusu |
 | 3B model kaynağı (süslemeler dahil) | Sonra (0.16) |
 | Mahalle evleri | Paket adayları gösterilip Kemal seçecek |
-| Seyyar araba sayıları (0.18) | Deneme değerleri: fiyat 500, kilit seviye 6, saat 3 kat, 15 oyun dakikasında bir satış, 3 çeşit, tek araba, konfor / çekicilik 0. Kemal onaylayacak |
-| Seyyar arabada oynanış (0.18) | İlk parçada araba kendi satıyor (rölanti). Elle servis, kamera, yer (plaj / yol kenarı) Kemal'in kararı |
+| Seyyar araba sayıları (0.18) | Deneme değerleri: fiyat 500, kilit seviye 6, saat 3 kat, 15 oyun dakikasında bir satış, 3 çeşit, tek araba, konfor / çekicilik 0. Kemal 5 Aralık 2026: şimdilik kalsın, oynayıp KKM → Ayarlar'dan düzeltir. 0.18b'nin yeni DENEME sayıları (arabada sıra 3, hava %130 / %90 / %60) da onay bekliyor |
+| ~~Seyyar arabada oynanış (0.18)~~ | Cevaplandı (Kemal, 5 Aralık 2026): elle servis + yakın kamera, "araba kendi satsın" da kalır; yer oyuncunun dış kareleri; sabah çeşit seçimi; hafif hava etkisi; sabır gerçek saniyeyle; elle servis günü normal hedefler (0.18b) |
 | ~~Pul koleksiyonu (0.19): bu oyunda bir ayın pulu nasıl kazanılır?~~ | Cevaplandı (Kemal, 1 Aralık 2026; 15 Kasım'daki "ayın görevi" cevabının yerine): pul toplam kazanımla gelir, her eşik sıradaki pulu verir, takvime bakmaz (0.19) |
 | ~~Pul koleksiyonu (0.19): eşikler hangi sayaçlardan gelsin?~~ | Cevaplandı (Kemal, 1 Aralık 2026): sırayla toplam müşteri → MÜKEMMEL top → 5 yıldızlı yorum → tutulan günlük hedef, sonra başa. Ayın görevi kalktı (0.19) |
 | ~~Pul koleksiyonu (0.19): mevcut seviye ödülleri ve hediye eşya pulla birlikte mi durur, pula mı dönüşür?~~ | Cevaplandı (Kemal, 15 Kasım): pulla birlikte durur, pula dönüşmez |
@@ -918,6 +954,7 @@ Uygulamada **olan**:
 | Exp, seviyeler, yetenekler, günlük hedefler (0.12, yol haritası 8) | Bitti (#42, #43, #44) |
 | Hafif stok (0.13, yol haritası 9c) | Bitti (#49) |
 | İçecekler: tek istasyon, 15 içecek (0.13, yol haritası 9d) | Bitti (#57) |
+| Seyyar araba, ikinci parça (0.18b) | Öneri (5 Aralık 2026, `ajans/seyyar-araba-2`). Sabah elle servis / araba kendi satsın ve arabanın çeşitleri (Otomatik); arabada elle servis, arabanın yakın planı, sabır gerçek saniyeyle, normal hedefler; hava arabanın satışını hafifçe değiştirir (DENEME) |
 | Seyyar araba, ilk parça (0.18) | Bitti (#69, 5 Kasım 2026). Dekorasyon gibi alınır ve dışarı konur; sabah "Seyyar araba" seçilince dükkânı yardımcılar işletir, saat hızlı akar, araba az çeşitle kendi satar; gün sonunda dükkân / araba ayrımı. Sayılar [Kemal] deneme değeri |
 | Pul koleksiyonu ekranı (0.19) | Bitti (#84, 1 Aralık 2026). Galeri → Pullar; görsel yok, dolu yer tutucu çerçeve |
 | Pul: toplam kazanım (0.19) | Bitti (#85, 1 Aralık 2026). Toplam sayaçlar gün sonunda işlenir, her eşik sıradaki pulu verir; Pullar'da "Sıradaki pul: X / Y …" |
@@ -926,4 +963,4 @@ Uygulamada **olan**:
 
 Uygulamada **olmayan** ama belgede geçenler: 0.12'den kalan işler (sıra
 `docs/yol-haritasi.md`'de), Kemal'in müziği (şimdilik kodla geçici ezgi),
-seyyar arabanın ikinci parçası (0.18).
+makyaj paketleri (0.18b'deki kararlar; mağazayla gelir).

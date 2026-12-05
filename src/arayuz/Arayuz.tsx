@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   acilisiKapat,
+  arabaElleMi,
   devamEt,
   egitimGor,
   altlikSec,
@@ -806,11 +807,17 @@ export function Arayuz() {
     );
 
   const tezgahta = durum.kamera === 'tezgah';
+  const elle = arabaElleMi(durum);
   if (!tezgahta && durum.insaat) ipucu = durum.seciliParsel ? null : 'insaat.ipucu';
   else if (!tezgahta && durum.yerlestirme) ipucu = ESYALAR.some((e) => depodaki(e.id, durum) > 0) || durum.seciliEsya ? 'yerlestir.ipucu' : 'yerlestir.bos';
-  else if (!tezgahta) ipucu = durum.hazirlik ? 'ipucu.hazirlik' : durum.arabada ? (durum.acik ? 'ipucu.araba' : null) : musteri ? 'ipucu.siparisVar' : durum.acik ? 'ipucu.musteriYok' : null;
-  // Makine istasyonunda (belge 0.5)
-  const makinede = durum.istasyon !== 'dondurma';
+  else if (!tezgahta)
+    ipucu = durum.hazirlik
+      ? 'ipucu.hazirlik'
+      : elle
+        ? musteri ? 'ipucu.arabaElle' : durum.acik ? 'ipucu.musteriYok' : null
+        : durum.arabada ? (durum.acik ? 'ipucu.araba' : null) : musteri ? 'ipucu.siparisVar' : durum.acik ? 'ipucu.musteriYok' : null;
+  // Makine istasyonunda (belge 0.5); arabada elle serviste hep kepçe (belge 0.18b)
+  const makinede = !elle && durum.istasyon !== 'dondurma';
   if (tezgahta && makinede) ipucu = makineIpucu(durum) ?? (musteri ? null : durum.acik ? 'ipucu.musteriYok' : null);
 
   return (
@@ -918,8 +925,16 @@ export function Arayuz() {
             <button className="dugme dugme-servis" onClick={guneBasla}>
               {m('gunBasi.basla')}
             </button>
+          ) : elle ? (
+            // Arabada elle servis (belge 0.18b): satış paneli ve arabanın yakın planına geçiş
+            <>
+              <ArabaPaneli />
+              <button className={`dugme dugme-servis ${musteri ? 'dikkat' : ''}`} onClick={() => kameraSec('tezgah')}>
+                {m('kamera.araba')}
+              </button>
+            </>
           ) : durum.arabada ? (
-            // Seyyar araba (belge 0.18): oyuncu bugün arabada; tezgaha geçilmez
+            // Seyyar araba (belge 0.18): araba kendi satıyor; tezgaha geçilmez
             <ArabaPaneli />
           ) : (
             <button className={`dugme dugme-servis ${musteri ? 'dikkat' : ''}`} data-egitim="tezgah" onClick={() => kameraSec('tezgah')}>

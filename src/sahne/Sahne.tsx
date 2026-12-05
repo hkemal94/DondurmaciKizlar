@@ -1,7 +1,8 @@
 import { Suspense, useLayoutEffect } from 'react';
 import { Canvas, events, useFrame, useThree, type RootState } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
-import { albumCekildi, albumZamani, durumuOku, istasyonX, kayitYuvasi, saatDakikasi, havaNe } from '../oyun/durum';
+import { albumCekildi, albumZamani, arabaElleMi, durumuOku, istasyonX, kayitYuvasi, saatDakikasi, havaNe } from '../oyun/durum';
+import { ArabaTezgahi, arabaMatrisi } from './ArabaTezgahi';
 import { fotoEkle } from '../oyun/galeri';
 import { gezmeSaati, gokRenkleri, havaGorunusu, tabelaIsigi } from './gokRenkleri';
 import type { Hava } from '../oyun/hava';
@@ -125,6 +126,7 @@ function KameraYoneticisi() {
   const dukkanHedefi = useRef(new THREE.Vector3());
   const tezgahKonumu = useRef(new THREE.Vector3());
   const tezgahHedefi = useRef(new THREE.Vector3());
+  const arabaMatris = useMemo(() => new THREE.Matrix4(), []);
   const calisanOdakKonumu = useMemo(() => new THREE.Vector3(), []);
   const calisanOdakHedefi = useMemo(() => new THREE.Vector3(), []);
   useFrame((_, dt) => {
@@ -173,13 +175,20 @@ function KameraYoneticisi() {
     dukkanHedefi.current.x += alanCercevesi.merkezX;
     dukkanHedefi.current.z += alanCercevesi.merkezZ;
     // Tezgah pozu: vitrin büyüyünce dikleşir
-    const dik = (tezgahDikligi.deger = THREE.MathUtils.damp(tezgahDikligi.deger, d.vitrin.length > 6 ? 1 : 0, 4, dt));
+    // Arabada elle serviste (belge 0.18b) üç küvet tek sırada: bakış dikleşmez
+    const elle = arabaElleMi(d);
+    const dik = (tezgahDikligi.deger = THREE.MathUtils.damp(tezgahDikligi.deger, !elle && d.vitrin.length > 6 ? 1 : 0, 4, dt));
     // Tezgah bölümü taşınınca yakın plan da onunla gider (belge 0.3)
     istasyonOdagi.x = THREE.MathUtils.damp(istasyonOdagi.x, istasyonX(d), 6, dt);
     tezgahKonumu.current.lerpVectors(TEZGAH.konum, TEZGAH_DIK.konum, dik).add(tezgahOfseti);
     tezgahHedefi.current.lerpVectors(TEZGAH.hedef, TEZGAH_DIK.hedef, dik).add(tezgahOfseti);
     tezgahKonumu.current.x += istasyonOdagi.x;
     tezgahHedefi.current.x += istasyonOdagi.x;
+    // Arabada elle servis (belge 0.18b): yakın plan arabanın arkasından, tezgahtaki bakışın aynısı
+    if (elle && arabaMatrisi(d, arabaMatris)) {
+      tezgahKonumu.current.copy(TEZGAH.konum).applyMatrix4(arabaMatris);
+      tezgahHedefi.current.copy(TEZGAH.hedef).applyMatrix4(arabaMatris);
+    }
     konum.current.lerpVectors(tezgahKonumu.current, dukkanKonumu.current, t);
     konum.current.y += Math.sin(t * Math.PI) * 0.8;
     hedef.current.lerpVectors(tezgahHedefi.current, dukkanHedefi.current, t);
@@ -340,6 +349,7 @@ export function Sahne() {
           <Hazirlama />
           <Calisan />
         </TezgahGrubu>
+        <ArabaTezgahi />
         <Musteriler />
         <EgitimTakibi />
         <Dekorlar />

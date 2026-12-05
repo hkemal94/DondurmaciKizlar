@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { renk } from './renkler';
 import { havaGorunusu } from './gokRenkleri';
 import { logoDokusu, LOGO_DOSYALARI } from './logo';
+import { arabaElleMi, useDurum } from '../oyun/durum';
+import { kameraKarisimi } from './kameraKarisimi';
 
 // Dükkânın dışı için süsler (Kemal, 14 Ekim: "tabela benzeri ürünler").
 // Kodla çizilmiş geçici parçalar. Hepsi ön yüzünü denize / kameraya
@@ -308,6 +310,13 @@ export function SokakLambasi() {
 export const ARABA_SATICI: [number, number] = [1.2, 0.35]; // satıcının arabanın ortasına göre yeri (x yanda, z arkada)
 export function SeyyarAraba() {
   const dilimler = 8;
+  // Elle servis günü (belge 0.18b) kapaklar açılır: üstteki süs toplar yerine küvetler gelir
+  // (ArabaTezgahi); yakın planda şemsiyenin direği bakışın ortasını kesmesin diye gizlenir
+  const elle = arabaElleMi(useDurum());
+  const direk = useRef<THREE.Mesh>(null);
+  useFrame(() => {
+    if (direk.current) direk.current.visible = !(elle && kameraKarisimi.deger < 0.12);
+  });
   return (
     <group>
       {/* Tekerlekler: iki yanda, gövdenin ortasında */}
@@ -344,7 +353,7 @@ export function SeyyarAraba() {
         <boxGeometry args={[1.56, 0.06, 0.78]} />
         <meshStandardMaterial color={renk.krem} roughness={0.8} />
       </mesh>
-      {[-0.45, 0, 0.45].map((x, i) => (
+      {!elle && [-0.45, 0, 0.45].map((x, i) => (
         <group key={x} position={[x, 1.1, -0.05]}>
           <mesh>
             <cylinderGeometry args={[0.17, 0.17, 0.05, 12]} />
@@ -373,7 +382,7 @@ export function SeyyarAraba() {
         <meshStandardMaterial color={renk.vitrinMetal} metalness={0.4} />
       </mesh>
       {/* Şemsiye: arkadan yükselen direk, mor-sarı dilimler */}
-      <mesh position={[0, 1.7, 0.3]}>
+      <mesh ref={direk} position={[0, 1.7, 0.3]}>
         <cylinderGeometry args={[0.025, 0.025, 1.3, 6]} />
         <meshStandardMaterial color={renk.krem} />
       </mesh>

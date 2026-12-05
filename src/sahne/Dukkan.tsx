@@ -25,7 +25,7 @@ import { useEkranAyari } from '../arayuz/ekranAyari';
 import { TezgahParcalari } from './TezgahParcalari';
 import { Mutfak } from './Mutfak';
 import { logoDokusu, LOGO_DOSYALARI, type LogoTuru } from './logo';
-import { durumuOku, gecerliGorunus, kuveteBas, useDurum } from '../oyun/durum';
+import { arabaElleMi, durumuOku, gecerliGorunus, kuveteBas, useDurum } from '../oyun/durum';
 import { gorunusSecenegi } from '../oyun/gorunus';
 import { duvarDokusu, zeminDokusu } from './zeminDokusu';
 import { tasDokusu } from './Mahalle';
@@ -114,10 +114,11 @@ const KAPI_UST = 2.15;
 
 // Dükkânın genel görünümünde (yukarıdan) tavan ve öndeki duvar kalkar;
 // bebek evi gibi içi görünür. Tezgah görünümünde yerlerine gelir.
-export function TezgahtaGorunur({ children }: { children: ReactNode }) {
+// yer verilirse: yakın plan dükkânın tezgahında mı, seyyar arabada mı (elle servis, belge 0.18b)
+export function TezgahtaGorunur({ children, yer }: { children: ReactNode; yer?: 'dukkan' | 'araba' }) {
   const ref = useRef<THREE.Group>(null);
   useFrame(() => {
-    if (ref.current) ref.current.visible = kameraKarisimi.deger < 0.12;
+    if (ref.current) ref.current.visible = kameraKarisimi.deger < 0.12 && (yer === undefined || (yer === 'araba') === arabaElleMi(durumuOku()));
   });
   return <group ref={ref}>{children}</group>;
 }
@@ -963,7 +964,7 @@ function MenuPanosu() {
 // Küvetteki dondurma (9c, Kemal'in seçtiği V0): paslanmaz küvette kabarık,
 // spatula izli bir yığın. Doluyken kenarın üstüne taşar; stok azaldıkça
 // küvetin içine iner, bitince dipte ince bir kat kalır.
-const KUVET_DERINLIGI = 0.12;
+export const KUVET_DERINLIGI = 0.12;
 function dondurmaGeometrisi(en: number, boy: number, dolu: number, tohum: number) {
   const g = new THREE.PlaneGeometry(en, boy, 14, 12);
   g.rotateX(-Math.PI / 2);
@@ -980,7 +981,7 @@ function dondurmaGeometrisi(en: number, boy: number, dolu: number, tohum: number
   g.computeVertexNormals();
   return g;
 }
-function DondurmaYuzeyi({ renkAdi, tohum, dolu }: { renkAdi: string; tohum: number; dolu: number }) {
+export function DondurmaYuzeyi({ renkAdi, tohum, dolu }: { renkAdi: string; tohum: number; dolu: number }) {
   // Doluluk 1/20'lik adımlarla: her topta yeniden kurulmasın
   const adim = Math.round(dolu * 20) / 20;
   const geometri = useMemo(() => dondurmaGeometrisi(0.54, 0.46, adim, tohum), [adim, tohum]);
@@ -995,7 +996,7 @@ function DondurmaYuzeyi({ renkAdi, tohum, dolu }: { renkAdi: string; tohum: numb
 }
 
 // Üstü açık paslanmaz küvet: dip, dört yan ve ince bir dudak
-function AcikKuvet() {
+export function AcikKuvet() {
   const en = 0.58;
   const der = 0.5;
   const d = KUVET_DERINLIGI;
@@ -1065,7 +1066,7 @@ function etiketDokusu(yazi: string, renkAdi: string) {
 
 // Tek sırada ve öndeki sırada kart küvetin önünde yatık durur; arka sırada
 // öndeki dondurmaların üstünde görünsün diye küvetin arkasında, çubukta dikilir.
-function KuvetEtiketi({ cesit, arkada }: { cesit: number; arkada: boolean }) {
+export function KuvetEtiketi({ cesit, arkada }: { cesit: number; arkada: boolean }) {
   const c = CESITLER[cesit];
   useDil();
   const ad = m(`cesit.${c.ad}` as MetinAnahtari);
