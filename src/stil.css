@@ -3458,6 +3458,58 @@ li.tamam .hedef-ad {
   margin: 2px 0 4px;
   text-align: center;
 }
+/* Seyyar araba, 2. parça (belge 0.18b): elle servis / araba kendi satsın ve arabadaki çeşitler */
+.araba-secimi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 0 4px;
+}
+.araba-mod {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.araba-mod-dugme {
+  font-size: 12px;
+  padding: 5px 12px;
+}
+.araba-mod-dugme.secili {
+  background: var(--sari);
+}
+.araba-cesitler {
+  /* Tek sıra, yana kaydırılır: pencere kısa kalsın, "Güne başla" görünsün */
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 5px;
+  scrollbar-width: none;
+}
+.araba-cesitler::-webkit-scrollbar {
+  display: none;
+}
+.araba-cesitler > * {
+  flex: none;
+}
+.araba-cesit-baslik {
+  align-self: center;
+  margin: 0 2px 0 0;
+}
+.araba-secimi .istasyon-araba-not {
+  font-size: 11px;
+  margin: 0;
+}
+.araba-cesitler .vitrin-cesit {
+  padding: 4px 9px;
+  font-size: 12px;
+  gap: 6px;
+}
+.araba-cesitler .vitrin-kutu {
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  vertical-align: 0;
+}
 /* Arabadayken sağ altta bugünkü satış */
 .araba-paneli {
   display: flex;
@@ -3559,3 +3611,22 @@ li.tamam .hedef-ad {
 .deneme-kodu-giris { width: 130px; font: inherit; font-size: 20px; letter-spacing: 8px; text-align: center; padding: 6px; border: 1.5px solid var(--mor); border-radius: 10px; background: #fff; color: var(--mor-koyu); }
 .deneme-kodu-hata { min-height: 16px; font-size: 12px; color: #c0392b; }
 .deneme-kodu-dugmeler { display: flex; gap: 8px; }
+.araba-cesitler .gel-renk {
+  width: 16px;
+  height: 16px;
+}
+/* Araba seçiliyken kartlar yatay ve kısa: arabanın satırları sığsın, pencere kaymasın */
+.istasyon-secimi:has(.araba-secimi) .istasyon-kart {
+  flex-direction: row;
+  justify-content: center;
+  padding: 4px 4px;
+  gap: 4px;
+  font-size: 11px;
+  text-align: left;
+  line-height: 1.15;
+}
+.istasyon-secimi:has(.araba-secimi) .istasyon-simge {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}

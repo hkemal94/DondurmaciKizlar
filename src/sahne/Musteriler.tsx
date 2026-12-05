@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { birimIcMi, dukkanKapilari, durumuOku, kapaliParseller, kuyrugu, musteriVardi, siradakiler, type Kuyruk, musteriTezgahaVardi, musteriyiKaldir, ondekiMusteri, useDurum, type Durum, type Musteri } from '../oyun/durum';
+import { arabaSirasinaVardi, birimIcMi, dukkanKapilari, durumuOku, kapaliParseller, musteriKuyrugu, musteriVardi, siradakiler, type Kuyruk, musteriTezgahaVardi, musteriyiKaldir, ondekiMusteri, useDurum, type Durum, type Musteri } from '../oyun/durum';
 import { PARSEL, YURUYUS_Z, Z0, birimCoz, esyaOrtasi, kenarYeri, parselCoz } from '../oyun/dekorasyon';
 import { tezgahOfseti } from './kameraKarisimi';
 import { parcaYerleri } from '../oyun/makine';
@@ -10,6 +10,7 @@ import { Parcaciklar } from './Efektler';
 import { rastgeleVaryant } from './karakterler';
 import { InsanKarakter, type Hareket } from './InsanKarakter';
 import { yuruyenler } from './yuruyenler';
+import { arabaSiraYeri } from './ArabaTezgahi';
 
 // Tezgah önünde sıraya giren müşteriler (iş sırası 3). Quaternius Ultimate Modular Women + Men (belge 0.9)
 // (CC0) üzerine her müşteri için farklı baş, gövde, renk ve aksesuar
@@ -45,6 +46,13 @@ function kapiYolu(d: Durum): THREE.Vector3[] {
   }
   const y = enIyi ? kenarYeri(enIyi) : { x: -3.5, z: Z0 };
   return [new THREE.Vector3(y.x, 0, ISKELE_Z), new THREE.Vector3(y.x, 0, y.z - 0.7), new THREE.Vector3(y.x, 0, y.z + 0.35)];
+}
+
+// Müşterinin ilk yolu: dükkânın müşterisi kapıdan girer; arabanınki yoldan arabanın önüne yürür
+function ilkYol(d: Durum, m: Musteri): THREE.Vector3[] {
+  if (!m.araba) return kapiYolu(d);
+  const on = new THREE.Vector3();
+  return arabaSiraYeri(d, 0, on) === null ? kapiYolu(d) : yoldanKoltuga(on, d);
 }
 
 // Yürüyüş yolundan bir oturma yerine: kapalı alanın arkasındaysa yanından dolaşır
@@ -154,14 +162,16 @@ function TekMusteri({ musteri }: { musteri: Musteri }) {
     () => new THREE.Vector3(musteri.gelisTarafi * yolUcu(durumuOku()), 0, ISKELE_Z + ((musteri.id * 37) % 7) * 0.08 - 0.25),
     [musteri.gelisTarafi, musteri.id],
   );
-  // Sıradaki yol noktaları: önce kapının dışı, sonra içi; sonra sıradaki yeri
-  const yol = useRef<THREE.Vector3[]>(kapiYolu(durumuOku()));
+  // Sıradaki yol noktaları: önce kapının dışı, sonra içi; sonra sıradaki yeri. Arabanın
+  // müşterisi (belge 0.18b) yürüyüş yolundan arabanın önüne gelir (dükkânın arkasındaysa yanından dolaşır)
+  const yol = useRef<THREE.Vector3[]>(ilkYol(durumuOku(), musteri));
   const asama = useRef<Asama>('giris');
   const koltuk = useRef<Koltuk | null>(null);
   const kalanOturma = useRef(0);
   const kaldirildi = useRef(false);
   const hareket = useRef<Hareket>('yuru');
   const selamBitis = useRef(0); // tezgaha varınca el sallar (belge 0.12)
+  const durusAcisi = useRef(0); // durunca baktığı yön: tezgah +z; arabada arabanın arkası
   // Her müşteri farklı: baş, gövde, renkler, aksesuar müşterinin numarasından
   const varyant = useMemo(() => rastgeleVaryant(musteri.id * 7 + musteri.gorunum), [musteri.id, musteri.gorunum]);
 
@@ -184,6 +194,11 @@ function TekMusteri({ musteri }: { musteri: Musteri }) {
     if (!m || d.duraklatildi) return; // duraklatınca herkes yerinde durur
     const son = new THREE.Vector3(m.gidisTarafi * yolUcu(d), 0, ISKELE_Z);
 
+    // Arabanın müşterisi: servisten sonra (ya da sıkılınca) arabanın önünden yola, oradan gider
+    if (m.araba && m.hal === 'gidiyor' && (asama.current === 'giris' || asama.current === 'sirada')) {
+      asama.current = 'cikiyor';
+      yol.current = [...yoldanKoltuga(grup.position.clone(), d).slice(0, -1).reverse(), son];
+    }
     // Servis bitti: ya bir masaya oturur ya da doğrudan gider
     if (m.hal === 'gidiyor' && (asama.current === 'giris' || asama.current === 'sirada')) {
       const k = m.mutlu && Math.random() < OTURMA_OLASILIGI ? bosKoltuk(d) : null;
@@ -241,9 +256,13 @@ function TekMusteri({ musteri }: { musteri: Musteri }) {
       }
     } else {
       // Kendi sırasındaki yeri (dondurma ana sırada, waffle / içecek servis noktasında)
-      const kuyruk = kuyrugu(m.urun);
+      const kuyruk = musteriKuyrugu(m);
       const sira = siradakiler(d, kuyruk).findIndex((x) => x.id === m.id);
-      siraYeri(sira, hedef, kuyruk);
+      if (kuyruk === 'araba') {
+        durusAcisi.current = arabaSiraYeri(d, sira, hedef) ?? 0;
+        if (!m.sirada && m.hal === 'sirada' && grup.position.distanceTo(hedef) < 0.3) arabaSirasinaVardi(m.id);
+      }
+      else siraYeri(sira, hedef, kuyruk);
       // Sıranın başında yerine varınca: yardımcı servis edebilir, oyuncununsa kamera tezgaha geçer
       if (sira === 0 && m.hal === 'sirada' && grup.position.distanceTo(hedef) < 0.15) {
         if (!m.vardi) {
@@ -265,7 +284,7 @@ function TekMusteri({ musteri }: { musteri: Musteri }) {
     const yuruyor = mesafe > 0.02;
     if (yuruyor) grup.position.add(fark.clone().multiplyScalar(Math.min(1, (hiz * dt) / mesafe)));
     grup.position.y = 0;
-    const bakis = yuruyor && mesafe > 0.05 ? Math.atan2(fark.x, fark.z) : 0; // durunca tezgaha bakar
+    const bakis = yuruyor && mesafe > 0.05 ? Math.atan2(fark.x, fark.z) : durusAcisi.current; // durunca tezgaha (arabaya) bakar
     let aci = bakis - grup.rotation.y;
     aci = Math.atan2(Math.sin(aci), Math.cos(aci)); // en kısa yoldan dön
     grup.rotation.y += aci * Math.min(1, dt * 8);

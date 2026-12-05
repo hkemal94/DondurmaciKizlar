@@ -48,6 +48,13 @@ export function anlikHava(plan: HavaPlani, dakika: number): Hava {
 export function havaGelisCarpani(h: Hava) {
   return (h === 'sicak' ? H.sicakGelis : h === 'bulutlu' ? H.bulutluGelis : h === 'yagmurlu' ? H.yagmurluGelis : 100) / 100;
 }
+// Seyyar araba (belge 0.18b; Kemal, 5 Aralık 2026: "hafif etki"): sıcakta daha çok, yağmurda daha
+// az satış. Araba kendi satarken satış sayısını, elle serviste arabaya gelen müşteriyi çarpar.
+// Oranlar ayar dosyasında (araba bölümü), DENEME.
+export function arabaHavaCarpani(h: Hava) {
+  const A = AYAR.araba;
+  return Math.max(0.05, (h === 'sicak' ? A.sicakSatis : h === 'bulutlu' ? A.bulutluSatis : h === 'yagmurlu' ? A.yagmurluSatis : 100) / 100);
+}
 // İçecek siparişinin ağırlık çarpanı
 export function havaIcecekCarpani(h: Hava) {
   return h === 'sicak' ? H.sicakIcecek / 100 : 1;

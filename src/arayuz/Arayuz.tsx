@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   acilisiKapat,
+  arabaElleMi,
   devamEt,
   egitimGor,
   altlikSec,
@@ -285,7 +286,8 @@ function suslemeHatirlatmasi(durum: ReturnType<typeof useDurum>): string | null 
 // Sağ kenardaki sütun: Geri al ve (top varken) süslemeler
 function SuslemeDugmeleri() {
   const durum = useDurum();
-  if (durum.kamera !== 'tezgah' || durum.istasyon !== 'dondurma') return null;
+  const elle = arabaElleMi(durum);
+  if (durum.kamera !== 'tezgah' || (durum.istasyon !== 'dondurma' && !elle)) return null;
   return (
     <div className="susleme-dugmeleri">
       <button className="dugme dugme-geri" data-egitim="geriAl" disabled={!geriAlinabilir(durum)} onClick={geriAl}>
@@ -294,7 +296,8 @@ function SuslemeDugmeleri() {
         </span>
         {m('geriAl.dugme')}
       </button>
-      {durum.toplar.length > 0 && SUSLEMELER.map((s) => (
+      {/* Arabada süsleme yok (belge 0.18b, Kemal 5 Aralık 2026: siparişler sade) */}
+      {durum.toplar.length > 0 && !elle && SUSLEMELER.map((s) => (
         <button
           key={s}
           data-egitim={`susleme-${s}`}
@@ -806,11 +809,17 @@ export function Arayuz() {
     );
 
   const tezgahta = durum.kamera === 'tezgah';
+  const elle = arabaElleMi(durum);
   if (!tezgahta && durum.insaat) ipucu = durum.seciliParsel ? null : 'insaat.ipucu';
   else if (!tezgahta && durum.yerlestirme) ipucu = ESYALAR.some((e) => depodaki(e.id, durum) > 0) || durum.seciliEsya ? 'yerlestir.ipucu' : 'yerlestir.bos';
-  else if (!tezgahta) ipucu = durum.hazirlik ? 'ipucu.hazirlik' : durum.arabada ? (durum.acik ? 'ipucu.araba' : null) : musteri ? 'ipucu.siparisVar' : durum.acik ? 'ipucu.musteriYok' : null;
-  // Makine istasyonunda (belge 0.5)
-  const makinede = durum.istasyon !== 'dondurma';
+  else if (!tezgahta)
+    ipucu = durum.hazirlik
+      ? 'ipucu.hazirlik'
+      : elle
+        ? musteri ? 'ipucu.arabaElle' : durum.acik ? 'ipucu.musteriYok' : null
+        : durum.arabada ? (durum.acik ? 'ipucu.araba' : null) : musteri ? 'ipucu.siparisVar' : durum.acik ? 'ipucu.musteriYok' : null;
+  // Makine istasyonunda (belge 0.5); arabada elle serviste hep kepçe (belge 0.18b)
+  const makinede = !elle && durum.istasyon !== 'dondurma';
   if (tezgahta && makinede) ipucu = makineIpucu(durum) ?? (musteri ? null : durum.acik ? 'ipucu.musteriYok' : null);
 
   return (
@@ -848,7 +857,8 @@ export function Arayuz() {
             <button className="dugme dugme-simge" aria-label={m('kamera.dukkan')} title={m('kamera.dukkan')} onClick={() => kameraSec('dukkan')}>
               <span className="dukkan-simge" aria-hidden />
             </button>
-            {durum.acikAltliklar.map((a) => (
+            {/* Arabada yalnız külah (belge 0.18b) */}
+            {(elle ? (['kulah'] as const) : durum.acikAltliklar).map((a) => (
               <button
                 key={a}
                 data-egitim={`altlik-${a}`}
@@ -918,8 +928,16 @@ export function Arayuz() {
             <button className="dugme dugme-servis" onClick={guneBasla}>
               {m('gunBasi.basla')}
             </button>
+          ) : elle ? (
+            // Arabada elle servis (belge 0.18b): satış paneli ve arabanın yakın planına geçiş
+            <>
+              <ArabaPaneli />
+              <button className={`dugme dugme-servis ${musteri ? 'dikkat' : ''}`} onClick={() => kameraSec('tezgah')}>
+                {m('kamera.araba')}
+              </button>
+            </>
           ) : durum.arabada ? (
-            // Seyyar araba (belge 0.18): oyuncu bugün arabada; tezgaha geçilmez
+            // Seyyar araba (belge 0.18): araba kendi satıyor; tezgaha geçilmez
             <ArabaPaneli />
           ) : (
             <button className={`dugme dugme-servis ${musteri ? 'dikkat' : ''}`} data-egitim="tezgah" onClick={() => kameraSec('tezgah')}>

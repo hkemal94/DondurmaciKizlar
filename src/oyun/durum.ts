@@ -124,7 +124,7 @@ import { toplamaEkle } from './toplamlar';
 import { pullariKontrolEt } from '../pul/kazanma';
 import { bekleyenPulDuyurusu, pulDuyurusuEkle, pulDuyurusuGosterildi } from '../pul/duyuru';
 import { AYAR } from './ayarlar';
-import { anlikHava, havaGelisCarpani, havaIcecekCarpani, havaPlaniOku, havaPlaniUret, type HavaPlani } from './hava';
+import { anlikHava, arabaHavaCarpani, havaGelisCarpani, havaIcecekCarpani, havaPlaniOku, havaPlaniUret, type HavaPlani } from './hava';
 import { BASLANGIC_URUNLERI, TEZGAH_URUNLERI, dizilisiOku, varsayilanDizilis, yuvaSayisi } from './tezgahUrunleri';
 import { altlikAnahtari, artir, azalt, birimMaliyet, dondurmaAnahtari, eksik, icecekAnahtari, kapasite, miktar, stokKalemleri, stokuOku, suslemeAnahtari, type Stok } from './stok';
 import { ekranAyariniOku } from '../arayuz/ekranAyari';
@@ -185,6 +185,8 @@ export interface Musteri {
   makine: MakineSiparisi;
   vardi: boolean; // sıradaki yerine (tezgaha) vardı
   gedikli?: boolean; // tekrar gelen müşteri (belge 0.15c)
+  araba?: boolean; // seyyar arabanın önüne gelen müşteri (elle servis, belge 0.18b)
+  sirada?: boolean; // arabanın sırasındaki yerine vardı (kapanışta yoldakiler gider)
 }
 
 // Gedikli müşteri (belge 0.15c; "Sonraki fikirler": aynı yüz tekrar gelir):
@@ -354,7 +356,16 @@ export interface Durum {
   gedikliler: Gedikli[];
   // Seyyar araba (belge 0.18): oyuncu bugün arabada; dükkânı yardımcılar işletir (kaydedilmez)
   arabada: boolean;
+  // Seyyar araba, 2. parça (belge 0.18b): elle servis mi, araba kendi mi satar; arabadaki
+  // çeşitler elle seçildiyse onlar, "Otomatik" açıksa dünün en çok satanları (kayıtta saklanır)
+  arabaModu: ArabaModu;
+  arabaSecimi: number[];
+  arabaOtomatik: boolean;
+  sonrakiArabaGelis: number; // arabaya bir sonraki müşterinin geleceği an (ms; kaydedilmez)
 }
+
+// Arabada elle servis (oyuncu kepçeyle satar) ya da araba kendi satar (rölanti)
+export type ArabaModu = 'elle' | 'kendi';
 
 // Waffle yapımı (belge 0.5) ve içecek standı (0.6)
 export type MakineAsamasi = 'bos' | 'dokuluyor' | 'pisiyor' | 'acildi' | 'servis';
@@ -503,6 +514,10 @@ let durum: Durum = {
   yarinHava: null,
   gedikliler: [],
   arabada: false,
+  arabaModu: 'elle',
+  arabaSecimi: [],
+  arabaOtomatik: true,
+  sonrakiArabaGelis: 0,
   insaat: false,
   seciliParsel: null,
   yerlestirme: false,
@@ -546,7 +561,7 @@ function guncelle(yeni: Partial<Durum>) {
 
 // Oyuncunun yaptığı her işlem (yanlış bile olsa) öndeki müşterinin sabrını sıfırlar.
 function islemYapildi() {
-  if (durum.sabirMusteri !== null) durum = { ...durum, sabirBasi: durum.dakika };
+  if (durum.sabirMusteri !== null) durum = { ...durum, sabirBasi: sabirSaati() };
 }
 
 export function durumuOku() {
@@ -693,8 +708,8 @@ function mevcutStok(): Mevcut {
 }
 
 // Pahalı çeşit daha seyrek istenir: ağırlık (makul / fiyat)²; stokta olmayan hiç istenmez
-function agirlikliCesit(mevcut: Mevcut) {
-  const adaylar = durum.vitrin.filter((c) => mevcut[dondurmaAnahtari(c)] >= 1);
+function agirlikliCesit(mevcut: Mevcut, cesitler: number[] = durum.vitrin) {
+  const adaylar = cesitler.filter((c) => mevcut[dondurmaAnahtari(c)] >= 1);
   if (!adaylar.length) return null;
   const agirliklar = adaylar.map((c) => Math.pow(makulFiyat(c) / cesitFiyati(c), 2));
   let z = Math.random() * agirliklar.reduce((a, b) => a + b, 0);
@@ -706,14 +721,15 @@ function agirlikliCesit(mevcut: Mevcut) {
 }
 
 // Stok yetmiyorsa null (o müşteri dondurma istemez)
-function rastgeleDondurma(enCokTop: number, ikiSuslemeOlabilir: boolean, mevcut: Mevcut = mevcutStok()): Omit<Siparis, 'ikinci'> | null {
+// cesitler: hangi küvetlerden istenir (dükkânda vitrin, arabada arabanın çeşitleri, belge 0.18b)
+function rastgeleDondurma(enCokTop: number, ikiSuslemeOlabilir: boolean, mevcut: Mevcut = mevcutStok(), cesitler: number[] = durum.vitrin): Omit<Siparis, 'ikinci'> | null {
   const altliklar = durum.acikAltliklar.filter((a) => mevcut[altlikAnahtari(a)] >= 1);
   if (!altliklar.length) return null;
   const z = Math.random();
   const sayi = Math.min(enCokTop, z < 0.5 ? 1 : z < 0.85 ? 2 : 3);
   const kuvetler: number[] = [];
   for (let i = 0; i < sayi; i++) {
-    const c = agirlikliCesit(mevcut);
+    const c = agirlikliCesit(mevcut, cesitler);
     if (c === null) break;
     kuvetler.push(c);
     mevcut[dondurmaAnahtari(c)] -= 1;
@@ -760,17 +776,23 @@ export function musteriyiKaldir(id: number) {
   guncelle({ musteriler: durum.musteriler.filter((m) => m.id !== id) });
 }
 
-export type Kuyruk = 'ana' | 'servis';
+// Üç sıra: dükkânın ana sırası, ikinci servis noktası ve seyyar arabanın önü (belge 0.18b)
+export type Kuyruk = 'ana' | 'servis' | 'araba';
 export function kuyrugu(urun: Istasyon): Kuyruk {
   return urun === 'dondurma' ? 'ana' : 'servis';
 }
+export function musteriKuyrugu(m: Musteri): Kuyruk {
+  return m.araba ? 'araba' : kuyrugu(m.urun);
+}
 export function siradakiler(d: Durum, k: Kuyruk) {
-  return d.musteriler.filter((m) => m.hal === 'sirada' && kuyrugu(m.urun) === k);
+  return d.musteriler.filter((m) => m.hal === 'sirada' && musteriKuyrugu(m) === k);
 }
 
 // Oyuncunun baktığı müşteri: kendi istasyonunun sırasında öndeki ve onun ürününü isteyen
 export function ondekiMusteri(d: Durum = durum): Musteri | undefined {
-  // Arabadayken (belge 0.18) oyuncu dükkânda kimseye bakmaz
+  // Arabada elle servis (belge 0.18b): oyuncu arabanın önündeki sıraya bakar
+  if (arabaElleMi(d)) return siradakiler(d, 'araba')[0];
+  // Araba kendi satarken (belge 0.18) oyuncu dükkânda kimseye bakmaz
   if (d.arabada) return undefined;
   const m = siradakiler(d, kuyrugu(d.istasyon))[0];
   return m && m.urun === d.istasyon ? m : undefined;
@@ -834,6 +856,7 @@ function rastgeleMakineSiparisi(): MakineSiparisi {
 export function musteriDongusu(simdi: number) {
   const siradaki = durum.musteriler.filter((m) => m.hal === 'sirada').length;
   if (!durum.acik || durum.gunSonu || durum.hazirlik || durum.duraklatildi) return; // kapanınca, gün başlamadan ve duraklatınca müşteri gelmez
+  arabaMusteriDongusu(simdi);
   if (simdi < durum.sonrakiGelis) return;
   // Ürün: açık istasyonlardan biri; her sıranın kendi sınırı var
   const egitimde = ilkSiparisEgitimi();
@@ -907,6 +930,61 @@ export function musteriDongusu(simdi: number) {
     sonrakiGelis: simdi + bekle,
     grupKalan,
     grupZamanlari,
+  });
+}
+
+// Arabanın siparişi (Kemal, 5 Aralık 2026: "sadeleşsin"): yalnız külah, 1 ya da 2 top, süsleme yok;
+// yalnız arabanın çeşitlerinden. İki toplu olma payı DENEME (ayar dosyası). Stok yetmezse null.
+function arabaSiparisi(): Omit<Siparis, 'ikinci'> | null {
+  const mevcut = mevcutStok();
+  if (mevcut[altlikAnahtari('kulah')] < 1) return null;
+  const sayi = Math.random() * 100 < AYAR.araba.ikiTopPayi ? 2 : 1;
+  const kuvetler: number[] = [];
+  for (let i = 0; i < sayi; i++) {
+    const c = agirlikliCesit(mevcut, arabaCesitleri());
+    if (c === null) break;
+    kuvetler.push(c);
+    mevcut[dondurmaAnahtari(c)] -= 1;
+  }
+  return kuvetler.length ? { altlik: 'kulah', kuvetler, susleme: [] } : null;
+}
+
+// Seyyar arabada elle servis (belge 0.18b): arabanın önüne ayrı bir sıra gelir. Siparişler
+// sade (yalnız külah, 1–2 top), yalnız arabanın çeşitlerinden.
+// Geliş aralığı gerçek saniyeyle, dükkândaki aralıkla aynı; hava arabaya ayrıca etki eder.
+function arabaMusteriDongusu(simdi: number) {
+  if (!arabaElleMi() || simdi < durum.sonrakiArabaGelis) return;
+  const sirada = siradakiler(durum, 'araba').length;
+  if (sirada >= Math.max(1, AYAR.araba.siraEnCok)) {
+    guncelle({ sonrakiArabaGelis: simdi + 1500 });
+    return;
+  }
+  const siparis = arabaSiparisi();
+  if (!siparis) {
+    // Arabanın çeşitleri ya da külahı bitti: müşteri gelmez, ceza yok
+    guncelle({ sonrakiArabaGelis: simdi + 1500 });
+    return;
+  }
+  const [en, enCok] = GELIS_ARALIGI;
+  const taban = sirada === 0 ? 1500 : ((en + Math.random() * (enCok - en)) * gelisCarpani()) / saatYogunlugu();
+  guncelle({
+    musteriler: [
+      ...durum.musteriler,
+      {
+        id: ++sonId,
+        gorunum: Math.floor(Math.random() * MUSTERI_GORUNUM_SAYISI),
+        siparis,
+        hal: 'sirada',
+        mutlu: false,
+        gelisTarafi: Math.random() < 0.5 ? 1 : -1,
+        gidisTarafi: Math.random() < 0.5 ? 1 : -1,
+        urun: 'dondurma',
+        makine: { susleme: [], icecekler: [] },
+        vardi: false,
+        araba: true,
+      },
+    ],
+    sonrakiArabaGelis: simdi + taban / arabaHavaCarpani(havaNe()),
   });
 }
 
@@ -1009,7 +1087,10 @@ export function servisEt() {
     // müşteri küçük bahşiş bırakır; seri bozulunca ceza yok, sıfırlanır.
     const seri = butunToplar.every((t) => t.sonuc === 'mukemmel') ? durum.mukemmelSeri + 1 : 0;
     const bahsis = bahsisHesapla(seri);
-    const miktar = verilen.reduce((t, u) => t + urunFiyati(u), 0) + bahsis;
+    // Arabada elle satış (Kemal, 5 Aralık 2026: "elle servise ek kazanç"): dondurmanın tutarı
+    // ayar dosyasındaki çarpanla büyür (DENEME); bahşiş aynı
+    const arabaCarpani = musteri.araba ? Math.max(0, AYAR.araba.elleKazanc) / 100 : 1;
+    const miktar = Math.round(verilen.reduce((t, u) => t + urunFiyati(u), 0) * arabaCarpani) + bahsis;
     const hamPuan = butunToplar.reduce((t, top) => t + SONUC_PUANI[top.sonuc], 0) / butunToplar.length;
     // Makulün %20'sinden fazla pahalı çeşitler memnuniyeti biraz düşürür
     const pahalilik = butunToplar.reduce((t, top) => t + Math.min(1, Math.max(0, (cesitFiyati(top.kuvet) / makulFiyat(top.kuvet) - 1.2) * 1.5)), 0) / butunToplar.length;
@@ -1040,6 +1121,8 @@ export function servisEt() {
         bahsis: durum.gunluk.bahsis + bahsis,
         puanlar: [...durum.gunluk.puanlar, puan],
         besYildiz: durum.gunluk.besYildiz + (puan >= 4.5 ? 1 : 0),
+        // Arabada elle satılan (belge 0.18b): gün sonundaki "Seyyar araba" satırına da girer
+        ...(musteri.araba ? { araba: durum.gunluk.araba + miktar, arabaSatis: durum.gunluk.arabaSatis + 1 } : {}),
       },
       yorumlar: [...durum.yorumlar, { yildiz: puan, neden: dondurmaNedeni(butunToplar.map((t) => t.sonuc), pahalilik, puan), gorunum: musteri.gorunum }],
       musteriler: durum.musteriler.map((m) => (m.id === id ? { ...m, hal: 'gidiyor', mutlu: true } : m)),
@@ -1157,6 +1240,8 @@ export function zamanIlerlet(gecenMs: number) {
   // İlk sipariş eğitiminde müşteri gelince saat (ve sabır) durur
   if (ilkSiparisEgitimi() && durum.musteriler.some((m) => m.hal === 'sirada')) return;
   if (durum.acik) {
+    // Sabrın gerçek saati (belge 0.18b): saat hızlansa da normal hızda akar
+    gercekDakika += Math.min(gecenMs, 1000) / OYUN_DAKIKASI_MS;
     birikenMs += Math.min(gecenMs, 1000); // sekme arkadayken gün akıp gitmesin
     const adimMs = adimSuresi();
     const adim = Math.floor(birikenMs / adimMs);
@@ -1169,7 +1254,7 @@ export function zamanIlerlet(gecenMs: number) {
       if (dg && durum.dakika < dg.dakika && dakika >= dg.dakika) haberVer(`haber.hava.${dg.hava}`);
       const onceki = durum.dakika;
       guncelle({ dakika, acik: dakika < uzunluk });
-      if (durum.arabada) arabaSatislari(onceki, dakika);
+      if (durum.arabada && durum.arabaModu === 'kendi') arabaSatislari(onceki, dakika);
     }
     sabirKontrol();
     return;
@@ -1185,16 +1270,18 @@ export function zamanIlerlet(gecenMs: number) {
     guncelle({ dakika: durum.dakika + mesaiAdimi * ADIM });
   }
   // Kimsenin bakmadığı istasyonun sırasında kalan müşteri cezasız gider
-  const bakan = (ist: Istasyon) => ist === oyuncuIstasyonu() || durum.yardimcilar.some((y) => y.istasyon === ist);
-  if (durum.musteriler.some((m) => m.hal === 'sirada' && !bakan(m.urun)))
-    guncelle({ musteriler: durum.musteriler.map((m) => (m.hal === 'sirada' && !bakan(m.urun) ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
+  // Arabanın sırasına (belge 0.18b) elle serviste oyuncu bakar: kapanışta dükkândaki gibi servis sürer
+  // Arabaya henüz varmamış (yolda yürüyen) müşteri kapanışta cezasız gider (Kemal, 5 Aralık 2026)
+  const bakan = (m: Musteri) => (m.araba ? arabaElleMi() && !!m.sirada : m.urun === oyuncuIstasyonu() || durum.yardimcilar.some((y) => y.istasyon === m.urun));
+  if (durum.musteriler.some((m) => m.hal === 'sirada' && !bakan(m)))
+    guncelle({ musteriler: durum.musteriler.map((m) => (m.hal === 'sirada' && !bakan(m) ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
   // Arabada geçen gün (belge 0.18, "fazla mesai şişmesin"): oyuncu dükkânda değil; kapanışta
   // sıra yardımcıların yavaş elinde saatlerce uzuyordu (30 Kasım 2026: 02.55'e kadar). Kapanınca
   // yardımcıların elindeki sipariş biter, sırada bekleyenler yukarıdaki gibi cezasız gider.
   if (durum.arabada) {
     const elde = new Set(Object.values(durum.yardimciIsleri).map((i) => i.musteri));
-    if (durum.musteriler.some((m) => m.hal === 'sirada' && !elde.has(m.id)))
-      guncelle({ musteriler: durum.musteriler.map((m) => (m.hal === 'sirada' && !elde.has(m.id) ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
+    const gider = (m: Musteri) => m.hal === 'sirada' && !elde.has(m.id) && !m.araba;
+    if (durum.musteriler.some(gider)) guncelle({ musteriler: durum.musteriler.map((m) => (gider(m) ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
   }
   const bekleyen = durum.musteriler.some((m) => m.hal === 'sirada');
   if (!bekleyen && durum.asama === 'altlikSec') {
@@ -1238,15 +1325,58 @@ export function arabaYerinde(d: Durum = durum) {
 export function arabaSecilebilir(d: Durum = durum) {
   return !!arabaYerinde(d) && d.yardimcilar.length > 0;
 }
-// Arabadaki çeşitler: vitrinin ilk birkaçı (az çeşit)
-export function arabaCesitleri(d: Durum = durum) {
-  return d.vitrin.slice(0, Math.max(1, AYAR.araba.cesitSayisi));
+// Bugün oyuncu arabada kendi eliyle mi satıyor (belge 0.18b)
+export function arabaElleMi(d: Durum = durum) {
+  return d.arabada && d.arabaModu === 'elle';
 }
+// Arabadaki çeşitler (belge 0.18b): bugünkü vitrinden (stok dükkânla ortak). "Otomatik" açıksa
+// vitrindekilerden dün en çok satanlar (dün satış yoksa vitrinin ilk çeşitleri); değilse sabah
+// elle seçilenler. Seçilenler vitrinde değilse vitrinin ilk çeşitleri gelir.
+export function arabaCesitSayisi(d: Durum = durum) {
+  return Math.max(1, Math.min(AYAR.araba.cesitSayisi, d.vitrin.length));
+}
+export function arabaCesitleri(d: Durum = durum) {
+  const sayi = arabaCesitSayisi(d);
+  if (d.arabaOtomatik) {
+    const sira = new Map(d.vitrin.map((c, i) => [c, i]));
+    return [...d.vitrin].sort((a, b) => (d.dunkuSatislar[b] ?? 0) - (d.dunkuSatislar[a] ?? 0) || sira.get(a)! - sira.get(b)!).slice(0, sayi);
+  }
+  const secili = d.arabaSecimi.filter((c) => d.vitrin.includes(c)).slice(0, sayi);
+  return secili.length ? secili : d.vitrin.slice(0, sayi);
+}
+// Sabah seçim ekranında bir çeşide dokununca: arabaya girer ya da çıkar; "Otomatik" kapanır
+export function arabaCesidiDegistir(cesit: number) {
+  if (!durum.hazirlik || !durum.vitrin.includes(cesit)) return;
+  const simdiki = arabaCesitleri();
+  let yeni: number[];
+  if (simdiki.includes(cesit)) {
+    if (simdiki.length <= 1) return; // araba boş kalmaz
+    yeni = simdiki.filter((c) => c !== cesit);
+  } else {
+    if (simdiki.length >= arabaCesitSayisi()) return;
+    yeni = [...simdiki, cesit];
+  }
+  guncelle({ arabaSecimi: yeni, arabaOtomatik: false });
+  kaydet();
+}
+export function arabaOtomatikSec(acik: boolean) {
+  guncelle({ arabaOtomatik: acik, ...(acik ? {} : { arabaSecimi: arabaCesitleri() }) });
+  kaydet();
+}
+export function arabaModuSec(mod: ArabaModu) {
+  guncelle({ arabaModu: mod });
+  kaydet();
+}
+// Rölantide satış payı: hava satış sayısını kesirli değiştirir, kesirler birikir
+let arabaSatisPayi = 0;
 // Saat ilerledikçe her satış aralığında bir tek toplu külah satılır; stok
-// (çeşit ve külah) dükkânla ortak. Biten çeşit satılmaz; ceza yok.
+// (çeşit ve külah) dükkânla ortak. Biten çeşit satılmaz; ceza yok. Hava (belge 0.18b):
+// sıcakta daha çok, yağmurda daha az satış (oranlar ayar dosyasında, DENEME).
 function arabaSatislari(onceki: number, simdiki: number) {
   const aralik = Math.max(1, AYAR.araba.satisAraligi);
-  const kac = Math.floor(simdiki / aralik) - Math.floor(onceki / aralik);
+  arabaSatisPayi += (Math.floor(simdiki / aralik) - Math.floor(onceki / aralik)) * arabaHavaCarpani(havaNe());
+  const kac = Math.floor(arabaSatisPayi);
+  arabaSatisPayi -= kac;
   for (let n = 0; n < kac; n++) {
     const mevcut = mevcutStok();
     if (mevcut[altlikAnahtari('kulah')] < 1) return;
@@ -1363,9 +1493,11 @@ export function haberVer(anahtar: string, degerler?: Haber['degerler'], gecis?: 
 function gunuBaslat() {
   haberVer('haber.gunBasladi', { gun: durum.gun });
   birikenMs = 0;
+  arabaSatisPayi = 0;
+  gercekDakika = 0;
   guncelle({ hedefler: hedefleriUret(), yorumlar: [], grupZamanlari: grupZamanlariUret(), grupKalan: 0 });
   guncelle({ istasyonSecimi: false, makine: bosMakine(), yardimciIsleri: {} });
-  guncelle({ hazirlik: false, sonrakiGelis: 0, yerlestirme: false, seciliEsya: null, surukleme: null, tutulan: null, onizleme: null });
+  guncelle({ hazirlik: false, sonrakiGelis: 0, sonrakiArabaGelis: 0, yerlestirme: false, seciliEsya: null, surukleme: null, tutulan: null, onizleme: null });
   kaydet();
 }
 
@@ -1378,6 +1510,13 @@ export function kameraSec(kamera: Kamera) {
 
 // Müşteri sıradaki yerine (tezgaha) varınca sahne bunu çağırır. Yardımcılar
 // yalnız varmış müşteriye servis eder.
+// Arabanın müşterisi sıradaki yerine varınca sahne bunu çağırır (belge 0.18b)
+export function arabaSirasinaVardi(id: number) {
+  const m = durum.musteriler.find((x) => x.id === id);
+  if (!m || m.sirada) return;
+  guncelle({ musteriler: durum.musteriler.map((x) => (x.id === id ? { ...x, sirada: true } : x)) });
+}
+
 export function musteriVardi(id: number) {
   const m = durum.musteriler.find((x) => x.id === id);
   if (!m || m.vardi) return;
@@ -1387,9 +1526,9 @@ export function musteriVardi(id: number) {
 let sonKarsilanan = 0;
 // Öndeki müşteri tezgaha vardığında sahne bunu çağırır (her müşteri için bir kez).
 export function musteriTezgahaVardi(id: number) {
-  if (id === sonKarsilanan || durum.arabada) return;
+  if (id === sonKarsilanan || (durum.arabada && !arabaElleMi())) return;
   sonKarsilanan = id;
-  guncelle({ sabirMusteri: id, sabirBasi: durum.dakika });
+  guncelle({ sabirMusteri: id, sabirBasi: sabirSaati() });
   // Ayarlar'dan kapatılabilir (8c); kapalıyken "Tezgaha geç" düğmesi parlar
   if (ekranAyariniOku().otoKamera) kameraSec('tezgah');
 }
@@ -1402,7 +1541,14 @@ export const SABIR_DAKIKA = AYAR.gun.sabirDakika; // Kemal, 13 Ekim: gerçekte ~
 export function sabirOrani(d: Durum = durum) {
   if (d.sabirMusteri === null || ondekiMusteri(d)?.id !== d.sabirMusteri) return null;
   // Sohbet yeteneği sabrı uzatır (8b)
-  return Math.max(0, 1 - (d.dakika - d.sabirBasi) / (SABIR_DAKIKA * (1 + yetenekEtkisi('sohbet', d.yetenekler.sohbet))));
+  return Math.max(0, 1 - (sabirSaati(d) - d.sabirBasi) / (SABIR_DAKIKA * (1 + yetenekEtkisi('sohbet', d.yetenekler.sohbet))));
+}
+
+// Sabrın saydığı saat (dakika): dükkânda oyun saati; arabada elle serviste saat hızlı aktığı için
+// gerçek saniyeyle, saat normal hızdaymış gibi (Kemal, 5 Aralık 2026: "sabır gerçek saniyeyle sayılsın")
+let gercekDakika = 0;
+function sabirSaati(d: Durum = durum) {
+  return arabaElleMi(d) ? gercekDakika : d.dakika;
 }
 
 function sabirKontrol() {
@@ -2736,6 +2882,9 @@ interface Kayit {
   havaPlani?: HavaPlani;
   yarinHava?: HavaPlani | null;
   gedikliler?: Gedikli[];
+  arabaModu?: ArabaModu;
+  arabaSecimi?: number[];
+  arabaOtomatik?: boolean;
   // Gün sonu ekranı açıkken kaydedildiyse: gün bitmiş sayılır (Kemal, 30 Kasım 2026)
   gunSonu?: boolean;
   satislar?: number[];
@@ -2791,6 +2940,9 @@ function kaydet() {
     havaPlani: durum.havaPlani,
     yarinHava: durum.yarinHava,
     gedikliler: durum.gedikliler,
+    arabaModu: durum.arabaModu,
+    arabaSecimi: durum.arabaSecimi,
+    arabaOtomatik: durum.arabaOtomatik,
     // Gün sonu ekranındayken oyun kapanırsa ertesi açılış yeni günün sabahıyla başlar;
     // bugünün satışları otomatik vitrin için yanında durur
     ...(durum.gunSonu ? { gunSonu: true, satislar: durum.satislar } : {}),
@@ -2860,6 +3012,10 @@ export function kaydiYukle() {
             .slice(0, AYAR.gedikli.enCok)
             .map((g) => ({ gorunum: g.gorunum, cesit: g.cesit, gelis: typeof g.gelis === 'number' ? g.gelis : 1 }))
         : [],
+      // Seyyar araba, 2. parça (belge 0.18b): eski kayıtta yoksa elle servis ve "Otomatik"
+      arabaModu: k.arabaModu === 'kendi' ? 'kendi' : 'elle',
+      arabaSecimi: Array.isArray(k.arabaSecimi) ? k.arabaSecimi.filter((c) => typeof c === 'number' && CESITLER[c]) : [],
+      arabaOtomatik: k.arabaOtomatik !== false,
       acikIcecekler: [...new Set([...BASLANGIC_ICECEKLERI, ...(Array.isArray(k.acikIcecekler) ? (k.acikIcecekler.filter((x) => ICECEKLER.includes(x as Icecek)) as Icecek[]) : [])])],
     });
     // Eski parçaların parası geri verildiyse hemen kaydedilir (bir kez verilsin)
@@ -3111,6 +3267,9 @@ function durumuSifirla() {
     havaPlani: { sabah: 'gunesli', degisim: null },
     yarinHava: null,
     gedikliler: [],
+    arabaModu: 'elle',
+    arabaSecimi: [],
+    arabaOtomatik: true,
     insaat: false,
     seciliParsel: null,
     yerlestirme: false,
@@ -3525,13 +3684,17 @@ function bahsisHesapla(seri: number) {
 // ---- Günlük hedefler, yorumlar, sıranın dalgası (belge 0.12, 8c) ----
 const HEDEF_TURLERI: HedefTuru[] = ['musteri', 'mukemmel', 'kazanc', 'besYildiz', 'waffle', 'icecek'];
 const ARABA_HEDEFLERI: HedefTuru[] = ['kazanc'];
+// Arabada elle servis günü (Kemal, 5 Aralık 2026: "normal hedefler"): oyuncu kepçeyle satar
+const ARABA_ELLE_HEDEFLERI: HedefTuru[] = ['musteri', 'mukemmel', 'besYildiz', 'kazanc'];
 
 function hedefleriUret(): Hedef[] {
   const h = AYAR.hedef;
   // Arabada geçen gün (Kemal, 30 Kasım 2026: "Arabaya uygun hedefler"): oyuncu tezgaha geçmez,
   // gün gerçekte kısa sürer; yalnız arabanın da katkı verdiği kazanç hedefi çıkar
   // (MÜKEMMEL top, yıldız ve müşteri sayısı oyuncunun elinden ve dükkânın gerçek süresinden gelir)
-  const adaylar = durum.arabada
+  const adaylar = arabaElleMi()
+    ? ARABA_ELLE_HEDEFLERI
+    : durum.arabada
     ? ARABA_HEDEFLERI
     : HEDEF_TURLERI.filter((t) => (t === 'waffle' ? istasyonKurulu('waffle') : t === 'icecek' ? istasyonKurulu('icecek') : true));
   const secilen: HedefTuru[] = [];
@@ -3540,7 +3703,10 @@ function hedefleriUret(): Hedef[] {
     if (!secilen.includes(t)) secilen.push(t);
   }
   const buyume = 1 + h.seviyeArtisi * (seviye('ana', durum.exp.ana) - 1);
-  return secilen.map((tur) => ({ tur, hedef: Math.max(1, Math.round(h[tur] * buyume)), tamam: false }));
+  // Elle servis günü gün gerçekte saatin hızı kadar kısa: hedefler o kadar küçülür
+  // (Kemal, 5 Aralık 2026: "3 kat hızlıysa üçte biri")
+  const kisalma = arabaElleMi() ? Math.max(1, AYAR.araba.rolanti) : 1;
+  return secilen.map((tur) => ({ tur, hedef: Math.max(1, Math.round((h[tur] * buyume) / kisalma)), tamam: false }));
 }
 
 export function hedefIlerlemesi(h: Hedef, d: Durum = durum) {

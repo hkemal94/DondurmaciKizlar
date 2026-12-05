@@ -927,7 +927,7 @@
     },
     "araba": {
       "ad": "Seyyar araba",
-      "aciklama": "Sabah \"bugün arabada çalış\" seçilince: dükkânı yardımcılar işletir, oyuncu arabada satar, saat hızlı akar (belge 0.18). Hepsi [Kemal] deneme değeri",
+      "aciklama": "Sabah \"bugün arabada çalış\" seçilince: dükkânı yardımcılar işletir, oyuncu arabada elle satar ya da araba kendi satar, saat hızlı akar (belge 0.18, 0.18b). Hepsi [Kemal] deneme değeri",
       "ayarlar": {
         "rolanti": {
           "ad": "Arabadayken saatin hızı",
@@ -945,13 +945,49 @@
           "ad": "Arabadaki çeşit sayısı",
           "deger": 3,
           "birim": "çeşit",
-          "not": "[Kemal] deneme değeri (4 Kasım 2026): Kemal onaylayınca kesinleşir; vitrinin ilk çeşitleri"
+          "not": "[Kemal] deneme değeri (4 Kasım 2026): Kemal onaylayınca kesinleşir; sabah bugünkü vitrinden seçilir ya da Otomatik (5 Aralık 2026)"
         },
         "enCok": {
           "ad": "En çok araba",
           "deger": 1,
           "birim": "araba",
           "not": "[Kemal] deneme değeri (4 Kasım 2026): Kemal onaylayınca kesinleşir"
+        },
+        "siraEnCok": {
+          "ad": "Arabada sırada en çok müşteri (elle servis)",
+          "deger": 3,
+          "birim": "kişi",
+          "not": "DENEME (5 Aralık 2026, ikinci servis noktasının sırasıyla aynı): Kemal onaylayınca kesinleşir"
+        },
+        "sicakSatis": {
+          "ad": "Çok sıcakta arabanın satışı",
+          "deger": 130,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. 100 = normal; araba kendi satarken satış sayısını, elle serviste arabaya gelen müşteriyi çarpar"
+        },
+        "bulutluSatis": {
+          "ad": "Bulutluda arabanın satışı",
+          "deger": 90,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "yagmurluSatis": {
+          "ad": "Yağmurda arabanın satışı",
+          "deger": 60,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. Ceza yok, yalnız daha az satış"
+        },
+        "elleKazanc": {
+          "ad": "Arabada elle satışın kazancı",
+          "deger": 300,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. 100 = dükkândaki fiyat; 300 = saatin hızı kadar (gün üç kat kısa), kendi satmaya yakın denge için. Bahşiş aynı"
+        },
+        "ikiTopPayi": {
+          "ad": "Arabada iki toplu külah isteme payı",
+          "deger": 35,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. Gerisi tek top; arabada yalnız külah, süsleme yok"
         }
       }
     },

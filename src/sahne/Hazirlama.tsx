@@ -1,8 +1,8 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { dolumHesapla, durumuOku, useDurum, type Susleme, type Top } from '../oyun/durum';
-import { CESITLER, KUVET_Y, kuvetKonumu } from '../oyun/kuvetler';
+import { arabaCesitleri, arabaElleMi, dolumHesapla, durumuOku, useDurum, type Durum, type Susleme, type Top } from '../oyun/durum';
+import { CESITLER, KUVET_Y, arabaKuvetKonumu, kuvetKonumu } from '../oyun/kuvetler';
 import { renk } from './renkler';
 import { TezgahtaGorunur } from './Dukkan';
 import { tezgahDikligi } from './kameraKarisimi';
@@ -22,6 +22,11 @@ function altlikYeri(hedef: THREE.Vector3) {
   return hedef.lerpVectors(ALTLIK_KONUM, ALTLIK_DIK, tezgahDikligi.deger);
 }
 const KEPCE_DURUS = new THREE.Vector3(0.6, 1.46, 0.1);
+
+// Kepçenin daldığı küvet: dükkânda vitrinde, arabada elle serviste arabanın küvetlerinde (belge 0.18b)
+export function kuvetYeri(cesit: number, d: Durum) {
+  return arabaElleMi(d) ? arabaKuvetKonumu(cesit, arabaCesitleri(d)) : kuvetKonumu(cesit, d.vitrin);
+}
 
 // Topun yarıçapı dolumla büyür; MÜKEMMEL aralığı "tam top" boyu.
 export function topYaricapi(dolum: number) {
@@ -306,7 +311,7 @@ function Kepce() {
     if (d.asama === 'dolduruyor' && d.kepceKuvet !== null) {
       // Küvete daldır: aşağı inip hafifçe ileri geri sürüklenir
       const dolum = dolumHesapla(performance.now());
-      const yer = kuvetKonumu(d.kepceKuvet, d.vitrin);
+      const yer = kuvetYeri(d.kepceKuvet, d);
       const k = { x: yer.x, renk: CESITLER[d.kepceKuvet].renk };
       hedef.set(k.x + Math.sin(clock.elapsedTime * 5) * 0.05 * yer.olcekZ, KUVET_Y + 0.07, yer.z + 0.08 * yer.olcekZ);
       topBoyu = dolum;
@@ -348,10 +353,11 @@ function Kepce() {
   );
 }
 
-export function Hazirlama() {
-  // Kepçe ve altlık yalnız tezgah görünümünde (oyuncunun eli yerinde)
+export function Hazirlama({ yer = 'dukkan' }: { yer?: 'dukkan' | 'araba' }) {
+  // Kepçe ve altlık yalnız tezgah görünümünde (oyuncunun eli yerinde); arabada elle
+  // serviste dükkândaki değil arabadaki görünür (belge 0.18b)
   return (
-    <TezgahtaGorunur>
+    <TezgahtaGorunur yer={yer}>
       <AltlikStandi />
       <AltlikVeToplar />
       <Kepce />
