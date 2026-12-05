@@ -976,6 +976,18 @@
           "deger": 60,
           "birim": "%",
           "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. Ceza yok, yalnız daha az satış"
+        },
+        "elleKazanc": {
+          "ad": "Arabada elle satışın kazancı",
+          "deger": 300,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. 100 = dükkândaki fiyat; 300 = saatin hızı kadar (gün üç kat kısa), kendi satmaya yakın denge için. Bahşiş aynı"
+        },
+        "ikiTopPayi": {
+          "ad": "Arabada iki toplu külah isteme payı",
+          "deger": 35,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. Gerisi tek top; arabada yalnız külah, süsleme yok"
         }
       }
     },

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { birimIcMi, dukkanKapilari, durumuOku, kapaliParseller, musteriKuyrugu, musteriVardi, siradakiler, type Kuyruk, musteriTezgahaVardi, musteriyiKaldir, ondekiMusteri, useDurum, type Durum, type Musteri } from '../oyun/durum';
+import { arabaSirasinaVardi, birimIcMi, dukkanKapilari, durumuOku, kapaliParseller, musteriKuyrugu, musteriVardi, siradakiler, type Kuyruk, musteriTezgahaVardi, musteriyiKaldir, ondekiMusteri, useDurum, type Durum, type Musteri } from '../oyun/durum';
 import { PARSEL, YURUYUS_Z, Z0, birimCoz, esyaOrtasi, kenarYeri, parselCoz } from '../oyun/dekorasyon';
 import { tezgahOfseti } from './kameraKarisimi';
 import { parcaYerleri } from '../oyun/makine';
@@ -258,7 +258,10 @@ function TekMusteri({ musteri }: { musteri: Musteri }) {
       // Kendi sırasındaki yeri (dondurma ana sırada, waffle / içecek servis noktasında)
       const kuyruk = musteriKuyrugu(m);
       const sira = siradakiler(d, kuyruk).findIndex((x) => x.id === m.id);
-      if (kuyruk === 'araba') durusAcisi.current = arabaSiraYeri(d, sira, hedef) ?? 0;
+      if (kuyruk === 'araba') {
+        durusAcisi.current = arabaSiraYeri(d, sira, hedef) ?? 0;
+        if (!m.sirada && m.hal === 'sirada' && grup.position.distanceTo(hedef) < 0.3) arabaSirasinaVardi(m.id);
+      }
       else siraYeri(sira, hedef, kuyruk);
       // Sıranın başında yerine varınca: yardımcı servis edebilir, oyuncununsa kamera tezgaha geçer
       if (sira === 0 && m.hal === 'sirada' && grup.position.distanceTo(hedef) < 0.15) {

@@ -286,7 +286,8 @@ function suslemeHatirlatmasi(durum: ReturnType<typeof useDurum>): string | null 
 // Sağ kenardaki sütun: Geri al ve (top varken) süslemeler
 function SuslemeDugmeleri() {
   const durum = useDurum();
-  if (durum.kamera !== 'tezgah' || durum.istasyon !== 'dondurma') return null;
+  const elle = arabaElleMi(durum);
+  if (durum.kamera !== 'tezgah' || (durum.istasyon !== 'dondurma' && !elle)) return null;
   return (
     <div className="susleme-dugmeleri">
       <button className="dugme dugme-geri" data-egitim="geriAl" disabled={!geriAlinabilir(durum)} onClick={geriAl}>
@@ -295,7 +296,8 @@ function SuslemeDugmeleri() {
         </span>
         {m('geriAl.dugme')}
       </button>
-      {durum.toplar.length > 0 && SUSLEMELER.map((s) => (
+      {/* Arabada süsleme yok (belge 0.18b, Kemal 5 Aralık 2026: siparişler sade) */}
+      {durum.toplar.length > 0 && !elle && SUSLEMELER.map((s) => (
         <button
           key={s}
           data-egitim={`susleme-${s}`}
@@ -855,7 +857,8 @@ export function Arayuz() {
             <button className="dugme dugme-simge" aria-label={m('kamera.dukkan')} title={m('kamera.dukkan')} onClick={() => kameraSec('dukkan')}>
               <span className="dukkan-simge" aria-hidden />
             </button>
-            {durum.acikAltliklar.map((a) => (
+            {/* Arabada yalnız külah (belge 0.18b) */}
+            {(elle ? (['kulah'] as const) : durum.acikAltliklar).map((a) => (
               <button
                 key={a}
                 data-egitim={`altlik-${a}`}

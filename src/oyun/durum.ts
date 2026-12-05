@@ -186,6 +186,7 @@ export interface Musteri {
   vardi: boolean; // sıradaki yerine (tezgaha) vardı
   gedikli?: boolean; // tekrar gelen müşteri (belge 0.15c)
   araba?: boolean; // seyyar arabanın önüne gelen müşteri (elle servis, belge 0.18b)
+  sirada?: boolean; // arabanın sırasındaki yerine vardı (kapanışta yoldakiler gider)
 }
 
 // Gedikli müşteri (belge 0.15c; "Sonraki fikirler": aynı yüz tekrar gelir):
@@ -932,8 +933,24 @@ export function musteriDongusu(simdi: number) {
   });
 }
 
+// Arabanın siparişi (Kemal, 5 Aralık 2026: "sadeleşsin"): yalnız külah, 1 ya da 2 top, süsleme yok;
+// yalnız arabanın çeşitlerinden. İki toplu olma payı DENEME (ayar dosyası). Stok yetmezse null.
+function arabaSiparisi(): Omit<Siparis, 'ikinci'> | null {
+  const mevcut = mevcutStok();
+  if (mevcut[altlikAnahtari('kulah')] < 1) return null;
+  const sayi = Math.random() * 100 < AYAR.araba.ikiTopPayi ? 2 : 1;
+  const kuvetler: number[] = [];
+  for (let i = 0; i < sayi; i++) {
+    const c = agirlikliCesit(mevcut, arabaCesitleri());
+    if (c === null) break;
+    kuvetler.push(c);
+    mevcut[dondurmaAnahtari(c)] -= 1;
+  }
+  return kuvetler.length ? { altlik: 'kulah', kuvetler, susleme: [] } : null;
+}
+
 // Seyyar arabada elle servis (belge 0.18b): arabanın önüne ayrı bir sıra gelir. Siparişler
-// dükkândaki gibi (altlık, 1–3 top, süsleme), yalnız arabanın çeşitlerinden ve tek dondurma.
+// sade (yalnız külah, 1–2 top), yalnız arabanın çeşitlerinden.
 // Geliş aralığı gerçek saniyeyle, dükkândaki aralıkla aynı; hava arabaya ayrıca etki eder.
 function arabaMusteriDongusu(simdi: number) {
   if (!arabaElleMi() || simdi < durum.sonrakiArabaGelis) return;
@@ -942,7 +959,7 @@ function arabaMusteriDongusu(simdi: number) {
     guncelle({ sonrakiArabaGelis: simdi + 1500 });
     return;
   }
-  const siparis = rastgeleDondurma(3, false, mevcutStok(), arabaCesitleri());
+  const siparis = arabaSiparisi();
   if (!siparis) {
     // Arabanın çeşitleri ya da külahı bitti: müşteri gelmez, ceza yok
     guncelle({ sonrakiArabaGelis: simdi + 1500 });
@@ -1070,7 +1087,10 @@ export function servisEt() {
     // müşteri küçük bahşiş bırakır; seri bozulunca ceza yok, sıfırlanır.
     const seri = butunToplar.every((t) => t.sonuc === 'mukemmel') ? durum.mukemmelSeri + 1 : 0;
     const bahsis = bahsisHesapla(seri);
-    const miktar = verilen.reduce((t, u) => t + urunFiyati(u), 0) + bahsis;
+    // Arabada elle satış (Kemal, 5 Aralık 2026: "elle servise ek kazanç"): dondurmanın tutarı
+    // ayar dosyasındaki çarpanla büyür (DENEME); bahşiş aynı
+    const arabaCarpani = musteri.araba ? Math.max(0, AYAR.araba.elleKazanc) / 100 : 1;
+    const miktar = Math.round(verilen.reduce((t, u) => t + urunFiyati(u), 0) * arabaCarpani) + bahsis;
     const hamPuan = butunToplar.reduce((t, top) => t + SONUC_PUANI[top.sonuc], 0) / butunToplar.length;
     // Makulün %20'sinden fazla pahalı çeşitler memnuniyeti biraz düşürür
     const pahalilik = butunToplar.reduce((t, top) => t + Math.min(1, Math.max(0, (cesitFiyati(top.kuvet) / makulFiyat(top.kuvet) - 1.2) * 1.5)), 0) / butunToplar.length;
@@ -1251,7 +1271,8 @@ export function zamanIlerlet(gecenMs: number) {
   }
   // Kimsenin bakmadığı istasyonun sırasında kalan müşteri cezasız gider
   // Arabanın sırasına (belge 0.18b) elle serviste oyuncu bakar: kapanışta dükkândaki gibi servis sürer
-  const bakan = (m: Musteri) => (m.araba ? arabaElleMi() : m.urun === oyuncuIstasyonu() || durum.yardimcilar.some((y) => y.istasyon === m.urun));
+  // Arabaya henüz varmamış (yolda yürüyen) müşteri kapanışta cezasız gider (Kemal, 5 Aralık 2026)
+  const bakan = (m: Musteri) => (m.araba ? arabaElleMi() && !!m.sirada : m.urun === oyuncuIstasyonu() || durum.yardimcilar.some((y) => y.istasyon === m.urun));
   if (durum.musteriler.some((m) => m.hal === 'sirada' && !bakan(m)))
     guncelle({ musteriler: durum.musteriler.map((m) => (m.hal === 'sirada' && !bakan(m) ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
   // Arabada geçen gün (belge 0.18, "fazla mesai şişmesin"): oyuncu dükkânda değil; kapanışta
@@ -1489,6 +1510,13 @@ export function kameraSec(kamera: Kamera) {
 
 // Müşteri sıradaki yerine (tezgaha) varınca sahne bunu çağırır. Yardımcılar
 // yalnız varmış müşteriye servis eder.
+// Arabanın müşterisi sıradaki yerine varınca sahne bunu çağırır (belge 0.18b)
+export function arabaSirasinaVardi(id: number) {
+  const m = durum.musteriler.find((x) => x.id === id);
+  if (!m || m.sirada) return;
+  guncelle({ musteriler: durum.musteriler.map((x) => (x.id === id ? { ...x, sirada: true } : x)) });
+}
+
 export function musteriVardi(id: number) {
   const m = durum.musteriler.find((x) => x.id === id);
   if (!m || m.vardi) return;
@@ -3675,7 +3703,10 @@ function hedefleriUret(): Hedef[] {
     if (!secilen.includes(t)) secilen.push(t);
   }
   const buyume = 1 + h.seviyeArtisi * (seviye('ana', durum.exp.ana) - 1);
-  return secilen.map((tur) => ({ tur, hedef: Math.max(1, Math.round(h[tur] * buyume)), tamam: false }));
+  // Elle servis günü gün gerçekte saatin hızı kadar kısa: hedefler o kadar küçülür
+  // (Kemal, 5 Aralık 2026: "3 kat hızlıysa üçte biri")
+  const kisalma = arabaElleMi() ? Math.max(1, AYAR.araba.rolanti) : 1;
+  return secilen.map((tur) => ({ tur, hedef: Math.max(1, Math.round((h[tur] * buyume) / kisalma)), tamam: false }));
 }
 
 export function hedefIlerlemesi(h: Hedef, d: Durum = durum) {
