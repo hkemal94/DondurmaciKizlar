@@ -277,6 +277,7 @@ isterim." Sıralama Claude'da; Kemal "şimdi" demedikçe işler bu sırayla gide
 | Deneme dükkânı | Ayrı kayıtta, ileri seviyede kurulmuş dükkân (geniş arazi, mutfak, tezgah parçaları, yardımcılar, dekor). Her açılışta baştan kurulur; yeni eklenen her şey buraya da konur. Oyuncunun kendi kaydına dokunmaz |
 | Kamera düğmeleri | Yakınlaştır / uzaklaştır / ortala'nın yanına **basılı tuttukça dönen** döndürme düğmesi ve **tek duvar düğmesi**: açık (duvarsız) → yarım (kameraya bakan duvarlar kaybolur) → kapalı (hepsi ve tavan yerinde) |
 | Haber şeridi | "Günaydın" yazısı ortadan kalkar; üstte saat ile jeton arasında bir şerit. Yeni haber ya da ipucu gelince **makul bir hızda 3 kez geçer, sonra kaybolur** (Kemal, 14 Ekim gece: "sürekli aynı yazının dönmesini sevmedim"). Genel görünümdeki ipuçları ve oyun haberleri oradan geçer. Tezgah ipuçları yerinde kalır |
+| Gizli deneme anahtarı | 5 Aralık 2026'da eklendi (0.24): Ayarlar → Sürüm satırına 7 dokunuş, kodla seviye kilitleri açık. Yayında kalkar |
 | Kayıt nerede | Şimdilik oyunun açıldığı tarayıcıda; telefon ve bilgisayar ayrı dükkân. Aynı dükkân için hesap + bulut kayıt gerekir (paket E) |
 
 ### 0.9 Karakterler (Kemal, 14 Ekim gece soru turu)
@@ -708,6 +709,19 @@ Oyun Tasarımcısı'nın 30 Kasım bakışında bulunan hatalar; pul işinden ö
 - **Ağaçlar değişmedi:** Kenney Nature Kit'in sayfası bu oturumdan açılamadı (erişim engeli); indirilemedi, ölçülemedi. Kodla çizilen zeytin, çam ve begonvil yerinde.
 - **Telefon:** yeni modeller 166–1.156 üçgen (model rehberindeki sınırların içinde); oyun paketine ~0,39 MB eklendi. Gerçek telefonda kare hızı ölçülmedi.
 - Önce / sonra: adresin sonuna `#tasarim=PARK` ve `#tasarim=KAFE` (ham hâli `-ham`). Ekran görüntüleri `docs/ekran/3b-paketler/`.
+
+### 0.24 Gizli deneme anahtarı (Kemal, 5 Aralık 2026; öneri, `ajans/deneme-anahtari`)
+
+Kemal (telefon haftası): "deneme sürecinde bana tüm bölümler açık olsun, ben olduğumu anla"; seçimi **gizli deneme anahtarı**, dört
+oyunda aynı (DK Lite, Dondurmacı Kızlar, Düzada Minigolf Club, Düzada Cards Club).
+
+| Konu | Karar |
+|---|---|
+| Nasıl açılır | Ayarlar'ın en altında yeni **Sürüm** satırı ("Deneme sürümü"). Satıra 7 kez art arda dokununca (dokunuşlar arası en çok 1,5 sn) küçük **Deneme kodu** penceresi açılır (Vazgeç · Aç; yanlışta "Kod yanlış."). Doğru 4 haneli kodla o telefon "deneme" olur, telefonda hatırlanır (oyun kaydından ayrı; "Baştan başla" silmez); Ayarlar'da "Deneme modu açık · Kapat" satırı görünür |
+| Ne açılır | Dükkân seviyesi kilitlerinin hepsi: çeşit, içecek, eşya, görünüş, tabela, vitrin büyütme, ışık, tezgah parçası, arazi, yardımcı. Alırken para yine gider |
+| Ne değişmez | Exp, seviye, yıldız, pul, gün sonu normal işler; kilit açmak ilerlemeyi doldurmaz. Seviye atlayınca "YENİ!" kartı yine gelir |
+| Mevcut deneme kolaylıklarıyla bağ | Para tarafı **geliştirme jetonu** (0.8; her açılışta 10.000) olduğu gibi kalır; kod da aynı yerde, ayar dosyasında jetonun yanında: `src/oyun/ayarlar.json` → `para` → `denemeKodu` (DENEME; KKM'nin Ayarlar sekmesinde görünür). **Deneme dükkânı** (ayrı kayıt yuvası) ayrı bir şeydir; ikisi çakışmaz, birlikte de çalışır |
+| Yayın | Mağaza sürümünden önce kalkar (yol haritası, "Yayından önce") |
 
 ## 1. Oyunun özeti ve vizyonu
 

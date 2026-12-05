@@ -11,6 +11,12 @@
           "birim": "jeton",
           "not": "Yayında 0 olur"
         },
+        "denemeKodu": {
+          "ad": "Gizli deneme kodu (Ayarlar → Sürüm satırına 7 dokunuş)",
+          "deger": 4815,
+          "birim": "kod",
+          "not": "Dört oyunda aynı kod; doğru girilen telefonda seviye kilitleri açık. Yayından önce kalkar (Kemal, 5 Aralık 2026)"
+        },
         "mukemmelEki": {
           "ad": "MÜKEMMEL topa ek",
           "deger": 5,

@@ -759,5 +759,14 @@
   "gunSonu.yeniPulSayili": "New stamps! ({sayi})",
   "gunSonu.pullaraBak": "Stamps ›",
   "haber.yeniPul": "New stamp! Gallery → Stamps",
-  "haber.yeniPulSayili": "New stamps! ({sayi}) · Gallery → Stamps"
+  "haber.yeniPulSayili": "New stamps! ({sayi}) · Gallery → Stamps",
+  "ayarlar.surum": "Version",
+  "ayarlar.surumDeger": "Test build",
+  "denemeAnahtari.kodBaslik": "Test code",
+  "denemeAnahtari.kodNot": "Enter the code to unlock every level lock on this phone.",
+  "denemeAnahtari.ac": "Unlock",
+  "denemeAnahtari.vazgec": "Cancel",
+  "denemeAnahtari.yanlis": "Wrong code.",
+  "denemeAnahtari.acik": "Test mode on",
+  "denemeAnahtari.kapat": "Turn off"
 }

@@ -119,6 +119,7 @@ import {
   type CalisanGorunumu,
 } from './calisan';
 import { DENEME_KAYDI } from './denemeDukkani';
+import { denemeModuAcik } from './denemeAnahtari';
 import { toplamaEkle } from './toplamlar';
 import { pullariKontrolEt } from '../pul/kazanma';
 import { bekleyenPulDuyurusu, pulDuyurusuEkle, pulDuyurusuGosterildi } from '../pul/duyuru';
@@ -3437,15 +3438,19 @@ function dukkanExpi(miktar: number, puan: number) {
 }
 
 // Dükkân seviyesi kilidi: anahtarın gerektirdiği seviyeye gelindi mi
+// Gizli deneme anahtarı açıksa (denemeAnahtari.ts) kilitler açık.
 export function kilitAcik(anahtar: string, d: Durum = durum) {
+  if (denemeModuAcik()) return true;
   return seviye('dukkan', d.exp.dukkan) >= gerekenSeviye(anahtar);
 }
 // Arazi ve yardımcı: kilitliyse gereken seviye, açıksa null
 export function araziKilidi(d: Durum = durum) {
+  if (denemeModuAcik()) return null;
   const gereken = araziSeviyesi(Math.max(0, d.parseller.length - BASLANGIC_PARSELLERI.length));
   return seviye('dukkan', d.exp.dukkan) >= gereken ? null : gereken;
 }
 export function yardimciKilidi(d: Durum = durum) {
+  if (denemeModuAcik()) return null;
   const gereken = yardimciSeviyesi(d.yardimcilar.length);
   return seviye('dukkan', d.exp.dukkan) >= gereken ? null : gereken;
 }
