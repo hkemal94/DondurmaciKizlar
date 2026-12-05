@@ -759,5 +759,14 @@
   "gunSonu.yeniPulSayili": "Yeni pul! ({sayi})",
   "gunSonu.pullaraBak": "Pullar ›",
   "haber.yeniPul": "Yeni pul! Galeri → Pullar",
-  "haber.yeniPulSayili": "Yeni pul! ({sayi}) · Galeri → Pullar"
+  "haber.yeniPulSayili": "Yeni pul! ({sayi}) · Galeri → Pullar",
+  "ayarlar.surum": "Sürüm",
+  "ayarlar.surumDeger": "Deneme sürümü",
+  "denemeAnahtari.kodBaslik": "Deneme kodu",
+  "denemeAnahtari.kodNot": "Kodu girince bu telefonda bütün seviye kilitleri açılır.",
+  "denemeAnahtari.ac": "Aç",
+  "denemeAnahtari.vazgec": "Vazgeç",
+  "denemeAnahtari.yanlis": "Kod yanlış.",
+  "denemeAnahtari.acik": "Deneme modu açık",
+  "denemeAnahtari.kapat": "Kapat"
 }

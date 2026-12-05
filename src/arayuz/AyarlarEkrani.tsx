@@ -4,6 +4,7 @@ import { DILLER, dilSec, m, useDil, type MetinAnahtari } from '../metinler';
 import { logoAdresi } from '../sahne/logo';
 import { sesAyariniOku, sesAyariniYaz, type SesAyari } from '../ses/ses';
 import { GRAFIK_KALITELERI, ekranAyariniYaz, useEkranAyari } from './ekranAyari';
+import { denemeKoduDene, denemeModuAcik, denemeModuAyarla, surumDokunusu } from '../oyun/denemeAnahtari';
 
 // Ayarlar (Kemal, 14 Ekim): müzik ve ses, ekran (etiketler), eğitimi yeniden
 // göster, dil (Türkçe / İngilizce, 6. adım), baştan başla (onaylı). Açılış ekranından ve
@@ -13,6 +14,9 @@ export function AyarlarEkrani({ kapat, egitimSonrasi }: { kapat: () => void; egi
   const ekran = useEkranAyari();
   const dil = useDil();
   const [silmeOnayi, setSilmeOnayi] = useState(false);
+  // Gizli deneme anahtarı (Kemal, 5 Aralık 2026; src/oyun/denemeAnahtari.ts)
+  const [deneme, setDeneme] = useState(denemeModuAcik);
+  const [kodAcik, setKodAcik] = useState(false);
   const sesDegistir = (yeni: SesAyari) => {
     setSes(yeni);
     sesAyariniYaz(yeni);
@@ -114,11 +118,91 @@ export function AyarlarEkrani({ kapat, egitimSonrasi }: { kapat: () => void; egi
               </button>
             )}
           </section>
+          {/* Sürüm satırı: 7 kez art arda dokununca gizli deneme kodu penceresi */}
+          <section>
+            <div
+              className="ekran-satir surum-satir"
+              data-deneme="surum-satiri"
+              onClick={() => {
+                if (surumDokunusu() && !deneme) setKodAcik(true);
+              }}
+            >
+              <span>{m('ayarlar.surum')}</span>
+              <b>{m('ayarlar.surumDeger')}</b>
+            </div>
+            {deneme && (
+              <div className="ekran-satir deneme-satir" data-deneme="deneme-acik">
+                <span>{m('denemeAnahtari.acik')}</span>
+                <button
+                  className="dugme gel-kucuk"
+                  onClick={() => {
+                    denemeModuAyarla(false);
+                    setDeneme(false);
+                  }}
+                >
+                  {m('denemeAnahtari.kapat')}
+                </button>
+              </div>
+            )}
+          </section>
         </div>
         <div className="gel-alt">
           <span />
           <button className="dugme dugme-yeni-gun" onClick={kapat}>
             {m('ayarlar.kapat')}
+          </button>
+        </div>
+      </div>
+      {kodAcik && (
+        <DenemeKodu
+          kapat={() => setKodAcik(false)}
+          acildi={() => {
+            setKodAcik(false);
+            setDeneme(true);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+// Küçük kod penceresi: 4 haneli kod; doğruysa bu telefon deneme olur.
+function DenemeKodu({ kapat, acildi }: { kapat: () => void; acildi: () => void }) {
+  const [kod, setKod] = useState('');
+  const [yanlis, setYanlis] = useState(false);
+  const dene = () => {
+    if (denemeKoduDene(kod)) acildi();
+    else {
+      setYanlis(true);
+      setKod('');
+    }
+  };
+  return (
+    <div className="deneme-kodu-zemin" onClick={kapat}>
+      <div className="deneme-kodu" role="dialog" aria-label={m('denemeAnahtari.kodBaslik')} onClick={(e) => e.stopPropagation()}>
+        <div className="gel-baslik">{m('denemeAnahtari.kodBaslik')}</div>
+        <p className="gel-not">{m('denemeAnahtari.kodNot')}</p>
+        <input
+          className="deneme-kodu-giris"
+          type="password"
+          inputMode="numeric"
+          maxLength={4}
+          autoComplete="off"
+          autoFocus
+          aria-label={m('denemeAnahtari.kodBaslik')}
+          value={kod}
+          onChange={(e) => setKod(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') dene();
+          }}
+        />
+        <div className="deneme-kodu-hata">{yanlis ? m('denemeAnahtari.yanlis') : ''}</div>
+        <div className="deneme-kodu-dugmeler">
+          <button className="dugme gel-kucuk" onClick={kapat}>
+            {m('denemeAnahtari.vazgec')}
+          </button>
+          <button className="dugme gel-kucuk dugme-yeni-gun" onClick={dene}>
+            {m('denemeAnahtari.ac')}
           </button>
         </div>
       </div>
