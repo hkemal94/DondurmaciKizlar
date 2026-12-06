@@ -772,7 +772,7 @@ Kemal'in 5 Aralık 2026 cevapları (hepsi kesin karar). Belgede yazmayan her say
 |---|---|
 | Takvim | Kış **oyunun kendi takvimiyle** gelir: belli sayıda oyun ayından sonra kış, sonra yaz döner (gerçek takvime bakmaz) |
 | Haber | Kış gelmeden önce kayan yazıda haber çıkar |
-| Menü | Dondurma kalır; kahve, içecek, waffle öne çıkar; küçük kış paketi. **2. parçada**; bu parçada menü değişmez |
+| Menü | Dondurma kalır; kahve, içecek, waffle öne çıkar; küçük kış paketi. **2. parçada** (0.27); bu parçada menü değişmez |
 | Hava | Kar yok. Kışın yağmurlu ve bulutlu / rüzgârlı günler çoğalır; poyrazda dalga ve flamalar sertleşir; sahildeki şezlong ve şemsiyeler toplanır; gezen azalır; poyrazlı günlerde kayan yazıda feribot haberi çıkabilir |
 | Müşteri ve saat | Kışın daha az müşteri, içeride oturan çok; kış saatleri daha kısa |
 | Seyyar araba | Kışın depoda: sabahki araba kartı kapalı görünür, yaz gelince açılır |
@@ -811,6 +811,54 @@ out of storage", "In storage for winter"). Fiyatlar `src/oyun/ayarlar.json` → 
 açılış seviyesi fiyattan kilit kuralına göre değil, Kemal'in kararıyla aynı kalır (`kilit` → `esya.kafeKosesi`, `esya.seyyarAraba`).
 Kış yazıları bot tarayıcıda telefon boyunda (844 × 390, yatay) "Kışı göster" ile denendi; gerçek telefonda denenmedi.
 Ekran görüntüleri `docs/ekran/kis-metin-fiyat/`.
+
+### 0.27 Kış, ikinci parça: küçük kış paketi (Kemal, 6 Aralık 2026; öneri `ajans/kis-2-menu`)
+
+Kemal'in 6 Aralık 2026 cevapları (Oyun Tasarımcısının aday listesinden, önerilen dörtlü). Ürün **adları aday**: Kemal
+onaylayana kadar ekrandaki adlar aday listesinin ilk adlarıdır. Bütün sayılar **DENEME**: ayar dosyasında tek yerde
+(`kisMenusu` bölümü, notunda "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir"), KKM → Ayarlar'dan değişir.
+
+| Konu | Karar |
+|---|---|
+| Ürünler | Salep, adaçayı, kış waffle'ı, dondurmalı irmik helvası. Hiçbiri yeni hazırlama oyunu istemez |
+| Açılış | Öbür içecekler gibi dükkân seviyesi + para |
+| Mevsim | Yalnız kışın menüde: yazın ne görünür ne istenir; açılmış olanlar kayıtta kalır, sonraki kışa hazır |
+| Günlük hedefler | Kışın waffle ve içecek hedefinin yerine "sıcak içecek" ve "kış waffle'ı" |
+| Dondurma | Kışın da kalır, daha az istenir (0.25) |
+| Tahin-pekmez | Künyede yok; konmadı |
+
+**Nasıl çalışır (bu parçada yapılan):**
+
+- **Salep:** içecek standında, Türk kahvesi gibi **basılı tut, aralıkta bırak**; mor kupada, üstü tarçınlı. Sıcak içecek.
+  Standın üstünde aleti yok (güğüm modeli henüz yok). Açma 500 jeton, dükkân seviyesi 5, fiyat içecek fiyatı × 2,5 (Türk
+  kahvesiyle aynı; DENEME).
+- **Adaçayı:** içecek standında, çay gibi **seç ver**; çay bardağında, çaydanlıktan. Sıcak içecek. Açma 150 jeton, seviye 2,
+  fiyat × 1 (çayla aynı; DENEME).
+- **Kış waffle'ı:** waffle makinesinde dördüncü süsleme grubu **"Kış süsleri"**: çam balı, ceviz, tarçın. Oyun aynı; açılınca
+  kışın waffle siparişlerinin **%60**'ı en az bir kış süsü ister. Açma 300 jeton, seviye 9 (waffle makinesiyle aynı; DENEME).
+  Süs fiyatı öbür süslemelerle aynı.
+- **Dondurmalı helva:** camekân yok; **en sade yol** seçildi: helva, külah / kap / kup gibi bir **altlık** olarak dondurma
+  tezgahında seçilir (beyaz tabakta helva kalıbı), üstüne kepçeyle **bir top**, süslemesiz. Açılınca kışın dondurma
+  siparişlerinin **%25**'i helvalı. Topun fiyatına **6** jeton ek (kupta 5), stokta altlık gibi tabağı **2** jeton. Açma 300
+  jeton, seviye 3 (DENEME). V1–V2 pasta camekânının yeri yine açık (0.13).
+- **Açma ekranı:** Geliştir → Yeni çeşitler'in sonunda, **yalnız kışın** "Kış menüsü" başlığı ve dört kart (seviye kilidi,
+  "Al" ya da "Dükkânda"). İçecekler standı, kış waffle'ı makineyi ister; kurulmamışsa kartta "İçecek standı gerekli" /
+  "Waffle makinesi gerekli". Yazın bu başlık görünmez, kış içecekleri içecek listesinde de yok.
+- **Kışın menü:** dondurma isteği **%60**'a iner (yazdaki payın; DENEME). İçecek siparişinde sıcak içecekler (salep, adaçayı,
+  çay, Türk kahvesi, espresso) öbürlerinden **3 kat** sık istenir (DENEME). Yazın kış ürünleri stand panelinde, süsleme
+  panelinde, altlık düğmelerinde, stok listesinde görünmez ve istenmez.
+- **Kış hedefleri:** kışın hedef adayları müşteri, MÜKEMMEL top, kazanç, 5 yıldız, **kış waffle'ı** (kış süslü waffle) ve
+  **sıcak içecek** (tane tane). Sayıları waffle ve içecek hedefleriyle aynı (3; DENEME), seviyeyle aynı kuralla büyür. Kış
+  süsleri açılmadıysa kış waffle'ı hedefi, hiç sıcak içecek açık değilse sıcak içecek hedefi çıkmaz (yazın stand
+  kurulmadığındaki gibi).
+- **Görseller:** yeni ürünlerin resimleri ve modelleri **koddan çizilmiş yer tutucu** (öbür içecekler gibi): kupa, adaçayı
+  bardağı, bal / ceviz / tarçın süsleri, helva tabağı. İndirilmiş görsel yok. Asıl ikonlar Kems Ajans'tan (Canva) gelince
+  değişir.
+- **Deneme dükkânı:** dört ürün açık; yalnız kışın ("Kışı göster") görünür.
+- **Denenmeyen:** gerçek telefonda denenmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) Deneme dükkânında "Kışı
+  göster" ile denendi: Geliştir'deki kış menüsü, kış hedefleri, salepli içecek siparişi, kış süslü waffle, dondurmalı helva;
+  yazın içecek panelinde kış içeceklerinin görünmediği. Oranlar (dondurma %60, sıcak 3 kat, helva %25, kış süsü %60)
+  ölçülmedi. Ekran görüntüleri `docs/ekran/kis-2/`.
 
 ## 1. Oyunun özeti ve vizyonu
 
@@ -924,8 +972,9 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 | Konu | Durum |
 |---|---|
 | Oyunun adı | Yayına yaklaşınca (21 Ekim, 0.16) |
-| ~~Mevsim / kış dönemi ne zaman~~ | Cevaplandı (Kemal, 5 Aralık 2026): kış oyunun kendi takvimiyle gelir; belli sayıda oyun ayından sonra kış, sonra yaz döner; kış gelmeden kayan yazıda haber çıkar; kış herkese bedava. 1. parça yapıldı, menü 2. parçada (0.25) |
+| ~~Mevsim / kış dönemi ne zaman~~ | Cevaplandı (Kemal, 5 Aralık 2026): kış oyunun kendi takvimiyle gelir; belli sayıda oyun ayından sonra kış, sonra yaz döner; kış gelmeden kayan yazıda haber çıkar; kış herkese bedava. 1. parça yapıldı (0.25); menü 2. parçada (0.27) |
 | Kış sayıları (0.25) | DENEME, Kemal onaylar: bir ay 30 gün, yaz 3 ay, kış 1 ay, haber 3 gün önce; kış saatleri hafta içi 12–21, hafta sonu 11–23; müşteri sıklığı %70; oturan %80, içeriyi seçen %90; kış havası güneşli %35, çok sıcak %0, bulutlu / poyraz %35, yağmurlu %30; poyrazlı günde feribot haberi %50; gezen %40 |
+| Kış menüsü (0.27) | Ürün adları aday (Salep, Adaçayı, Kış waffle'ı / Kış süsleri, Çam balı, Ceviz, Tarçın, Dondurmalı helva). DENEME sayılar: açma fiyatı ve seviyesi (salep 500 / 5, adaçayı 150 / 2, kış waffle'ı 300 / 9, helva 300 / 3), çarpanlar (salep 2,5, adaçayı 1), helva eki 6 ve stok fiyatı 2, kışın dondurma isteği %60, sıcak içecek 3 kat, helva payı %25, kış süsü payı %60, kış hedefleri 3. Asıl ikonlar ve salep güğümü modeli bekliyor |
 | Kış yazıları (0.25) | Kış, yaz haberleri ve araba kartındaki not: ~~yer tutucu~~ → Kemal 6 Aralık 2026 (0.26). **Feribot haberi** yer tutucu; metni Kemal'in |
 | Para modelinin ayrıntıları | Makyaj paketleri satılabilir (14 Ekim); 5 Aralık 2026: paket eşyaları yalnız görünüş, mağaza kurulana kadar oyuna girmez, süsler hak kazanılınca istenen zaman konur, bayrak ve bayram süsleri satılır (0.18b). Fiyat, mağaza ve paket içerikleri açık |
 | Çalışanın, yardımcıların, mekânların adları | Kemal'in |

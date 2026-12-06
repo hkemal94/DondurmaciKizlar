@@ -21,6 +21,8 @@ import {
   arabaSecilebilir,
   arabaYerinde,
   kisMi,
+  menudekiIcecekler,
+  menudekiWaffleGruplari,
   durumuOku,
   istasyonKurulu,
   istasyonSec,
@@ -51,7 +53,6 @@ import {
   ICECEK_RENGI,
   ICECEK_TANIMI,
   ISTASYONLAR,
-  WAFFLE_GRUPLARI,
   YARDIMCI_FIYATI,
   YEVMIYE,
   type Icecek,
@@ -132,10 +133,14 @@ const SUSLEME_RENGI: Record<WaffleSusleme, string> = {
   renkliSeker: '#ff6f7d',
   hindistanCevizi: '#fffaf0',
   pudra: '#ffffff',
+  // Kış süsleri (belge 0.27): koddan çizilmiş yer tutucu simgeler
+  camBali: '#d9902a',
+  ceviz: '#8a5a2b',
+  tarcin: '#a0522d',
 };
 export function WaffleSuslemeIsareti({ s, x, y }: { s: WaffleSusleme; x: number; y: number }) {
   const renkAdi = SUSLEME_RENGI[s];
-  if (s.endsWith('Cikolata')) return <path d={`M${x - 11} ${y - 2} Q${x} ${y + 8} ${x + 11} ${y - 2}`} stroke={renkAdi} strokeWidth="5" fill="none" strokeLinecap="round" />;
+  if (s.endsWith('Cikolata') || s === 'camBali') return <path d={`M${x - 11} ${y - 2} Q${x} ${y + 8} ${x + 11} ${y - 2}`} stroke={renkAdi} strokeWidth="5" fill="none" strokeLinecap="round" />;
   if (s === 'muz' || s === 'kivi')
     return (
       <g>
@@ -151,7 +156,7 @@ export function WaffleSuslemeIsareti({ s, x, y }: { s: WaffleSusleme; x: number;
         ))}
       </g>
     );
-  if (s === 'pudra' || s === 'hindistanCevizi') return <ellipse cx={x} cy={y} rx="11" ry="5" fill={renkAdi} stroke="#cfc7ba" strokeWidth="1" />;
+  if (s === 'pudra' || s === 'hindistanCevizi' || s === 'tarcin') return <ellipse cx={x} cy={y} rx="11" ry="5" fill={renkAdi} stroke="#cfc7ba" strokeWidth="1" opacity={s === 'tarcin' ? 0.75 : 1} />;
   // Tane tane: çilek, böğürtlen, fındık
   return (
     <g>
@@ -201,8 +206,19 @@ export function IcecekResmi({ i, x = 0, y = 0 }: { i: Icecek; x?: number; y?: nu
         <ellipse cx="0" cy="-3" rx="7" ry="1.8" fill={renk} />
       </>
     );
+  else if (kap === 'kupa')
+    // Kupa (salep, belge 0.27): kulplu, üstü tarçın serpili; koddan çizilmiş yer tutucu
+    ic = (
+      <>
+        <path d="M7 -4 Q13 -3 12 3 Q11 8 6 7" fill="none" stroke="#7a3fa8" strokeWidth="2.4" />
+        <path d="M-8 -8 H8 L7 12 H-7 Z" fill="#7a3fa8" stroke={CIZGI} strokeWidth="1.1" />
+        <ellipse cx="0" cy="-8" rx="8" ry="2" fill={renk} />
+        <circle cx="-2" cy="-8" r="0.9" fill="#a0522d" />
+        <circle cx="2.5" cy="-8.3" r="0.8" fill="#a0522d" />
+      </>
+    );
   else
-    // bardak / kupa: dolu uzun bardak ve pipet
+    // bardak: dolu uzun bardak ve pipet
     ic = (
       <>
         <line x1="2" y1="-17" x2="-1" y2="4" stroke="#ff6f7d" strokeWidth="2" strokeLinecap="round" />
@@ -268,7 +284,8 @@ export function MakineDugmeleri() {
       {/* Waffle süslemeleri: üç grup yan yana, birden çok seçilebilir (belge 0.6) */}
       {waffle && a === 'acildi' && (
         <div className="waffle-susleme-paneli">
-          {WAFFLE_GRUPLARI.map((g) => (
+          {/* Kış süsleri yalnız kışın ve açıksa (belge 0.27) */}
+          {menudekiWaffleGruplari(durum).map((g) => (
             <div key={g.grup} className="waffle-grup">
               <div className="waffle-grup-ad">{m(`waffle.grup.${g.grup}` as MetinAnahtari)}</div>
               {g.suslemeler.map((s) => (
@@ -286,7 +303,8 @@ export function MakineDugmeleri() {
       {/* İçecek standı: dolaptan istenenleri al */}
       {!waffle && a === 'bos' && (
         <div className="icecek-paneli">
-          {durum.acikIcecekler.map((i) => (
+          {/* Kış içecekleri yalnız kışın (belge 0.27) */}
+          {menudekiIcecekler(durum).map((i) => (
             // Hazırlanan içecek (kahve, milkshake, taze sıkma): basılı tut, aralıkta bırak (9d)
             <button
               key={i}

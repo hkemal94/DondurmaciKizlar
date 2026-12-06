@@ -34,6 +34,7 @@ import {
   gunSonunuKapat,
   guneBasla,
   altlikDegisebilir,
+  menudekiAltliklar,
   SUSLEMELER,
   suslemeDegistir,
   suslemeBasilabilir,
@@ -211,9 +212,12 @@ function SiparisResmi({ siparis }: { siparis: Omit<Siparis, 'ikinci'> }) {
   const toplar = siparis.kuvetler.map((k) => CESITLER[k].renk);
   const kulah = siparis.altlik === 'kulah';
   const kup = siparis.altlik === 'kup';
-  // Toplar: külahta üst üste, kapta yan yana (oyundaki gibi)
+  const helva = siparis.altlik === 'helva';
+  // Toplar: külahta üst üste, kapta yan yana (oyundaki gibi); helvada helvanın üstünde
   const yerler: [number, number][] = kulah
     ? toplar.map((_, i) => [30, 40 - i * 15])
+    : helva
+      ? toplar.map((_, i) => [30, 50 - i * 15] as [number, number])
     : kup
       ? toplar.map((_, i) => [i === 1 ? 24 : i === 2 ? 36 : 30, 44 - i * 11] as [number, number])
     : toplar.length === 1
@@ -231,6 +235,12 @@ function SiparisResmi({ siparis }: { siparis: Omit<Siparis, 'ikinci'> }) {
       })}
       {kulah ? (
         <path d="M17 47 L43 47 L30 86 Z" fill="#d9a066" stroke="#a8743f" strokeWidth="2" strokeLinejoin="round" />
+      ) : helva ? (
+        // Dondurmalı helva (belge 0.27): tabakta helva kalıbı; koddan çizilmiş yer tutucu
+        <g data-helva="1">
+          <ellipse cx="30" cy="78" rx="24" ry="5" fill="#f4f1ea" stroke="#cfc7ba" strokeWidth="1.5" />
+          <path d="M15 62 L45 62 L47 76 L13 76 Z" fill="#c8954f" stroke="#9a6a32" strokeWidth="1.5" strokeLinejoin="round" />
+        </g>
       ) : kup ? (
         <g data-kup="1">
           <path d="M11 48 Q30 72 49 48 Z" fill="#dff1f7" stroke="#7ba7b8" strokeWidth="2" strokeLinejoin="round" />
@@ -240,7 +250,7 @@ function SiparisResmi({ siparis }: { siparis: Omit<Siparis, 'ikinci'> }) {
       ) : (
         <path d="M12 50 L48 50 L43 74 L17 74 Z" fill="#7a3fa8" stroke="#4e2470" strokeWidth="2" strokeLinejoin="round" />
       )}
-      {!kulah && !kup && <rect x="13" y="55" width="34" height="4" fill="#ffc928" />}
+      {!kulah && !kup && !helva && <rect x="13" y="55" width="34" height="4" fill="#ffc928" />}
     </svg>
   );
 }
@@ -858,7 +868,8 @@ export function Arayuz() {
               <span className="dukkan-simge" aria-hidden />
             </button>
             {/* Arabada yalnız külah (belge 0.18b) */}
-            {(elle ? (['kulah'] as const) : durum.acikAltliklar).map((a) => (
+            {/* Helva yalnız kışın (belge 0.27) */}
+            {(elle ? (['kulah'] as const) : menudekiAltliklar(durum)).map((a) => (
               <button
                 key={a}
                 data-egitim={`altlik-${a}`}

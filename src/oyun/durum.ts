@@ -23,6 +23,9 @@ import {
   ICECEK_TANIMI,
   BASLANGIC_ICECEKLERI,
   icecekAcmaFiyati,
+  icecekKilidi,
+  KIS_SUSLEMELERI,
+  WAFFLE_GRUPLARI,
   ICECEK_FIYATI,
   IKINCI_VITRIN_IADESI,
   MAKINE_MUKEMMEL_EKI,
@@ -139,7 +142,9 @@ export const GELISTIRME_JETONU = AYAR.para.gelistirmeJetonu;
 // yerleştir → servis) ve müşteri sırası (iş sırası 3).
 // Oyuncunun yaptığı her şey buradan geçer; ekran ve 3B sahne buradan okur.
 
-export type Altlik = 'kulah' | 'kap' | 'kup';
+// Helva (belge 0.27): kışın dondurmalı irmik helvası; tabaktaki helvanın üstüne kepçeyle bir top.
+// Ayrı camekân yok (en sade yol): altlık gibi seçilir, yalnız kışın ve açılmışsa görünür.
+export type Altlik = 'kulah' | 'kap' | 'kup' | 'helva';
 // Kup parayla açılır (belge 3: "külah, kap ya da kup"; belge 4: tarif ağacı)
 export const KUP_FIYATI = AYAR.para.kupFiyati;
 export const KUP_EKI = AYAR.para.kupEki; // kuplu siparişe ek para
@@ -267,6 +272,7 @@ export interface Durum {
   dunkuSatislar: number[];
   enIyiOrtalama: number; // ulaşılan en yüksek memnuniyet ortalaması (özel çeşitler için)
   acikAltliklar: Altlik[];
+  kisWaffleAcik: boolean; // kış süsleri açıldı mı (belge 0.27)
   tepsiAcik: boolean;
   fiyatSeviyesi: FiyatSeviyesi;
   cesitFiyatlari: number[]; // oyuncunun koyduğu top fiyatı (boşsa makul fiyat)
@@ -403,7 +409,8 @@ export type FiyatSeviyesi = 'ucuz' | 'normal' | 'pahali';
 export type Kamera = 'dukkan' | 'tezgah';
 
 // Günlük hedefler (belge 0.12, 8c)
-export type HedefTuru = 'musteri' | 'mukemmel' | 'kazanc' | 'besYildiz' | 'waffle' | 'icecek';
+// Kışın waffle ve içecek hedefinin yerine sıcak içecek ve kış waffle'ı (belge 0.27)
+export type HedefTuru = 'musteri' | 'mukemmel' | 'kazanc' | 'besYildiz' | 'waffle' | 'icecek' | 'sicakIcecek' | 'kisWaffle';
 export interface Hedef {
   tur: HedefTuru;
   hedef: number;
@@ -436,6 +443,8 @@ export interface GunlukOzet {
   besYildiz: number;
   waffle: number;
   icecek: number;
+  sicakIcecek: number; // satılan sıcak içecek (tane, belge 0.27)
+  kisWaffle: number; // kış süslü waffle (belge 0.27)
   // Seyyar araba (belge 0.18): arabanın kazancı (günün kazancına dahil) ve satış sayısı
   araba: number;
   arabaSatis: number;
@@ -444,7 +453,7 @@ export interface GunlukOzet {
 }
 
 function bosOzet(): GunlukOzet {
-  return { musteri: 0, kazanc: 0, mukemmel: 0, bahsis: 0, puanlar: [], yevmiye: 0, mesai: 0, mesaiSaati: 0, besYildiz: 0, waffle: 0, icecek: 0, araba: 0, arabaSatis: 0, yeniPul: 0 };
+  return { musteri: 0, kazanc: 0, mukemmel: 0, bahsis: 0, puanlar: [], yevmiye: 0, mesai: 0, mesaiSaati: 0, besYildiz: 0, waffle: 0, icecek: 0, sicakIcecek: 0, kisWaffle: 0, araba: 0, arabaSatis: 0, yeniPul: 0 };
 }
 
 // Gösterge ayarları
@@ -486,6 +495,7 @@ let durum: Durum = {
   dunkuSatislar: [],
   enIyiOrtalama: 0,
   acikAltliklar: ['kulah', 'kap'],
+  kisWaffleAcik: false,
   tepsiAcik: false,
   fiyatSeviyesi: 'normal',
   cesitFiyatlari: [],
@@ -604,7 +614,7 @@ export function altlikDegisebilir(d: Durum = durum) {
 }
 
 export function altlikSec(altlik: Altlik) {
-  if (!altlikDegisebilir() || !durum.acikAltliklar.includes(altlik)) return;
+  if (!altlikDegisebilir() || !menudekiAltliklar().includes(altlik)) return;
   islemYapildi();
   guncelle({ altlik, asama: durum.asama === 'altlikSec' ? 'kepceBos' : durum.asama });
 }
@@ -727,10 +737,13 @@ function agirlikliCesit(mevcut: Mevcut, cesitler: number[] = durum.vitrin) {
 // Stok yetmiyorsa null (o müşteri dondurma istemez)
 // cesitler: hangi küvetlerden istenir (dükkânda vitrin, arabada arabanın çeşitleri, belge 0.18b)
 function rastgeleDondurma(enCokTop: number, ikiSuslemeOlabilir: boolean, mevcut: Mevcut = mevcutStok(), cesitler: number[] = durum.vitrin): Omit<Siparis, 'ikinci'> | null {
-  const altliklar = durum.acikAltliklar.filter((a) => mevcut[altlikAnahtari(a)] >= 1);
+  const altliklar = menudekiAltliklar().filter((a) => mevcut[altlikAnahtari(a)] >= 1);
   if (!altliklar.length) return null;
+  // Kışın dondurmalı helva (belge 0.27): helva açıksa siparişlerin bir payı; yalnız bir top, süslemesiz
+  const digerleri = altliklar.filter((a) => a !== 'helva');
+  const helva = altliklar.includes('helva') && (!digerleri.length || Math.random() * 100 < AYAR.kisMenusu.helvaPayi);
   const z = Math.random();
-  const sayi = Math.min(enCokTop, z < 0.5 ? 1 : z < 0.85 ? 2 : 3);
+  const sayi = helva ? 1 : Math.min(enCokTop, z < 0.5 ? 1 : z < 0.85 ? 2 : 3);
   const kuvetler: number[] = [];
   for (let i = 0; i < sayi; i++) {
     const c = agirlikliCesit(mevcut, cesitler);
@@ -741,12 +754,12 @@ function rastgeleDondurma(enCokTop: number, ikiSuslemeOlabilir: boolean, mevcut:
   if (!kuvetler.length) return null;
   // Siparişlerin üçte birinde süsleme istenir; tepsi açıksa bazen iki süsleme (geçici oranlar)
   const susleme: Susleme[] = [];
-  if (Math.random() < 0.33) {
+  if (!helva && Math.random() < 0.33) {
     const karisik = SUSLEMELER.filter((s) => mevcut[suslemeAnahtari(s)] >= 1).sort(() => Math.random() - 0.5);
     if (karisik[0]) susleme.push(karisik[0]);
     if (karisik[1] && ikiSuslemeOlabilir && Math.random() < 0.35) susleme.push(karisik[1]);
   }
-  const altlik = altliklar[Math.floor(Math.random() * altliklar.length)];
+  const altlik: Altlik = helva ? 'helva' : digerleri[Math.floor(Math.random() * digerleri.length)];
   mevcut[altlikAnahtari(altlik)] -= 1;
   susleme.forEach((s) => (mevcut[suslemeAnahtari(s)] -= 1));
   return { altlik, kuvetler, susleme };
@@ -768,11 +781,56 @@ function rastgeleSiparis(): Siparis | null {
 // Dondurma ya da içecek istenebilir mi (stok, 9c)
 function dondurmaVar() {
   const mevcut = mevcutStok();
-  return durum.vitrin.some((c) => mevcut[dondurmaAnahtari(c)] >= 1) && durum.acikAltliklar.some((a) => mevcut[altlikAnahtari(a)] >= 1);
+  return durum.vitrin.some((c) => mevcut[dondurmaAnahtari(c)] >= 1) && menudekiAltliklar().some((a) => mevcut[altlikAnahtari(a)] >= 1);
 }
 function icecekVar() {
   const mevcut = mevcutStok();
-  return durum.acikIcecekler.some((i) => mevcut[icecekAnahtari(i)] >= 1);
+  return menudekiIcecekler().some((i) => mevcut[icecekAnahtari(i)] >= 1);
+}
+
+// ---- Kış menüsü (belge 0.27; Kemal, 6 Aralık 2026) ----
+// Salep, adaçayı, kış süsleri (kış waffle'ı) ve dondurmalı helva yalnız kışın menüde: yazın ne
+// dükkânda görünür ne istenir; açılmış olanlar kayıtta kalır, sonraki kışa hazır. Sayılar ayar
+// dosyasında (kisMenusu), DENEME.
+export function menudekiIcecekler(d: Durum = durum): Icecek[] {
+  const kis = kisMi(d);
+  return d.acikIcecekler.filter((i) => kis || !ICECEK_TANIMI[i].kis);
+}
+export function menudekiAltliklar(d: Durum = durum): Altlik[] {
+  const kis = kisMi(d);
+  return d.acikAltliklar.filter((a) => kis || a !== 'helva');
+}
+export function kisWaffleMenude(d: Durum = durum) {
+  return d.kisWaffleAcik && kisMi(d);
+}
+export function menudekiWaffleGruplari(d: Durum = durum) {
+  const kis = kisWaffleMenude(d);
+  return WAFFLE_GRUPLARI.filter((g) => kis || g.grup !== 'kis');
+}
+// Kış menüsünü açma: dükkân seviyesi + para (öbür içecekler gibi). Açma ekranı yalnız kışın görünür.
+export type KisUrunu = 'salep' | 'adacayi' | 'kisWaffle' | 'helva';
+export const KIS_URUNLERI: KisUrunu[] = ['salep', 'adacayi', 'kisWaffle', 'helva'];
+export function kisUrunuFiyati(u: KisUrunu) {
+  const K = AYAR.kisMenusu;
+  return { salep: K.salepFiyat, adacayi: K.adacayiFiyat, kisWaffle: K.kisWaffleFiyat, helva: K.helvaFiyat }[u];
+}
+export function kisUrunuAcik(u: KisUrunu, d: Durum = durum) {
+  return u === 'kisWaffle' ? d.kisWaffleAcik : u === 'helva' ? d.acikAltliklar.includes('helva') : d.acikIcecekler.includes(u);
+}
+// Ürünün yapıldığı yer kurulu mu (helva dondurma tezgahında, hep var)
+export function kisUrunuKurulu(u: KisUrunu, d: Durum = durum) {
+  return u === 'kisWaffle' ? istasyonKurulu('waffle', d) : u === 'helva' ? true : istasyonKurulu('icecek', d);
+}
+export function kisUrunuAcilabilir(u: KisUrunu, d: Durum = durum) {
+  return !kisUrunuAcik(u, d) && kisMi(d) && kisUrunuKurulu(u, d) && kilitAcik(`kis.${u}`, d) && d.para >= kisUrunuFiyati(u);
+}
+export function kisUrunuAc(u: KisUrunu) {
+  if (!kisUrunuAcilabilir(u)) return;
+  const para = durum.para - kisUrunuFiyati(u);
+  if (u === 'kisWaffle') guncelle({ para, kisWaffleAcik: true });
+  else if (u === 'helva') guncelle({ para, acikAltliklar: [...durum.acikAltliklar, 'helva'] });
+  else guncelle({ para, acikIcecekler: [...durum.acikIcecekler, u] });
+  kaydet();
 }
 
 // Giden müşteri iskelenin ucuna varıp ekrandan çıkınca sahne bunu çağırır.
@@ -827,7 +885,9 @@ function rastgeleUrun(): Istasyon | null {
   const acik = acikIstasyonlar().filter((i) => (i === 'dondurma' ? dondurmaVar() : i === 'icecek' ? icecekVar() : true));
   if (!acik.length) return null;
   // Çok sıcakta içecek daha sık istenir (belge 0.15)
-  const agirlik = (i: Istasyon) => (i === 'dondurma' ? 3 : i === 'icecek' ? 1.5 * havaIcecekCarpani(havaNe()) : 1.5);
+  // Kışın dondurma kalır ama daha az istenir (belge 0.27, kisMenusu.kisDondurma)
+  const kisDondurma = kisMi() ? Math.max(0.05, AYAR.kisMenusu.kisDondurma / 100) : 1;
+  const agirlik = (i: Istasyon) => (i === 'dondurma' ? 3 * kisDondurma : i === 'icecek' ? 1.5 * havaIcecekCarpani(havaNe()) : 1.5);
   let z = Math.random() * acik.reduce((t, i) => t + agirlik(i), 0);
   for (const i of acik) {
     z -= agirlik(i);
@@ -840,20 +900,38 @@ function rastgeleUrun(): Istasyon | null {
 function rastgeleMakineSiparisi(): MakineSiparisi {
   const z = Math.random();
   const kac = z < 0.2 ? 0 : z < 0.6 ? 1 : z < 0.9 ? 2 : 3;
-  const karisik = [...WAFFLE_SUSLEMELERI].sort(() => Math.random() - 0.5);
+  // Kış süsleri (belge 0.27) yalnız kışın ve açıksa; o zaman siparişlerin bir payı en az bir kış süsü ister
+  const kisWaffle = kisWaffleMenude();
+  const karisik = WAFFLE_SUSLEMELERI.filter((s) => kisWaffle || !KIS_SUSLEMELERI.includes(s)).sort(() => Math.random() - 0.5);
+  let susleme = karisik.slice(0, kac);
+  if (kisWaffle && !susleme.some((s) => KIS_SUSLEMELERI.includes(s)) && Math.random() * 100 < AYAR.kisMenusu.kisWafflePayi) {
+    const kisSusu = KIS_SUSLEMELERI[Math.floor(Math.random() * KIS_SUSLEMELERI.length)];
+    susleme = [...susleme.slice(0, Math.max(0, kac - 1)), kisSusu];
+  }
   const y = Math.random();
   const icecekSayisi = Math.min(EN_COK_ICECEK, y < 0.65 ? 1 : y < 0.95 ? 2 : 3);
   // Yalnız stokta olan içecekler (9c)
   const mevcut = mevcutStok();
   const icecekler: Icecek[] = [];
+  // Kışın sıcak içecekler daha sık istenir (belge 0.27, kisMenusu.kisSicakAgirlik)
+  const sicakAgirlik = kisMi() ? Math.max(1, AYAR.kisMenusu.kisSicakAgirlik) : 1;
   for (let n = 0; n < icecekSayisi; n++) {
-    const var_ = durum.acikIcecekler.filter((i) => mevcut[icecekAnahtari(i)] >= 1);
+    const var_ = menudekiIcecekler().filter((i) => mevcut[icecekAnahtari(i)] >= 1);
     if (!var_.length) break;
-    const i = var_[Math.floor(Math.random() * var_.length)];
+    const agirliklar = var_.map((i) => (ICECEK_TANIMI[i].sicak ? sicakAgirlik : 1));
+    let k = Math.random() * agirliklar.reduce((a, b) => a + b, 0);
+    let i = var_[var_.length - 1];
+    for (let j = 0; j < var_.length; j++) {
+      k -= agirliklar[j];
+      if (k <= 0) {
+        i = var_[j];
+        break;
+      }
+    }
     icecekler.push(i);
     mevcut[icecekAnahtari(i)] -= 1;
   }
-  return { susleme: karisik.slice(0, kac), icecekler };
+  return { susleme, icecekler };
 }
 
 // Oyun döngüsü bunu yarım saniyede bir çağırır: sıra boşsa müşteri gelir.
@@ -1047,7 +1125,7 @@ function urunFiyati(u: Urun) {
   return (
     u.toplar.reduce((t, top) => t + satisFiyati(top.kuvet) + (top.sonuc === 'mukemmel' ? MUKEMMEL_EKI : top.sonuc === 'iyi' ? IYI_EKI : 0), 0) +
     u.susleme.length * SUSLEME_FIYATI +
-    (u.altlik === 'kup' ? KUP_EKI : 0)
+    (u.altlik === 'kup' ? KUP_EKI : u.altlik === 'helva' ? AYAR.kisMenusu.helvaEki : 0)
   );
 }
 
@@ -2501,7 +2579,7 @@ export function icecekAl(i: Icecek) {
     haberVer('haber.icecekBitti');
     return;
   }
-  if (!durum.acikIcecekler.includes(i)) return;
+  if (!menudekiIcecekler().includes(i)) return;
   // Hazırlanan içecek (kahve, milkshake, taze sıkma): basılı tutulur, bırakınca biter
   if (ICECEK_TANIMI[i].hazirlik) {
     islemYapildi();
@@ -2515,9 +2593,11 @@ export function icecekAl(i: Icecek) {
 
 // İçecek açma (9d): dükkân seviyesi + para
 export function icecekAcilabilir(i: Icecek, d: Durum = durum) {
-  return !d.acikIcecekler.includes(i) && kilitAcik(`icecek.${i}`, d) && d.para >= icecekAcmaFiyati(i);
+  if (ICECEK_TANIMI[i].kis) return kisUrunuAcilabilir(i as KisUrunu, d);
+  return !d.acikIcecekler.includes(i) && kilitAcik(icecekKilidi(i), d) && d.para >= icecekAcmaFiyati(i);
 }
 export function icecekAc(i: Icecek) {
+  if (ICECEK_TANIMI[i].kis) return kisUrunuAc(i as KisUrunu);
   if (!icecekAcilabilir(i)) return;
   guncelle({ para: durum.para - icecekAcmaFiyati(i), acikIcecekler: [...durum.acikIcecekler, i] });
   kaydet();
@@ -2534,6 +2614,7 @@ export function waffleAc() {
 
 export function waffleSusle(s: WaffleSusleme) {
   if (durum.makine.asama !== 'acildi') return;
+  if (KIS_SUSLEMELERI.includes(s) && !kisWaffleMenude()) return;
   islemYapildi();
   const var_ = durum.makine.susleme.includes(s);
   makineGuncelle({ susleme: var_ ? durum.makine.susleme.filter((x) => x !== s) : [...durum.makine.susleme, s] });
@@ -2605,6 +2686,9 @@ function musteriyiUgurla(id: number, miktar: number, hamPuan: number, mukemmel: 
       besYildiz: durum.gunluk.besYildiz + (puan >= 4.5 ? 1 : 0),
       waffle: durum.gunluk.waffle + (musteri?.urun === 'waffle' ? 1 : 0),
       icecek: durum.gunluk.icecek + (musteri?.urun === 'icecek' ? 1 : 0),
+      // Kış hedefleri (belge 0.27): sıcak içecek tane tane; kış waffle'ı en az bir kış süsüyle
+      sicakIcecek: durum.gunluk.sicakIcecek + (musteri?.urun === 'icecek' ? musteri.makine.icecekler.filter((i) => ICECEK_TANIMI[i].sicak).length : 0),
+      kisWaffle: durum.gunluk.kisWaffle + (musteri?.urun === 'waffle' && musteri.makine.susleme.some((s) => KIS_SUSLEMELERI.includes(s)) ? 1 : 0),
     },
     yorumlar: [...durum.yorumlar, { yildiz: puan, neden, gorunum: musteri?.gorunum ?? 0 }],
     musteriler: durum.musteriler.map((m) => (m.id === id ? { ...m, hal: 'gidiyor', mutlu: true } : m)),
@@ -2648,7 +2732,7 @@ export function makineServisEt() {
 // ---- Stok siparişi (belge 0.13, 9c) ----
 // Gün sonunda (ve Ürünler → Stok'tan her an) "Hepsini doldur" ya da kalem kalem
 export function stokKalemleriNe(d: Durum = durum) {
-  return stokKalemleri({ vitrin: d.vitrin, altliklar: d.acikAltliklar, suslemeler: SUSLEMELER, icecekler: istasyonKurulu('icecek', d) ? d.acikIcecekler : [] });
+  return stokKalemleri({ vitrin: d.vitrin, altliklar: menudekiAltliklar(d), suslemeler: SUSLEMELER, icecekler: istasyonKurulu('icecek', d) ? menudekiIcecekler(d) : [] });
 }
 export function hepsiniDoldurSiparisi(d: Durum = durum): Record<string, number> {
   return Object.fromEntries(stokKalemleriNe(d).map((a) => [a, eksik(d.stok, a)]).filter(([, n]) => (n as number) > 0));
@@ -2904,6 +2988,7 @@ interface Kayit {
   dunkuSatislar: number[];
   enIyiOrtalama: number;
   acikAltliklar: Altlik[];
+  kisWaffleAcik?: boolean;
   tepsiAcik: boolean;
   fiyatSeviyesi: FiyatSeviyesi;
   cesitFiyatlari: (number | null)[];
@@ -2966,6 +3051,7 @@ function kaydet() {
     enIyiOrtalama: durum.enIyiOrtalama,
     acikAltliklar: durum.acikAltliklar,
     tepsiAcik: durum.tepsiAcik,
+    kisWaffleAcik: durum.kisWaffleAcik,
     fiyatSeviyesi: durum.fiyatSeviyesi,
     cesitFiyatlari: durum.cesitFiyatlari,
     isikSeviyesi: durum.isikSeviyesi,
@@ -3040,7 +3126,8 @@ export function kaydiYukle() {
       acikCesitler: acik.length ? acik : [...BASLANGIC_CESITLERI],
       ...vitriniOku(k, acik.length ? acik : [...BASLANGIC_CESITLERI]),
       tepsiAcik: k.tepsiAcik === true,
-      acikAltliklar: Array.isArray(k.acikAltliklar) && k.acikAltliklar.includes('kup') ? ['kulah', 'kap', 'kup'] : ['kulah', 'kap'],
+      acikAltliklar: (['kulah', 'kap', 'kup', 'helva'] as Altlik[]).filter((a) => a === 'kulah' || a === 'kap' || (Array.isArray(k.acikAltliklar) && k.acikAltliklar.includes(a))),
+      kisWaffleAcik: k.kisWaffleAcik === true,
       fiyatSeviyesi: k.fiyatSeviyesi && k.fiyatSeviyesi in FIYAT_ETKISI ? k.fiyatSeviyesi : 'normal',
       // JSON boş yerleri null yazar: null = makul fiyat
       cesitFiyatlari: Array.isArray(k.cesitFiyatlari)
@@ -3300,6 +3387,7 @@ function durumuSifirla() {
     dunkuSatislar: [],
     enIyiOrtalama: 0,
     acikAltliklar: ['kulah', 'kap'],
+    kisWaffleAcik: false,
     tepsiAcik: false,
     tepsi: [],
     fiyatSeviyesi: 'normal',
@@ -3748,6 +3836,9 @@ function bahsisHesapla(seri: number) {
 
 // ---- Günlük hedefler, yorumlar, sıranın dalgası (belge 0.12, 8c) ----
 const HEDEF_TURLERI: HedefTuru[] = ['musteri', 'mukemmel', 'kazanc', 'besYildiz', 'waffle', 'icecek'];
+// Kışın (belge 0.27; Kemal, 6 Aralık 2026): waffle ve içecek hedefinin yerine kış waffle'ı ve sıcak içecek.
+// Kış süsleri açılmadıysa ya da sıcak içecek yoksa o hedef çıkmaz (yazın stand kurulmadığındaki gibi).
+const KIS_HEDEF_TURLERI: HedefTuru[] = ['musteri', 'mukemmel', 'kazanc', 'besYildiz', 'kisWaffle', 'sicakIcecek'];
 const ARABA_HEDEFLERI: HedefTuru[] = ['kazanc'];
 // Arabada elle servis günü (Kemal, 5 Aralık 2026: "normal hedefler"): oyuncu kepçeyle satar
 const ARABA_ELLE_HEDEFLERI: HedefTuru[] = ['musteri', 'mukemmel', 'besYildiz', 'kazanc'];
@@ -3761,7 +3852,11 @@ function hedefleriUret(): Hedef[] {
     ? ARABA_ELLE_HEDEFLERI
     : durum.arabada
     ? ARABA_HEDEFLERI
-    : HEDEF_TURLERI.filter((t) => (t === 'waffle' ? istasyonKurulu('waffle') : t === 'icecek' ? istasyonKurulu('icecek') : true));
+    : kisMi()
+      ? KIS_HEDEF_TURLERI.filter((t) =>
+          t === 'kisWaffle' ? istasyonKurulu('waffle') && kisWaffleMenude() : t === 'sicakIcecek' ? istasyonKurulu('icecek') && menudekiIcecekler().some((i) => ICECEK_TANIMI[i].sicak) : true,
+        )
+      : HEDEF_TURLERI.filter((t) => (t === 'waffle' ? istasyonKurulu('waffle') : t === 'icecek' ? istasyonKurulu('icecek') : true));
   const secilen: HedefTuru[] = [];
   while (secilen.length < Math.min(h.sayi, adaylar.length)) {
     const t = adaylar[Math.floor(Math.random() * adaylar.length)];
@@ -3771,12 +3866,13 @@ function hedefleriUret(): Hedef[] {
   // Elle servis günü gün gerçekte saatin hızı kadar kısa: hedefler o kadar küçülür
   // (Kemal, 5 Aralık 2026: "3 kat hızlıysa üçte biri")
   const kisalma = arabaElleMi() ? Math.max(1, AYAR.araba.rolanti) : 1;
-  return secilen.map((tur) => ({ tur, hedef: Math.max(1, Math.round((h[tur] * buyume) / kisalma)), tamam: false }));
+  const taban = (t: HedefTuru) => (t === 'sicakIcecek' ? AYAR.kisMenusu.hedefSicakIcecek : t === 'kisWaffle' ? AYAR.kisMenusu.hedefKisWaffle : h[t]);
+  return secilen.map((tur) => ({ tur, hedef: Math.max(1, Math.round((taban(tur) * buyume) / kisalma)), tamam: false }));
 }
 
 export function hedefIlerlemesi(h: Hedef, d: Durum = durum) {
   const g = d.gunluk;
-  return { musteri: g.musteri, mukemmel: g.mukemmel, kazanc: g.kazanc, besYildiz: g.besYildiz, waffle: g.waffle, icecek: g.icecek }[h.tur];
+  return { musteri: g.musteri, mukemmel: g.mukemmel, kazanc: g.kazanc, besYildiz: g.besYildiz, waffle: g.waffle, icecek: g.icecek, sicakIcecek: g.sicakIcecek, kisWaffle: g.kisWaffle }[h.tur];
 }
 
 // Tutulan hedef: jeton ve dükkân exp'i; ceza yok

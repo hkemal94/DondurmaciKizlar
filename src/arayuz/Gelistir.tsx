@@ -44,9 +44,41 @@ import {
   solanEsyalar,
   boyamaFiyati,
   esyalariBoya,
+  kisMi,
+  KIS_URUNLERI,
+  kisUrunuAc,
+  kisUrunuAcik,
+  kisUrunuFiyati,
+  kisUrunuKurulu,
+  type KisUrunu,
 } from '../oyun/durum';
 import { ICECEKLER, ICECEK_TANIMI, icecekAcmaFiyati } from '../oyun/makine';
-import { IcecekResmi } from './MakineArayuzu';
+import { IcecekResmi, WaffleSuslemeIsareti } from './MakineArayuzu';
+
+// Kış menüsü kartının küçük resmi (belge 0.27): içeceklerde kabı, waffle'da bal, helvada tabak.
+// Koddan çizilmiş yer tutucular; asıl ikonlar sonra
+function KisUrunuSimgesi({ u }: { u: KisUrunu }) {
+  if (u === 'salep' || u === 'adacayi')
+    return (
+      <svg viewBox="-12 -18 24 34" aria-hidden className="icecek-simge">
+        <IcecekResmi i={u} />
+      </svg>
+    );
+  if (u === 'kisWaffle')
+    return (
+      <svg viewBox="0 0 30 30" aria-hidden className="icecek-simge">
+        <rect x="4" y="5" width="22" height="22" rx="4" fill="#e0a64a" stroke="#a8743f" strokeWidth="1.5" />
+        <WaffleSuslemeIsareti s="camBali" x={15} y={14} />
+      </svg>
+    );
+  return (
+    <svg viewBox="0 0 30 30" aria-hidden className="icecek-simge">
+      <circle cx="15" cy="11" r="6" fill="#f6e7c4" stroke="rgba(0,0,0,0.18)" strokeWidth="1" />
+      <path d="M8 16 L22 16 L23 23 L7 23 Z" fill="#c8954f" stroke="#9a6a32" strokeWidth="1" />
+      <ellipse cx="15" cy="25" rx="12" ry="2.5" fill="#f4f1ea" stroke="#cfc7ba" strokeWidth="1" />
+    </svg>
+  );
+}
 import { DIS_GRUPLAR, GORUNUS_GRUPLARI, GORUNUS_SECENEKLERI, TABELALAR, type GorunusGrubu, type GorunusSecenegi } from '../oyun/gorunus';
 import { dukkanKaydirma, duvarlar, ekrandaKaydir } from '../sahne/kameraKarisimi';
 import { CESITLER, FIYAT_ARALIGI, makulFiyat } from '../oyun/kuvetler';
@@ -443,7 +475,7 @@ export function Gelistir({ kapat, ilkSekme = 'dekorasyon' }: { kapat: () => void
                   <div className="gel-baslik" style={{ gridColumn: '1 / -1' }}>
                     {m('stok.tur.icecek')}
                   </div>
-                  {ICECEKLER.map((i) => {
+                  {ICECEKLER.filter((i) => !ICECEK_TANIMI[i].kis).map((i) => {
                     const acik = durum.acikIcecekler.includes(i);
                     return (
                       <div key={i} className={`gel-kart ${acik ? 'acik' : ''}`}>
@@ -471,6 +503,46 @@ export function Gelistir({ kapat, ilkSekme = 'dekorasyon' }: { kapat: () => void
                       </div>
                     );
                   })}
+                </>
+              )}
+              {/* Kış menüsü (belge 0.27): yalnız kışın görünür; dükkân seviyesi + para. Açılan yazın
+                  menüden çekilir, kayıtta kalır */}
+              {kisMi(durum) && (
+                <>
+                  <div className="gel-baslik" style={{ gridColumn: '1 / -1' }}>
+                    {m('kis.baslik')}
+                  </div>
+                  {KIS_URUNLERI.map((u) => {
+                    const acik = kisUrunuAcik(u, durum);
+                    return (
+                      <div key={u} className={`gel-kart ${acik ? 'acik' : ''}`}>
+                        <KisUrunuSimgesi u={u} />
+                        <span className="gel-ad">
+                          {m(`kis.${u}` as MetinAnahtari)}
+                          {u === 'salep' && (
+                            <span className="gel-aciklama" title={m('icecek.hazirlanir')}>
+                              {' '}
+                              ⏱
+                            </span>
+                          )}
+                        </span>
+                        {acik ? (
+                          <span className="gel-durum">{m('gelistir.alindi')}</span>
+                        ) : !kisUrunuKurulu(u, durum) ? (
+                          <span className="gel-durum gel-kilit">{m(u === 'kisWaffle' ? 'kis.makineGerek' : 'kis.standGerek')}</span>
+                        ) : !kilitAcik(`kis.${u}`, durum) ? (
+                          <Kilit anahtar={`kis.${u}`} />
+                        ) : (
+                          <button className="dugme gel-al" disabled={durum.para < kisUrunuFiyati(u)} onClick={() => kisUrunuAc(u)}>
+                            {m('gelistir.al')} <Para miktar={kisUrunuFiyati(u)} />
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                  <p className="gel-not" style={{ gridColumn: '1 / -1' }}>
+                    {m('kis.not')}
+                  </p>
                 </>
               )}
               <p className="gel-not" style={{ gridColumn: '1 / -1' }}>
