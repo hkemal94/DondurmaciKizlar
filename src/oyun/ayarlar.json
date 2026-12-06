@@ -189,6 +189,114 @@
         }
       }
     },
+    "mevsim": {
+      "ad": "Mevsim (yaz ve kış)",
+      "aciklama": "Belge 0.25 (Kemal, 5 Aralık 2026): kış oyunun kendi takviminde gelir; belli sayıda oyun ayı yazdan sonra kış, sonra yaz döner. Kış gelmeden kayan yazıda haber çıkar. Kışın daha az müşteri, içeride oturan çok, saatler kısa; yağmurlu ve bulutlu / rüzgârlı (poyraz) günler çoğalır; sahil toplanır, gezen azalır; seyyar araba depoda. Hepsi DENEME",
+      "ayarlar": {
+        "ayGunu": {
+          "ad": "Mevsim takviminde bir ay",
+          "deger": 30,
+          "birim": "gün",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. Albüm ayıyla aynı (gun.albumAyGunu)"
+        },
+        "yazAy": {
+          "ad": "Yaz kaç ay sürer",
+          "deger": 3,
+          "birim": "ay",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "kisAy": {
+          "ad": "Kış kaç ay sürer",
+          "deger": 1,
+          "birim": "ay",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "haberGun": {
+          "ad": "Kış gelmeden kaç gün önce haber",
+          "deger": 3,
+          "birim": "gün",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. Kayan yazıda her sabah, kış başlayana kadar"
+        },
+        "kisHaftaIciAcilis": {
+          "ad": "Kışın hafta içi açılış saati",
+          "deger": 12,
+          "birim": "saat",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "kisHaftaIciKapanis": {
+          "ad": "Kışın hafta içi kapanış saati",
+          "deger": 21,
+          "birim": "saat",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. Yazın 24"
+        },
+        "kisHaftaSonuAcilis": {
+          "ad": "Kışın hafta sonu açılış saati",
+          "deger": 11,
+          "birim": "saat",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "kisHaftaSonuKapanis": {
+          "ad": "Kışın hafta sonu kapanış saati",
+          "deger": 23,
+          "birim": "saat",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. Yazın 26 (gece 02.00)"
+        },
+        "kisGelis": {
+          "ad": "Kışın müşteri sıklığı",
+          "deger": 70,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. 100 = yazdaki gibi; küçük sayı = daha az müşteri. Havanın etkisi ayrıca sürer"
+        },
+        "kisOturma": {
+          "ad": "Kışın servisten sonra oturan müşteri payı",
+          "deger": 80,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. Yazın %60 (kodda sabit)"
+        },
+        "kisIcPayi": {
+          "ad": "Kışın oturanlardan içeriyi seçen payı",
+          "deger": 90,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. İçeride boş yer varsa; yazın yer rastgele seçilir"
+        },
+        "kisGunesliOlasilik": {
+          "ad": "Kışın güneşli gün olasılığı",
+          "deger": 35,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "kisSicakOlasilik": {
+          "ad": "Kışın çok sıcak gün olasılığı",
+          "deger": 0,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "kisBulutluOlasilik": {
+          "ad": "Kışın bulutlu / rüzgârlı (poyraz) gün olasılığı",
+          "deger": 35,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. Kışın rüzgârlı günler poyrazlı: dalga ve flamalar sert"
+        },
+        "kisYagmurluOlasilik": {
+          "ad": "Kışın yağmurlu gün olasılığı",
+          "deger": 30,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "feribotOlasilik": {
+          "ad": "Poyrazlı günde feribot haberi olasılığı",
+          "deger": 50,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "kisGezen": {
+          "ad": "Kışın yürüyüş yolunda gezen",
+          "deger": 40,
+          "birim": "%",
+          "not": "DENEME (5 Aralık 2026): Kemal onaylayınca kesinleşir. 100 = yazdaki kadar"
+        }
+      }
+    },
     "gedikli": {
       "ad": "Gedikli müşteriler",
       "aciklama": "Belge 0.15c: çok memnun kalan dondurma müşterisi bazen gedikli olur, sonra ara sıra yine gelir; ilk topu hep sevdiği çeşit",

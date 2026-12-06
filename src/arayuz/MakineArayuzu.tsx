@@ -20,6 +20,7 @@ import {
   havaNe,
   arabaSecilebilir,
   arabaYerinde,
+  kisMi,
   durumuOku,
   istasyonKurulu,
   istasyonSec,
@@ -370,12 +371,13 @@ export function IstasyonSecimi() {
               {!istasyonKurulu(i, durum) && <small>{m('istasyon.kurulmadi')}</small>}
             </button>
           ))}
-          {/* Seyyar araba (belge 0.18): yere konmuşsa görünür; yardımcı yoksa kapalı */}
+          {/* Seyyar araba (belge 0.18): yere konmuşsa görünür; yardımcı yoksa ya da kışsa kapalı */}
           {arabaYerinde(durum) && (
             <button className={`istasyon-kart ${durum.arabada ? 'secili' : ''}`} disabled={!arabaSecilebilir(durum)} onClick={arabaSec}>
               <ArabaResmi />
               <span>{m('istasyon.araba')}</span>
-              {!arabaSecilebilir(durum) && <small>{m('istasyon.arabaYardimci')}</small>}
+              {/* Kışın araba depoda (belge 0.25): kart kapalı, yaz gelince açılır */}
+              {!arabaSecilebilir(durum) && <small>{m(kisMi(durum) ? 'istasyon.arabaKis' : 'istasyon.arabaYardimci')}</small>}
             </button>
           )}
         </div>

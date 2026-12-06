@@ -1,7 +1,7 @@
 import { Suspense, useLayoutEffect } from 'react';
 import { Canvas, events, useFrame, useThree, type RootState } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
-import { albumCekildi, albumZamani, arabaElleMi, durumuOku, istasyonX, kayitYuvasi, saatDakikasi, havaNe } from '../oyun/durum';
+import { albumCekildi, albumZamani, arabaElleMi, durumuOku, istasyonX, kayitYuvasi, kisMi, saatDakikasi, havaNe } from '../oyun/durum';
 import { ArabaTezgahi, arabaMatrisi } from './ArabaTezgahi';
 import { fotoEkle } from '../oyun/galeri';
 import { gezmeSaati, gokRenkleri, havaGorunusu, tabelaIsigi } from './gokRenkleri';
@@ -234,6 +234,13 @@ const HAVA_HEDEFI: Record<Hava, typeof havaGorunusu> = {
   yagmurlu: { bulut: 1, yagmur: 1, sicak: 0, ruzgar: 0.6 },
 };
 
+// Kışın: bulutlu / rüzgârlı gün poyrazlıdır (dalga ve flama yazdakinden sert), yağmurda da rüzgâr
+// daha güçlü. Yalnız görünüş; sayı Kemal'e sorulmaz, gözle ayarlandı.
+const KIS_HAVA_HEDEFI: Partial<Record<Hava, typeof havaGorunusu>> = {
+  bulutlu: { bulut: 0.85, yagmur: 0, sicak: 0, ruzgar: 1.7 },
+  yagmurlu: { bulut: 1, yagmur: 1, sicak: 0, ruzgar: 1.1 },
+};
+
 function Isiklar() {
   const { grafik } = useEkranAyari();
   const gunes = useRef<THREE.DirectionalLight>(null);
@@ -245,7 +252,9 @@ function Isiklar() {
     if (!isik) return;
     const d = durumuOku();
     // Hava hedefe birkaç saniyede kayar; açılış ekranında hep açık gün batımı
-    const hedef = HAVA_HEDEFI[d.acilis ? 'gunesli' : havaNe(d)];
+    // Kışın rüzgâr sertleşir (belge 0.25; Kemal: "poyrazda dalga ve flamalar sertleşir")
+    const hava = d.acilis ? 'gunesli' : havaNe(d);
+    const hedef = !d.acilis && kisMi(d) && KIS_HAVA_HEDEFI[hava] ? KIS_HAVA_HEDEFI[hava] : HAVA_HEDEFI[hava];
     const k = Math.min(1, dt * 0.6);
     for (const a of ['bulut', 'yagmur', 'sicak', 'ruzgar'] as const) havaGorunusu[a] += (hedef[a] - havaGorunusu[a]) * k;
     const { bulut, yagmur, sicak } = havaGorunusu;

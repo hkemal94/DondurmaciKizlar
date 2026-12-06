@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { arabaSirasinaVardi, birimIcMi, dukkanKapilari, durumuOku, kapaliParseller, musteriKuyrugu, musteriVardi, siradakiler, type Kuyruk, musteriTezgahaVardi, musteriyiKaldir, ondekiMusteri, useDurum, type Durum, type Musteri } from '../oyun/durum';
+import { arabaSirasinaVardi, birimIcMi, kisMi, dukkanKapilari, durumuOku, kapaliParseller, musteriKuyrugu, musteriVardi, siradakiler, type Kuyruk, musteriTezgahaVardi, musteriyiKaldir, ondekiMusteri, useDurum, type Durum, type Musteri } from '../oyun/durum';
+import { AYAR } from '../oyun/ayarlar';
 import { PARSEL, YURUYUS_Z, Z0, birimCoz, esyaOrtasi, kenarYeri, parselCoz } from '../oyun/dekorasyon';
 import { tezgahOfseti } from './kameraKarisimi';
 import { parcaYerleri } from '../oyun/makine';
@@ -101,6 +102,9 @@ function siraYeri(sira: number, hedef: THREE.Vector3, kuyruk: Kuyruk = 'ana') {
 // Mutlu giden müşterinin bir kısmı boş bir sandalye ya da bank varsa oturur, yer, gider.
 // Hangi sandalyenin dolu olduğu yalnız sahnede tutulur (kayda girmez).
 const OTURMA_OLASILIGI = 0.6;
+// Kışın içeride oturan çok (belge 0.25; Kemal, 5 Aralık 2026): daha çok kişi oturur, içeride boş
+// yer varsa çoğu içeriyi seçer. Paylar ayar dosyasında (mevsim), DENEME.
+const oturmaOlasiligi = (d: Durum) => (kisMi(d) ? AYAR.mevsim.kisOturma / 100 : OTURMA_OLASILIGI);
 const OTURMA_SURESI: [number, number] = [10, 16]; // saniye
 const SANDALYE_ARALIGI = 0.62 * 0.85; // Dekorlar'daki masa ölçüsü
 const OTURAK_Y = 0.4; // sandalye oturağının masa zeminine göre yüksekliği
@@ -149,7 +153,10 @@ function bosKoltuk(d: Durum): Koltuk | null {
       });
     }
   }
-  return bos.length ? bos[Math.floor(Math.random() * bos.length)] : null;
+  if (!bos.length) return null;
+  const ic = bos.filter((k) => k.ic);
+  const havuz = kisMi(d) && ic.length && Math.random() * 100 < AYAR.mevsim.kisIcPayi ? ic : bos;
+  return havuz[Math.floor(Math.random() * havuz.length)];
 }
 
 type Asama = 'giris' | 'sirada' | 'masaya' | 'oturuyor' | 'cikiyor';
@@ -201,7 +208,7 @@ function TekMusteri({ musteri }: { musteri: Musteri }) {
     }
     // Servis bitti: ya bir masaya oturur ya da doğrudan gider
     if (m.hal === 'gidiyor' && (asama.current === 'giris' || asama.current === 'sirada')) {
-      const k = m.mutlu && Math.random() < OTURMA_OLASILIGI ? bosKoltuk(d) : null;
+      const k = m.mutlu && Math.random() < oturmaOlasiligi(d) ? bosKoltuk(d) : null;
       const cikis = new THREE.Vector3(grup.position.x, 0, grup.position.z - 0.2);
       if (k) {
         doluKoltuklar.set(k.anahtar, m.id);

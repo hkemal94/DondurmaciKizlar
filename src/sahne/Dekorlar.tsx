@@ -16,6 +16,7 @@ import {
   suruklemeyiBitir,
   suruklemeyiGuncelle,
   useDurum,
+  kisMi,
   yerlestirmeDokunusu,
   type Yerlesim,
 } from '../oyun/durum';
@@ -522,6 +523,7 @@ export function Dekorlar() {
         }
       : null;
   const liste = onizleme ? [...yerlesim, onizleme] : yerlesim;
+  const kis = !durum.acilis && kisMi(durum);
   return (
     <group>
       {parseller
@@ -541,6 +543,8 @@ export function Dekorlar() {
 
       {/* Yere konmuş eşyalar; yerleştirirken dokunulursa kalkar (taşımak için) */}
       {liste.map((y) => {
+        // Kışın seyyar araba depoda (belge 0.25): yerleştirme dışında görünmez, yeri dolu kalır
+        if (y.esya === 'seyyarAraba' && kis && !yerlestirme) return null;
         const { c, r } = birimCoz(y.hucre);
         const katman = esyaKatmani(y.esya);
         const soluk = y === onizleme;

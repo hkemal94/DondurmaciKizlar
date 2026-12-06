@@ -775,5 +775,11 @@
   "denemeAnahtari.vazgec": "Cancel",
   "denemeAnahtari.yanlis": "Wrong code.",
   "denemeAnahtari.acik": "Test mode on",
-  "denemeAnahtari.kapat": "Turn off"
+  "denemeAnahtari.kapat": "Turn off",
+  "haber.kisYaklasiyor": "[PLACEHOLDER: winter arrives in {gun} days]",
+  "haber.kisBasladi": "[PLACEHOLDER: winter has begun]",
+  "haber.yazBasladi": "[PLACEHOLDER: summer is back]",
+  "haber.feribot": "[PLACEHOLDER: north wind, ferry news]",
+  "istasyon.arabaKis": "[PLACEHOLDER: the cart is stored for winter]",
+  "denemeAnahtari.kisiGoster": "Show winter (test)"
 }

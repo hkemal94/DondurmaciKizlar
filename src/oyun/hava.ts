@@ -17,8 +17,17 @@ export interface HavaPlani {
 
 const H = AYAR.hava;
 
-function sec(): Hava {
-  const agirlik: Record<Hava, number> = { gunesli: H.gunesliOlasilik, sicak: H.sicakOlasilik, bulutlu: H.bulutluOlasilik, yagmurlu: H.yagmurluOlasilik };
+// Kışın olasılıklar ayrı (belge 0.25; Kemal, 5 Aralık 2026: yağmurlu ve bulutlu / rüzgârlı günler
+// çoğalır). Kış olasılıkları mevsim bölümünde, DENEME.
+function agirliklar(kis: boolean): Record<Hava, number> {
+  const K = AYAR.mevsim;
+  return kis
+    ? { gunesli: K.kisGunesliOlasilik, sicak: K.kisSicakOlasilik, bulutlu: K.kisBulutluOlasilik, yagmurlu: K.kisYagmurluOlasilik }
+    : { gunesli: H.gunesliOlasilik, sicak: H.sicakOlasilik, bulutlu: H.bulutluOlasilik, yagmurlu: H.yagmurluOlasilik };
+}
+
+function sec(kis: boolean): Hava {
+  const agirlik = agirliklar(kis);
   const toplam = HAVALAR.reduce((t, h) => t + agirlik[h], 0);
   let r = Math.random() * toplam;
   for (const h of HAVALAR) if ((r -= agirlik[h]) < 0) return h;
@@ -33,10 +42,13 @@ const DEGISIM: Record<Hava, Hava[]> = {
   yagmurlu: ['gunesli', 'bulutlu'],
 };
 
-export function havaPlaniUret(): HavaPlani {
-  const sabah = sec();
+export function havaPlaniUret(kis = false): HavaPlani {
+  const sabah = sec(kis);
   if (Math.random() * 100 >= H.degisimOlasilik) return { sabah, degisim: null };
-  const secenek = DEGISIM[sabah];
+  // O mevsimde olmayan havaya dönmez (kışın olasılığı 0 olan çok sıcak gibi)
+  const agirlik = agirliklar(kis);
+  const secenek = DEGISIM[sabah].filter((h) => agirlik[h] > 0);
+  if (!secenek.length) return { sabah, degisim: null };
   return { sabah, degisim: { dakika: (3 + Math.floor(Math.random() * 9) / 2) * 60, hava: secenek[Math.floor(Math.random() * secenek.length)] } };
 }
 

@@ -36,7 +36,7 @@ Taslakla çelişen yerde bu bölüm geçerli.
 | Oyuncu | ~~İsimsiz — oyuncu kendini koyar~~ → 13 Ekim: kişiselleştirilebilir çalışan (aşağıda) |
 | Kanon | Liman Mahallesi, iskelenin yakını. Oyun dükkânın **kuruluş hikâyesi** |
 | Dönem | ~~2000'lerin başı~~ → 4 Kasım 2026: ~~2020 sonrası~~ → 2 Aralık 2026: **2020** (bölüm 0.17) |
-| Mevsim | Kışın tatlıcı / kafe: menü ve görünüm mevsimle değişir. İlk sürümde değil |
+| Mevsim | Kışın tatlıcı / kafe: menü ve görünüm mevsimle değişir. İlk sürümde değil. **5 Aralık 2026:** kış oyunun kendi takvimiyle gelir; 1. parça (takvim, haber, kış havaları, sahil, az müşteri, kısa saat, araba depoda) 0.25'te; menü sonraki parçada |
 | Para modeli | **Makyaj paketleri satılabilir** (Kemal, 14 Ekim): mevsim paketleri gibi, oyunun görünüşünü değiştiren ürünler ayrıca satılabilir. Ayrıntılar (fiyat, mağaza) sonra |
 | Öncelik | Dondurmacı Kızlar önce; The Imperial (resepsiyon oyunu) bekliyor |
 | Ekran yönü | **Yatay** (Kemal, 12 Ekim: "yatay olabilir"). Telefon dik tutulsa da oyun yatay görünür (ekran döndürme kilidi açık olabilir); "yan çevir" uyarısı yok |
@@ -48,7 +48,7 @@ Taslakla çelişen yerde bu bölüm geçerli.
 | Çeşit sayısı | Sonradan artabilir: küvet listesine bir satır eklenince vitrin genişler. Bu açıdan rahat sığan 6; fazlası için ikinci sıra ya da kaydırma gerekir |
 | Geri al | "Hata yaptığım zaman geri alamıyorum" (Kemal, 12 Ekim). **Geri al** düğmesi sırayla: kepçedeki topu küvete geri koyar → son konan topu çıkarır. 13 Ekim'den beri altlık ve süsleme için kullanılmaz (doğrudan değiştirilir). Ceza yok |
 | Saatin akışı | Saat beşer dakika ilerler. İlk ayar saniyede 5 dakikaydı (Kemal, 13 Ekim: "beş dakikalar saniye gibi aksın"); iPhone denemesinde "günler çok uzun" dendi, Kemal 2 dakika istedi (13 Ekim): her adım **0,77 saniye**. Hafta içi bir gün ≈ 2 dk, hafta sonu ≈ 2,5 dk sürer |
-| Çalışma saatleri (yaz dönemi) | **Hafta içi 11:00–00:00, hafta sonu 10:00–02:00** (Kemal, 13 Ekim). Mevsimler gelince kış saatleri ayrıca konuşulacak |
+| Çalışma saatleri (yaz dönemi) | **Hafta içi 11:00–00:00, hafta sonu 10:00–02:00** (Kemal, 13 Ekim). Kış saatleri daha kısa (Kemal, 5 Aralık 2026; sayılar DENEME, 0.25) |
 | Genel görünüm açısı | Dükkânın **önünden** (deniz / müşteri tarafından) çekilir; önceki açı 180° ters idi (Kemal, 13 Ekim) |
 | Genel görünümde yakınlaştırma | Açı sabit, ama oyuncu **yakınlaştırıp uzaklaştırabilir** (iki parmak, fare tekerleği, + / − düğmeleri); başlangıçta uzaktan (Kemal, 13 Ekim: "insanlar dükkânlarını görebilsinler"). Tezgah görünümü sabit kalır |
 | Eksik / fazla süsleme | Altlık ve toplar doğruysa ama süsleme tutmuyorsa dondurma çöpe gitmez: oyun hangi süslemenin eksik ya da fazla olduğunu hatırlatır (Kemal, 13 Ekim) |
@@ -351,7 +351,7 @@ yazılar kanon değildir.
 | Para | Adsız jeton kalır |
 | Gün süresi | Şimdiki gibi (~2 dk) |
 | Oyunun adı | Henüz karar yok |
-| Mevsim (kış) | Henüz karar yok |
+| Mevsim (kış) | ~~Henüz karar yok~~ → Kemal 5 Aralık 2026: 0.25 |
 | Renkler | **Mor ve sarı ana renk kalır**; diğer renklere de yer açılır (pembe önemli değil). Marka kiti görseli fikir |
 
 **Görsel kalite (sıra: önce hatalar, sonra güzellik)**
@@ -763,6 +763,36 @@ oyunda aynı (DK Lite, Dondurmacı Kızlar, Düzada Minigolf Club, Düzada Cards
 | Mevcut deneme kolaylıklarıyla bağ | Para tarafı **geliştirme jetonu** (0.8; her açılışta 10.000) olduğu gibi kalır; kod da aynı yerde, ayar dosyasında jetonun yanında: `src/oyun/ayarlar.json` → `para` → `denemeKodu` (DENEME; KKM'nin Ayarlar sekmesinde görünür). **Deneme dükkânı** (ayrı kayıt yuvası) ayrı bir şeydir; ikisi çakışmaz, birlikte de çalışır |
 | Yayın | Mağaza sürümünden önce kalkar (yol haritası, "Yayından önce") |
 
+### 0.25 Kış, birinci parça (Kemal, 5 Aralık 2026; öneri `ajans/kis-1`)
+
+Kemal'in 5 Aralık 2026 cevapları (hepsi kesin karar). Belgede yazmayan her sayı **DENEME**: ayar dosyasında
+`mevsim` bölümünde notuyla durur, KKM → Ayarlar'dan değişir; Kemal onaylayınca kesinleşir.
+
+| Konu | Karar |
+|---|---|
+| Takvim | Kış **oyunun kendi takvimiyle** gelir: belli sayıda oyun ayından sonra kış, sonra yaz döner (gerçek takvime bakmaz) |
+| Haber | Kış gelmeden önce kayan yazıda haber çıkar |
+| Menü | Dondurma kalır; kahve, içecek, waffle öne çıkar; küçük kış paketi. **2. parçada**; bu parçada menü değişmez |
+| Hava | Kar yok. Kışın yağmurlu ve bulutlu / rüzgârlı günler çoğalır; poyrazda dalga ve flamalar sertleşir; sahildeki şezlong ve şemsiyeler toplanır; gezen azalır; poyrazlı günlerde kayan yazıda feribot haberi çıkabilir |
+| Müşteri ve saat | Kışın daha az müşteri, içeride oturan çok; kış saatleri daha kısa |
+| Seyyar araba | Kışın depoda: sabahki araba kartı kapalı görünür, yaz gelince açılır |
+| İlerleme | Seviye, exp, pul aynı. Kış hedef türleri menüyle birlikte 2. parçada |
+| Para | Kış herkese bedava |
+
+**Nasıl çalışır (bu parçada yapılan):**
+
+- **Takvim:** bir oyun ayı **30 gün** (albüm ayıyla aynı), **3 ay yaz**, **1 ay kış**, sonra başa (DENEME; `mevsim.ayGunu`, `yazAy`, `kisAy`). Yeni oyunda takvim 1. günden sayılır. Bu sürümden önceki kayıtlarda takvim kaydın yüklendiği günden başlar (`mevsimBasi`): eski oyuncu habersiz kışa düşmez, önce yazın kalanını oynar.
+- **Haber:** kıştan **3 gün** önce (DENEME, `mevsim.haberGun`) her sabah kayan yazıda "kış N gün sonra" haberi; kışın ve yazın ilk sabahı birer haber. Haberler yeni pul duyurusu gibi öncelikli geçer (iki kez, sonradan gelen haber kesmez). Yazılar yer tutucu (Kemal'in).
+- **Kış havaları:** kışın olasılıklar ayrı (DENEME): güneşli %35, çok sıcak %0, bulutlu / rüzgârlı %35, yağmurlu %30. Gün içinde değişim yazdaki gibi, ama o mevsimde olmayan havaya dönmez. Kışın bulutlu / rüzgârlı gün **poyrazlıdır**: dalgalar ve flamalar yazdaki rüzgârdan sert, bulutlar daha hızlı; yağmurda da rüzgâr güçlenir (yalnız görünüş). Havanın müşteriye etkisi (0.15) kışın da sürer. Kar yok.
+- **Feribot:** poyrazlı sabah ya da gün içinde poyraz çıkınca **%50** (DENEME, `mevsim.feribotOlasilik`) kayan yazıda feribot haberi (yer tutucu). Yalnız haber; oyunda başka etkisi yok.
+- **Sahil:** kışın kumsaldaki plaj şemsiyeleri kapanır (direğine sarılı), şezlonglar yanlarında ikişer üst üste durur. Dükkânın kendi şemsiyeli masaları oyuncunun eşyası, yerinde kalır. Yürüyüş yolunda gezen **%40**'a iner (DENEME, `mevsim.kisGezen`); giriş (açılış) ekranı her mevsim aynı: açık gün batımı, açık şemsiyeler, araba yerinde (0.15).
+- **Müşteri:** kışın müşteri sıklığı **%70** (DENEME, `mevsim.kisGelis`; havanın etkisiyle çarpılır). Servisten sonra oturan pay **%80** (yazın %60), oturanların **%90**'ı içeride boş yer varsa içeriyi seçer (DENEME, `kisOturma`, `kisIcPayi`).
+- **Saatler:** kışın hafta içi **12:00–21:00**, hafta sonu **11:00–23:00** (DENEME; yazın 11–24 ve 10–02).
+- **Seyyar araba:** kışın sabahki istasyon ekranında "Seyyar araba" kartı soluk ve kapalıdır, altında not (yer tutucu). Araba kış boyunca dışarıda görünmez (depoda); yeri dolu kalır, Yerleştir'de görünür ve taşınabilir. Yaz gelince kart açılır, araba yerinde.
+- **Deneme:** gizli deneme anahtarı açıkken (0.24) Ayarlar'da Sürüm'ün altında **"Kışı göster (deneme)"** kutusu çıkar. İşaretlenince takvim ne derse desin oyun kışta (telefonda hatırlanır, oyun kaydından ayrı); gün başlamadıysa bugünün havası kışa göre yeniden seçilir. Deneme modu kapanınca etkisi kalmaz.
+- **Değişmeyenler:** menü, fiyatlar, seviye, exp, pul, günlük hedefler, kış herkese bedava.
+- **Denenmeyen:** gerçek telefonda denenmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) Deneme dükkânının kaydı 88. ve 90. güne getirilerek denendi: "kış 2 gün sonra" haberi, kışın ilk sabahı ve feribot haberi, kapalı şemsiyeler, kapalı araba kartı, kış saatleri (pazar 11:00, salı 12:00), yağmurlu ve poyrazlı kış günü, "Kışı göster" kutusu. Kışta müşterinin daha az gelişi ve içeride oturma ölçülmedi. Ekran görüntüleri `docs/ekran/kis-1/`.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet
@@ -875,7 +905,9 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 | Konu | Durum |
 |---|---|
 | Oyunun adı | Yayına yaklaşınca (21 Ekim, 0.16) |
-| Mevsim / kış dönemi ne zaman | İlk sürümden sonra (21 Ekim, 0.16) |
+| ~~Mevsim / kış dönemi ne zaman~~ | Cevaplandı (Kemal, 5 Aralık 2026): kış oyunun kendi takvimiyle gelir; belli sayıda oyun ayından sonra kış, sonra yaz döner; kış gelmeden kayan yazıda haber çıkar; kış herkese bedava. 1. parça yapıldı, menü 2. parçada (0.25) |
+| Kış sayıları (0.25) | DENEME, Kemal onaylar: bir ay 30 gün, yaz 3 ay, kış 1 ay, haber 3 gün önce; kış saatleri hafta içi 12–21, hafta sonu 11–23; müşteri sıklığı %70; oturan %80, içeriyi seçen %90; kış havası güneşli %35, çok sıcak %0, bulutlu / poyraz %35, yağmurlu %30; poyrazlı günde feribot haberi %50; gezen %40 |
+| Kış yazıları (0.25) | Kayan yazıdaki kış, yaz ve feribot haberleri ile araba kartındaki not yer tutucu; Kemal'in |
 | Para modelinin ayrıntıları | Makyaj paketleri satılabilir (14 Ekim); 5 Aralık 2026: paket eşyaları yalnız görünüş, mağaza kurulana kadar oyuna girmez, süsler hak kazanılınca istenen zaman konur, bayrak ve bayram süsleri satılır (0.18b). Fiyat, mağaza ve paket içerikleri açık |
 | Çalışanın, yardımcıların, mekânların adları | Kemal'in |
 | Müşteri yorum cümleleri, hikâye kırıntıları | Yorum cümleleri: ~~Açık~~ → Kemal 1 Aralık 2026: listedeki 8 neden × 5 cümle ve düşük yıldızlı "Güzeldi" için 4 cümle oyuna girdi (0.12). Hikâye kırıntıları Kemal'in, açık |
@@ -924,7 +956,7 @@ Uygulamada **olan**:
 | 6. Yeni çeşitler ve tarif ağacı | Kısmen: mango, yaban mersini, kup açılır. Waffle ve limonata yok (yeni hazırlama biçimi ister; Kemal'le konuşulacak) |
 | 6. Fiyatlar | Bitti (3 seviye) |
 | 6. Dekorasyon | Bitti (4 parça) |
-| 6. Mevsim (kış: tatlıcı / kafe) | Yok (ilk sürümde değil) |
+| 6. Mevsim (kış: tatlıcı / kafe) | 1. parça önerildi (0.25, `ajans/kis-1`): takvim, haber, kış havaları, sahil, az müşteri, kısa saat, araba depoda. Menü ve kış hedefleri 2. parçada |
 | 6. Hikâye kırıntıları | Yok (metinler Kemal'in) |
 | Tepsi, iki dondurmalı sipariş | Bitti (13 Ekim) |
 | Kişiselleştirilebilir çalışan | Bitti (13 Ekim) |

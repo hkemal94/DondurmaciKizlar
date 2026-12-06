@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { HazirModel } from './HazirModel';
 import { agacGeometrileri, Ornekler } from './Mahalle';
 import { renk } from './renkler';
+import { kisMi, useDurum } from '../oyun/durum';
 
 // Kumsal ve yürüyüş yolu (belge 0.12; Kemal: "tüm bu boşluk beni rahatsız
 // ediyor"): şemsiyeli şezlong grupları, kumda ters çevrilmiş sandallar,
@@ -58,6 +59,70 @@ function PlajSemsiyesi({ x, z, renkler }: { x: number; z: number; renkler: [stri
   );
 }
 
+// Kapalı plaj şemsiyesi: kışın direğine sarılı durur
+function KapaliSemsiye({ x, z, renkAdi }: { x: number; z: number; renkAdi: string }) {
+  return (
+    <group position={[x, -0.15, z]}>
+      <mesh position={[0, 1.2, 0]}>
+        <cylinderGeometry args={[0.03, 0.03, 2.4, 6]} />
+        <meshStandardMaterial color="#efe6d6" />
+      </mesh>
+      <mesh position={[0, 1.85, 0]} castShadow>
+        <coneGeometry args={[0.16, 1.1, 6, 1]} />
+        <meshStandardMaterial color={renkAdi} roughness={0.9} flatShading />
+      </mesh>
+    </group>
+  );
+}
+
+// Üst üste konmuş şezlonglar (kışın toplanmış)
+function SezlongYigini({ x, z, adet }: { x: number; z: number; adet: number }) {
+  return (
+    <group position={[x, -0.15, z]} rotation={[0, Math.PI / 2, 0]}>
+      {Array.from({ length: adet }, (_, i) => (
+        <mesh key={i} position={[0, 0.06 + i * 0.09, 0]} castShadow>
+          <boxGeometry args={[0.65, 0.07, 1.9]} />
+          <meshStandardMaterial color={i % 2 ? '#efe9dd' : '#fbf8f1'} roughness={0.9} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+// Kışın sahil toplanır (Kemal, 5 Aralık 2026): şemsiyeler kapanır, şezlonglar üst üste
+// konur. Yaz ve kış hâli bir kez kurulur; mevsim değişmedikçe yeniden çizilmez.
+function MevsimliPlaj() {
+  // Açılış ekranı her mevsim aynı (açık gün batımı, 0.15)
+  const d = useDurum();
+  const kis = !d.acilis && kisMi(d);
+  const yaz = useMemo(
+    () =>
+      GRUPLAR.map((x, i) => (
+        <group key={x}>
+          <PlajSemsiyesi x={x} z={-17.5 - (i % 2) * 1.5} renkler={SEMSIYE_RENKLERI[i % SEMSIYE_RENKLERI.length]} />
+          <Sezlong x={x - 0.9} z={-17.2 - (i % 2) * 1.5} don={Math.PI + 0.1} />
+          <Sezlong x={x + 0.9} z={-17.2 - (i % 2) * 1.5} don={Math.PI - 0.1} />
+        </group>
+      )),
+    [],
+  );
+  const kisHali = useMemo(
+    () =>
+      GRUPLAR.map((x, i) => {
+        const z = -17.5 - (i % 2) * 1.5;
+        const renkler = SEMSIYE_RENKLERI[i % SEMSIYE_RENKLERI.length];
+        return (
+          <group key={x}>
+            <KapaliSemsiye x={x} z={z} renkAdi={renkler[1] === '#fbf8f1' ? renkler[0] : renkler[1]} />
+            <SezlongYigini x={x + 1.1} z={z + 0.4} adet={2} />
+          </group>
+        );
+      }),
+    [],
+  );
+  return <>{kis ? kisHali : yaz}</>;
+}
+
 // Plaj grupları: iskelenin iki yanında, korkuluktan biraz açıkta
 const GRUPLAR: number[] = [-64, -50, -36, -22, 22, 36, 50, 64];
 
@@ -75,14 +140,8 @@ export function KumsalSusleri() {
   );
   return (
     <group>
-      {/* Şemsiye + iki şezlong */}
-      {GRUPLAR.map((x, i) => (
-        <group key={x}>
-          <PlajSemsiyesi x={x} z={-17.5 - (i % 2) * 1.5} renkler={SEMSIYE_RENKLERI[i % SEMSIYE_RENKLERI.length]} />
-          <Sezlong x={x - 0.9} z={-17.2 - (i % 2) * 1.5} don={Math.PI + 0.1} />
-          <Sezlong x={x + 0.9} z={-17.2 - (i % 2) * 1.5} don={Math.PI - 0.1} />
-        </group>
-      ))}
+      {/* Şemsiye + iki şezlong; kışın toplanır (belge 0.25) */}
+      <MevsimliPlaj />
       {/* Kumda ters çevrilmiş sandallar */}
       <group position={[-29, 0.2, -21.5]} rotation={[Math.PI, 0.5, 0]}>
         <HazirModel yol="tekneler/boat-row-small" ayar={{ grup: 'liman', en: 3.4 }} />
