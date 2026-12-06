@@ -1225,15 +1225,15 @@
         },
         "kafeKosesi": {
           "ad": "Kafe köşesi (koltuk, sehpa, lambader)",
-          "deger": 260,
+          "deger": 500,
           "birim": "jeton",
-          "not": "[Kemal] deneme değeri (30 Kasım 2026): kilimle aynı fiyat; Kemal onaylayınca kesinleşir"
+          "not": "Kemal 6 Aralık 2026 (önceki deneme değeri 260)"
         },
         "seyyarAraba": {
           "ad": "Seyyar dondurma arabası",
-          "deger": 500,
+          "deger": 1000,
           "birim": "jeton",
-          "not": "[Kemal] deneme değeri (4 Kasım 2026): Kemal onaylayınca kesinleşir"
+          "not": "Kemal 6 Aralık 2026 (önceki deneme değeri 500)"
         }
       }
     },
@@ -2231,13 +2231,13 @@
           "ad": "Kafe köşesi (koltuk, sehpa, lambader)",
           "deger": 4,
           "birim": "dükkân seviyesi",
-          "not": "[Kemal] deneme değeri (30 Kasım 2026): fiyattan kilit kuralına göre (≤300 → 4); Kemal onaylayınca kesinleşir"
+          "not": "Kemal 6 Aralık 2026: fiyat 500 olsa da açılış seviyesi aynı kalır"
         },
         "esya.seyyarAraba": {
           "ad": "Seyyar dondurma arabası",
           "deger": 6,
           "birim": "dükkân seviyesi",
-          "not": "[Kemal] deneme değeri (4 Kasım 2026): Kemal onaylayınca kesinleşir; fiyattan kilit kuralına göre (≤500 → 6)"
+          "not": "Kemal 6 Aralık 2026: fiyat 1000 olsa da açılış seviyesi aynı kalır"
         }
       }
     },

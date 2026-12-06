@@ -776,10 +776,10 @@
   "denemeAnahtari.yanlis": "Kod yanlış.",
   "denemeAnahtari.acik": "Deneme modu açık",
   "denemeAnahtari.kapat": "Kapat",
-  "haber.kisYaklasiyor": "[YER TUTUCU: kış {gun} gün sonra geliyor]",
-  "haber.kisBasladi": "[YER TUTUCU: kış başladı]",
-  "haber.yazBasladi": "[YER TUTUCU: yaz geri geldi]",
+  "haber.kisYaklasiyor": "Kışa {gun} gün kaldı",
+  "haber.kisBasladi": "Kış geldi; sahil toplandı",
+  "haber.yazBasladi": "Yaz geri döndü; araba depodan çıktı",
   "haber.feribot": "[YER TUTUCU: poyraz, feribot haberi]",
-  "istasyon.arabaKis": "[YER TUTUCU: kışın araba depoda]",
+  "istasyon.arabaKis": "Kışın depoda",
   "denemeAnahtari.kisiGoster": "Kışı göster (deneme)"
 }

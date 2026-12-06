@@ -776,10 +776,10 @@
   "denemeAnahtari.yanlis": "Wrong code.",
   "denemeAnahtari.acik": "Test mode on",
   "denemeAnahtari.kapat": "Turn off",
-  "haber.kisYaklasiyor": "[PLACEHOLDER: winter arrives in {gun} days]",
-  "haber.kisBasladi": "[PLACEHOLDER: winter has begun]",
-  "haber.yazBasladi": "[PLACEHOLDER: summer is back]",
+  "haber.kisYaklasiyor": "{gun} days until winter",
+  "haber.kisBasladi": "Winter is here; the beach is packed up",
+  "haber.yazBasladi": "Summer is back; the cart is out of storage",
   "haber.feribot": "[PLACEHOLDER: north wind, ferry news]",
-  "istasyon.arabaKis": "[PLACEHOLDER: the cart is stored for winter]",
+  "istasyon.arabaKis": "In storage for winter",
   "denemeAnahtari.kisiGoster": "Show winter (test)"
 }
