@@ -568,7 +568,7 @@ Dışarıdaki eşyalar konduktan ya da boyandıktan 5 gün sonra güneşte yava�
 
 0.16'daki kararın ve 7. turun (`docs/soru-cevap/acik-isler-1.md`) ilk oynanabilir hâli. Belgede yazmayan her sayı **[Kemal] deneme değeri**: ayar dosyasında (`araba` bölümü, `esya.seyyarAraba`, `kilit.esya.seyyarAraba`) notuyla durur, KKM → Ayarlar'dan değişir; Kemal onaylayınca kesinleşir.
 
-- **Alma ve yerleştirme:** Dekorasyon → "Dükkânın dışı için" bölümünde "Seyyar dondurma arabası". Dükkân seviyesiyle açılır, parayla alınır, depoya gider; öbür dış eşyalar gibi yalnız dışarıdaki karelere konur, kaldırılıp taşınır, çevrilir. 2 × 1 m. Bir tane alınır (ikincisinde kartta "Araban var"). Fiyat **500** [Kemal], kilit **dükkân seviyesi 6** [Kemal] (fiyattan kilit kuralı: ≤500 → 6). Konfor ve çekicilik şimdilik 0 [Kemal].
+- **Alma ve yerleştirme:** Dekorasyon → "Dükkânın dışı için" bölümünde "Seyyar dondurma arabası". Dükkân seviyesiyle açılır, parayla alınır, depoya gider; öbür dış eşyalar gibi yalnız dışarıdaki karelere konur, kaldırılıp taşınır, çevrilir. 2 × 1 m. Bir tane alınır (ikincisinde kartta "Araban var"). Fiyat ~~500~~ → **1000** (Kemal 6 Aralık 2026, 0.26), kilit **dükkân seviyesi 6** (Kemal 6 Aralık 2026: aynı kalır; fiyattan kilit kuralının dışında). Konfor ve çekicilik şimdilik 0 [Kemal].
 - **Model:** Depodaki hazır paketlerde seyyar araba yok; kodla kuruldu (mor gövde, sarı şerit, iki teker, itme kolu, mor-sarı şemsiye, kapakların üstünde üç top). Mağaza resmi `#onizleme=seyyarAraba` ile çekildi.
 - **Sabah seçimi:** Araba yere konmuşsa güne başlarken istasyon ekranında dördüncü kart "Seyyar araba" çıkar. Yardımcı yoksa kart kapalıdır ("Önce bir yardımcı al"; 0.16: "yardımcılar alınınca"). Seçilince yardımcılar bütün kurulu istasyonlara dağılır, dondurma vitrini boş kalmaz (önce dondurmada iyi olan, yoksa ilk yardımcı); yerleri yine dokunarak değişir.
 - **Arabada gün (rölanti):** Dükkân açıkken saat **3 kat** [Kemal] hızlı akar; kapanınca araba da kapanır, saat normal hızına döner (fazla mesai şişmesin). Kapanışta yardımcıların elindeki sipariş biter, sıradakiler cezasız gider; o günün tek hedefi kazançtır (0.22, 30 Kasım 2026). Oyuncu tezgaha geçmez; çalışan arabanın yanında, itme kolunun dibinde durur. Dükkânda yalnız yardımcıların istasyonlarına müşteri gelir, siparişleri yardımcılar yapar. Gün gerçekte kısaldığı için dükkâna gelen müşteri azalır (müşterilerin geliş aralığı gerçek saniyeyle). Sağ altta "Bugün seyyar arabadasın · saat 3 kat hızlı · N satış · jeton".
@@ -743,7 +743,7 @@ Oyun Tasarımcısı'nın 30 Kasım bakışında bulunan hatalar; pul işinden ö
 |---|---|---|
 | Dükkânın önü | Korkuluğun önünde, kumda (oyuncunun alabileceği karelerin dışı; müşteri yoluna ve eşya yerlerine dokunmaz): denize bakan iki bank, iskele girişinin iki yanında iki fener (geceleri yanar; korkuluktaki fenerler orada boşluk bırakıyordu), bankların yanında üç çalı-çiçek öbeği. Liman paletinde, mor ve sarı yok; çiçekler pembe sıva ve kiremit tonunda (paketteki beyaz ve mavi taşa benziyordu) | Tiny Treats Pretty Park |
 | Saksı (Dekorasyon) | Aynı eşya, yeni model: Kenney saksısı yerine yapraklı bitki. Mağaza resmi yenilendi | Tiny Treats House Plants |
-| Kafe köşesi (Dekorasyon, yeni eşya) | Dükkânın içine konur, 2 × 2 m: koltuk, alçak sehpa, lambader, küçük saksı. Müşteri oturmaz, yalnız süs. Fiyat 260, kilit dükkân seviyesi 4 **[Kemal] deneme değeri** (kilimle aynı fiyat; fiyattan kilit kuralı ≤300 → 4); konfor ve çekicilik şimdilik 0 [Kemal]. Deneme dükkânının salonunda bir tane var | KayKit Furniture Bits + House Plants |
+| Kafe köşesi (Dekorasyon, yeni eşya) | Dükkânın içine konur, 2 × 2 m: koltuk, alçak sehpa, lambader, küçük saksı. Müşteri oturmaz, yalnız süs. Fiyat ~~260~~ → **500** (Kemal 6 Aralık 2026, 0.26), kilit dükkân seviyesi 4 (Kemal 6 Aralık 2026: aynı kalır; fiyattan kilit kuralının dışında); konfor ve çekicilik şimdilik 0 [Kemal]. Deneme dükkânının salonunda bir tane var | KayKit Furniture Bits + House Plants |
 
 - **Neden eşya:** dükkânın içi oyuncunun yerleştirdiği eşyalarla dolar (başta tezgahla dolu); içeriye sabit süs koymak oyuncunun yerini alırdı. Bu yüzden kafe köşesi Dekorasyon'da yeni eşya oldu, saksı da mevcut eşyanın modeli değişerek yenilendi.
 - **Ağaçlar değişmedi:** Kenney Nature Kit'in sayfası bu oturumdan açılamadı (erişim engeli); indirilemedi, ölçülemedi. Kodla çizilen zeytin, çam ve begonvil yerinde.
@@ -782,16 +782,35 @@ Kemal'in 5 Aralık 2026 cevapları (hepsi kesin karar). Belgede yazmayan her say
 **Nasıl çalışır (bu parçada yapılan):**
 
 - **Takvim:** bir oyun ayı **30 gün** (albüm ayıyla aynı), **3 ay yaz**, **1 ay kış**, sonra başa (DENEME; `mevsim.ayGunu`, `yazAy`, `kisAy`). Yeni oyunda takvim 1. günden sayılır. Bu sürümden önceki kayıtlarda takvim kaydın yüklendiği günden başlar (`mevsimBasi`): eski oyuncu habersiz kışa düşmez, önce yazın kalanını oynar.
-- **Haber:** kıştan **3 gün** önce (DENEME, `mevsim.haberGun`) her sabah kayan yazıda "kış N gün sonra" haberi; kışın ve yazın ilk sabahı birer haber. Haberler yeni pul duyurusu gibi öncelikli geçer (iki kez, sonradan gelen haber kesmez). Yazılar yer tutucu (Kemal'in).
+- **Haber:** kıştan **3 gün** önce (DENEME, `mevsim.haberGun`) her sabah kayan yazıda "kış N gün sonra" haberi; kışın ve yazın ilk sabahı birer haber. Haberler yeni pul duyurusu gibi öncelikli geçer (iki kez, sonradan gelen haber kesmez). Yazılar Kemal 6 Aralık 2026 (0.26): "Kışa N gün kaldı", "Kış geldi; sahil toplandı", "Yaz geri döndü; araba depodan çıktı".
 - **Kış havaları:** kışın olasılıklar ayrı (DENEME): güneşli %35, çok sıcak %0, bulutlu / rüzgârlı %35, yağmurlu %30. Gün içinde değişim yazdaki gibi, ama o mevsimde olmayan havaya dönmez. Kışın bulutlu / rüzgârlı gün **poyrazlıdır**: dalgalar ve flamalar yazdaki rüzgârdan sert, bulutlar daha hızlı; yağmurda da rüzgâr güçlenir (yalnız görünüş). Havanın müşteriye etkisi (0.15) kışın da sürer. Kar yok.
-- **Feribot:** poyrazlı sabah ya da gün içinde poyraz çıkınca **%50** (DENEME, `mevsim.feribotOlasilik`) kayan yazıda feribot haberi (yer tutucu). Yalnız haber; oyunda başka etkisi yok.
+- **Feribot:** poyrazlı sabah ya da gün içinde poyraz çıkınca **%50** (DENEME, `mevsim.feribotOlasilik`) kayan yazıda feribot haberi (yer tutucu; metni Kemal'in, 6 Aralık 2026'da da açık). Yalnız haber; oyunda başka etkisi yok.
 - **Sahil:** kışın kumsaldaki plaj şemsiyeleri kapanır (direğine sarılı), şezlonglar yanlarında ikişer üst üste durur. Dükkânın kendi şemsiyeli masaları oyuncunun eşyası, yerinde kalır. Yürüyüş yolunda gezen **%40**'a iner (DENEME, `mevsim.kisGezen`); giriş (açılış) ekranı her mevsim aynı: açık gün batımı, açık şemsiyeler, araba yerinde (0.15).
 - **Müşteri:** kışın müşteri sıklığı **%70** (DENEME, `mevsim.kisGelis`; havanın etkisiyle çarpılır). Servisten sonra oturan pay **%80** (yazın %60), oturanların **%90**'ı içeride boş yer varsa içeriyi seçer (DENEME, `kisOturma`, `kisIcPayi`).
 - **Saatler:** kışın hafta içi **12:00–21:00**, hafta sonu **11:00–23:00** (DENEME; yazın 11–24 ve 10–02).
-- **Seyyar araba:** kışın sabahki istasyon ekranında "Seyyar araba" kartı soluk ve kapalıdır, altında not (yer tutucu). Araba kış boyunca dışarıda görünmez (depoda); yeri dolu kalır, Yerleştir'de görünür ve taşınabilir. Yaz gelince kart açılır, araba yerinde.
+- **Seyyar araba:** kışın sabahki istasyon ekranında "Seyyar araba" kartı soluk ve kapalıdır, altında not "Kışın depoda" (Kemal 6 Aralık 2026). Araba kış boyunca dışarıda görünmez (depoda); yeri dolu kalır, Yerleştir'de görünür ve taşınabilir. Yaz gelince kart açılır, araba yerinde.
 - **Deneme:** gizli deneme anahtarı açıkken (0.24) Ayarlar'da Sürüm'ün altında **"Kışı göster (deneme)"** kutusu çıkar. İşaretlenince takvim ne derse desin oyun kışta (telefonda hatırlanır, oyun kaydından ayrı); gün başlamadıysa bugünün havası kışa göre yeniden seçilir. Deneme modu kapanınca etkisi kalmaz.
 - **Değişmeyenler:** menü, fiyatlar, seviye, exp, pul, günlük hedefler, kış herkese bedava.
 - **Denenmeyen:** gerçek telefonda denenmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) Deneme dükkânının kaydı 88. ve 90. güne getirilerek denendi: "kış 2 gün sonra" haberi, kışın ilk sabahı ve feribot haberi, kapalı şemsiyeler, kapalı araba kartı, kış saatleri (pazar 11:00, salı 12:00), yağmurlu ve poyrazlı kış günü, "Kışı göster" kutusu. Kışta müşterinin daha az gelişi ve içeride oturma ölçülmedi. Ekran görüntüleri `docs/ekran/kis-1/`.
+
+### 0.26 Kış yazıları, iki fiyat ve telefon haftası notu (Kemal, 6 Aralık 2026; öneri `ajans/kis-metin-fiyat`)
+
+| Konu | Karar |
+|---|---|
+| Kış haberi (kayan yazı) | "Kışa N gün kaldı" (`haber.kisYaklasiyor`) |
+| Kışın ilk sabahı | "Kış geldi; sahil toplandı" (`haber.kisBasladi`) |
+| Yazın ilk sabahı | "Yaz geri döndü; araba depodan çıktı" (`haber.yazBasladi`) |
+| Araba kartındaki not (kışın) | "Kışın depoda" (`istasyon.arabaKis`) |
+| Feribot haberi | Kemal'in; yer tutucu olduğu gibi kalır (`haber.feribot`) |
+| Kafe köşesi fiyatı | **500** jeton (önce 260 deneme). Açılış seviyesi aynı: dükkân seviyesi 4 |
+| Seyyar araba fiyatı | **1000** jeton (önce 500 deneme). Açılış seviyesi aynı: dükkân seviyesi 6 |
+| Telefon haftası notu | Araba temposu tamam. Pul ilerlemesi henüz denenmedi |
+
+İngilizceleri sade çeviri ("{gun} days until winter", "Winter is here; the beach is packed up", "Summer is back; the cart is
+out of storage", "In storage for winter"). Fiyatlar `src/oyun/ayarlar.json` → `esya` (KKM → Ayarlar'dan da değişir); iki eşyanın
+açılış seviyesi fiyattan kilit kuralına göre değil, Kemal'in kararıyla aynı kalır (`kilit` → `esya.kafeKosesi`, `esya.seyyarAraba`).
+Kış yazıları bot tarayıcıda telefon boyunda (844 × 390, yatay) "Kışı göster" ile denendi; gerçek telefonda denenmedi.
+Ekran görüntüleri `docs/ekran/kis-metin-fiyat/`.
 
 ## 1. Oyunun özeti ve vizyonu
 
@@ -907,7 +926,7 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 | Oyunun adı | Yayına yaklaşınca (21 Ekim, 0.16) |
 | ~~Mevsim / kış dönemi ne zaman~~ | Cevaplandı (Kemal, 5 Aralık 2026): kış oyunun kendi takvimiyle gelir; belli sayıda oyun ayından sonra kış, sonra yaz döner; kış gelmeden kayan yazıda haber çıkar; kış herkese bedava. 1. parça yapıldı, menü 2. parçada (0.25) |
 | Kış sayıları (0.25) | DENEME, Kemal onaylar: bir ay 30 gün, yaz 3 ay, kış 1 ay, haber 3 gün önce; kış saatleri hafta içi 12–21, hafta sonu 11–23; müşteri sıklığı %70; oturan %80, içeriyi seçen %90; kış havası güneşli %35, çok sıcak %0, bulutlu / poyraz %35, yağmurlu %30; poyrazlı günde feribot haberi %50; gezen %40 |
-| Kış yazıları (0.25) | Kayan yazıdaki kış, yaz ve feribot haberleri ile araba kartındaki not yer tutucu; Kemal'in |
+| Kış yazıları (0.25) | Kış, yaz haberleri ve araba kartındaki not: ~~yer tutucu~~ → Kemal 6 Aralık 2026 (0.26). **Feribot haberi** yer tutucu; metni Kemal'in |
 | Para modelinin ayrıntıları | Makyaj paketleri satılabilir (14 Ekim); 5 Aralık 2026: paket eşyaları yalnız görünüş, mağaza kurulana kadar oyuna girmez, süsler hak kazanılınca istenen zaman konur, bayrak ve bayram süsleri satılır (0.18b). Fiyat, mağaza ve paket içerikleri açık |
 | Çalışanın, yardımcıların, mekânların adları | Kemal'in |
 | Müşteri yorum cümleleri, hikâye kırıntıları | Yorum cümleleri: ~~Açık~~ → Kemal 1 Aralık 2026: listedeki 8 neden × 5 cümle ve düşük yıldızlı "Güzeldi" için 4 cümle oyuna girdi (0.12). Hikâye kırıntıları Kemal'in, açık |
@@ -919,7 +938,7 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 | ~~DK Lite deposu, erime kuralı~~ | ~~Açık (0.16)~~ → geçersiz (4 Kasım): DK Lite ayrı depoda (`hkemal94/DK-Lite`); erime kuralı o deponun konusu |
 | 3B model kaynağı (süslemeler dahil) | Sonra (0.16) |
 | Mahalle evleri | Paket adayları gösterilip Kemal seçecek |
-| Seyyar araba sayıları (0.18) | Deneme değerleri: fiyat 500, kilit seviye 6, saat 3 kat, 15 oyun dakikasında bir satış, 3 çeşit, tek araba, konfor / çekicilik 0. Kemal 5 Aralık 2026: şimdilik kalsın, oynayıp KKM → Ayarlar'dan düzeltir. 0.18b'nin yeni DENEME sayıları (arabada sıra 3, hava %130 / %90 / %60, elle kazanç %300, iki top payı %35) da onay bekliyor |
+| Seyyar araba sayıları (0.18) | Fiyat: Kemal 6 Aralık 2026, **1000** (0.26); kilit seviye 6 aynı kalır. Deneme değerleri: saat 3 kat, 15 oyun dakikasında bir satış, 3 çeşit, tek araba, konfor / çekicilik 0. Kemal 5 Aralık 2026: şimdilik kalsın, oynayıp KKM → Ayarlar'dan düzeltir. 0.18b'nin yeni DENEME sayıları (arabada sıra 3, hava %130 / %90 / %60, elle kazanç %300, iki top payı %35) da onay bekliyor |
 | ~~Seyyar arabada oynanış (0.18)~~ | Cevaplandı (Kemal, 5 Aralık 2026): elle servis + yakın kamera, "araba kendi satsın" da kalır; yer oyuncunun dış kareleri; sabah çeşit seçimi; hafif hava etkisi; sabır gerçek saniyeyle; elle servis günü normal hedefler (0.18b) |
 | ~~Pul koleksiyonu (0.19): bu oyunda bir ayın pulu nasıl kazanılır?~~ | Cevaplandı (Kemal, 1 Aralık 2026; 15 Kasım'daki "ayın görevi" cevabının yerine): pul toplam kazanımla gelir, her eşik sıradaki pulu verir, takvime bakmaz (0.19) |
 | ~~Pul koleksiyonu (0.19): eşikler hangi sayaçlardan gelsin?~~ | Cevaplandı (Kemal, 1 Aralık 2026): sırayla toplam müşteri → MÜKEMMEL top → 5 yıldızlı yorum → tutulan günlük hedef, sonra başa. Ayın görevi kalktı (0.19) |
