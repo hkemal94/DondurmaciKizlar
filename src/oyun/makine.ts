@@ -67,13 +67,21 @@ export type WaffleSusleme =
   | 'findik'
   | 'renkliSeker'
   | 'hindistanCevizi'
-  | 'pudra';
-export const WAFFLE_GRUPLARI: { grup: 'cikolata' | 'meyve' | 'susleme'; suslemeler: WaffleSusleme[] }[] = [
+  | 'pudra'
+  | 'camBali'
+  | 'ceviz'
+  | 'tarcin';
+// Dördüncü grup "kış" (belge 0.27; Kemal, 6 Aralık 2026): kış waffle'ı. Yalnız kışın ve açılmışsa
+// görünür ve istenir (durum.ts → menudekiWaffleGruplari). Tahin-pekmez künyede yok, konmadı.
+export type WaffleGrubu = 'cikolata' | 'meyve' | 'susleme' | 'kis';
+export const WAFFLE_GRUPLARI: { grup: WaffleGrubu; suslemeler: WaffleSusleme[] }[] = [
   { grup: 'cikolata', suslemeler: ['sutluCikolata', 'bitterCikolata', 'beyazCikolata'] },
   { grup: 'meyve', suslemeler: ['cilek', 'muz', 'kivi', 'bogurtlen'] },
   { grup: 'susleme', suslemeler: ['findik', 'renkliSeker', 'hindistanCevizi', 'pudra'] },
+  { grup: 'kis', suslemeler: ['camBali', 'ceviz', 'tarcin'] },
 ];
 export const WAFFLE_SUSLEMELERI: WaffleSusleme[] = WAFFLE_GRUPLARI.flatMap((g) => g.suslemeler);
+export const KIS_SUSLEMELERI: WaffleSusleme[] = WAFFLE_GRUPLARI.find((g) => g.grup === 'kis')!.suslemeler;
 export const WAFFLE_FIYATI = AYAR.makine.waffleFiyati;
 export const MAKINE_SUSLEME_FIYATI = AYAR.makine.makineSusleme;
 
@@ -96,7 +104,9 @@ export type Icecek =
   | 'turkKahvesi'
   | 'espresso'
   | 'buzluKahve'
-  | 'portakalSuyu';
+  | 'portakalSuyu'
+  | 'salep'
+  | 'adacayi';
 export type IcecekKabi = 'kutu' | 'sise' | 'bardak' | 'cayBardagi' | 'fincan' | 'kupa';
 // Hazırlanan içeceğin aleti: standın üstünde durur (arka tezgah ürünleriyle aynı modeller)
 export type IcecekAleti = 'caydanlik' | 'cezve' | 'espresso' | 'blender' | 'surahi' | 'sikacak';
@@ -106,7 +116,10 @@ export interface IcecekTanimi {
   hazirlik?: boolean; // basılı tutarak hazırlanır (mini oyun)
   alet?: IcecekAleti;
   carpan: number; // fiyat: oyuncunun içecek fiyatı × bu
+  sicak?: boolean; // sıcak içecek (kış hedefi ve kışın daha sık istenir, belge 0.27)
+  kis?: boolean; // kış menüsü: yalnız kışın menüde (belge 0.27)
 }
+const K = AYAR.kisMenusu;
 export const ICECEK_TANIMI: Record<Icecek, IcecekTanimi> = {
   gazoz: { kap: 'kutu', renk: '#9fd86b', carpan: 1 },
   kola: { kap: 'kutu', renk: '#8a2f2f', carpan: 1 },
@@ -116,20 +129,30 @@ export const ICECEK_TANIMI: Record<Icecek, IcecekTanimi> = {
   ayran: { kap: 'sise', renk: '#f4f1e6', carpan: 1 },
   buzluCay: { kap: 'sise', renk: '#c9853a', carpan: 1.2 },
   limonata: { kap: 'bardak', renk: '#f3e27a', alet: 'surahi', carpan: 1.5 },
-  cay: { kap: 'cayBardagi', renk: '#8a2410', alet: 'caydanlik', carpan: 1 },
+  cay: { kap: 'cayBardagi', renk: '#8a2410', alet: 'caydanlik', carpan: 1, sicak: true },
   milkshake: { kap: 'bardak', renk: '#f7b6c8', hazirlik: true, alet: 'blender', carpan: 3 },
   frappe: { kap: 'bardak', renk: '#b8875a', hazirlik: true, alet: 'blender', carpan: 3 },
-  turkKahvesi: { kap: 'fincan', renk: '#4a2a18', hazirlik: true, alet: 'cezve', carpan: 2.5 },
-  espresso: { kap: 'fincan', renk: '#3a2014', hazirlik: true, alet: 'espresso', carpan: 2 },
+  turkKahvesi: { kap: 'fincan', renk: '#4a2a18', hazirlik: true, alet: 'cezve', carpan: 2.5, sicak: true },
+  espresso: { kap: 'fincan', renk: '#3a2014', hazirlik: true, alet: 'espresso', carpan: 2, sicak: true },
   buzluKahve: { kap: 'bardak', renk: '#8a5a3a', hazirlik: true, alet: 'espresso', carpan: 3 },
   portakalSuyu: { kap: 'bardak', renk: '#ff9a1f', hazirlik: true, alet: 'sikacak', carpan: 2.5 },
+  // Kış menüsü (belge 0.27): salep basılı tutularak kupaya dökülür (Türk kahvesi gibi); güğüm modeli
+  // henüz yok, standın üstünde aleti görünmez. Adaçayı çay gibi seç ver, çaydanlıktan.
+  salep: { kap: 'kupa', renk: '#efe3cc', hazirlik: true, carpan: K.salepCarpan, sicak: true, kis: true },
+  adacayi: { kap: 'cayBardagi', renk: '#9aa45a', alet: 'caydanlik', carpan: K.adacayiCarpan, sicak: true, kis: true },
 };
 export const ICECEKLER = Object.keys(ICECEK_TANIMI) as Icecek[];
 export const BASLANGIC_ICECEKLERI: Icecek[] = ['gazoz', 'kola', 'soda', 'visne', 'seftali'];
 export const ICECEK_RENGI: Record<Icecek, string> = Object.fromEntries(ICECEKLER.map((i) => [i, ICECEK_TANIMI[i].renk])) as Record<Icecek, string>;
-// Açma fiyatı ayar dosyasından (icecekAcma); kilit (dükkân seviyesi) kilit bölümünde "icecek.<ad>"
+// Açma fiyatı ayar dosyasından (icecekAcma); kilit (dükkân seviyesi) kilit bölümünde "icecek.<ad>".
+// Kış içecekleri kış menüsü bölümünde (kisMenusu), kilitleri "kis.<ad>" (seviye.ts)
 export function icecekAcmaFiyati(i: Icecek) {
+  if (i === 'salep') return K.salepFiyat;
+  if (i === 'adacayi') return K.adacayiFiyat;
   return (AYAR.icecekAcma as Record<string, number>)[i] ?? 0;
+}
+export function icecekKilidi(i: Icecek) {
+  return ICECEK_TANIMI[i].kis ? `kis.${i}` : `icecek.${i}`;
 }
 export const ICECEK_FIYATI = AYAR.makine.icecekFiyati; // tanesi
 export const EN_COK_ICECEK = AYAR.makine.enCokIcecek;

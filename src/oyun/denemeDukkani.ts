@@ -23,7 +23,9 @@ export const DENEME_KAYDI = {
   otomatikVitrin: false,
   dunkuSatislar: [],
   enIyiOrtalama: 4.8,
-  acikAltliklar: ['kulah', 'kap', 'kup'],
+  // Kış menüsü (belge 0.27): helva ve kış süsleri de açık; yalnız kışın görünür ("Kışı göster")
+  acikAltliklar: ['kulah', 'kap', 'kup', 'helva'],
+  kisWaffleAcik: true,
   tepsiAcik: true,
   fiyatSeviyesi: 'normal',
   cesitFiyatlari: [],
@@ -68,7 +70,7 @@ export const DENEME_KAYDI = {
   ],
   sahipParcalar: ['waffle', 'icecek', 'servis', 'kose'],
   // İçecekler (9d): denemede hepsi açık
-  acikIcecekler: ['gazoz', 'kola', 'soda', 'visne', 'seftali', 'ayran', 'buzluCay', 'limonata', 'cay', 'milkshake', 'frappe', 'turkKahvesi', 'espresso', 'buzluKahve', 'portakalSuyu'],
+  acikIcecekler: ['gazoz', 'kola', 'soda', 'visne', 'seftali', 'ayran', 'buzluCay', 'limonata', 'cay', 'milkshake', 'frappe', 'turkKahvesi', 'espresso', 'buzluKahve', 'portakalSuyu', 'salep', 'adacayi'],
   // Adları oyuncu yazar (boş bırakıldı)
   yardimcilar: [
     { id: 1, ad: '', tohum: 1234, yetenek: 'waffle', hiz: 2 },

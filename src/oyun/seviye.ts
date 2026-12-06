@@ -50,7 +50,15 @@ export function toplamEsik(tur: SeviyeTuru, hedef: number) {
 // ---- Kilitler (dükkân seviyesi) ----
 // Anahtar: 'esya.masa', 'isik.2', 'gorunus.disBoya.beyaz', 'tabela.neon',
 // 'cesit.mango', 'vitrin.8', 'parca.waffle'. Ayar dosyasında yoksa açık.
-const KILITLER = AYAR.kilit as Record<string, number>;
+// Kış menüsünün seviyeleri (belge 0.27) kış menüsü bölümünde tek yerde: 'kis.salep' …
+const KM = AYAR.kisMenusu;
+const KILITLER: Record<string, number> = {
+  ...(AYAR.kilit as Record<string, number>),
+  'kis.salep': KM.salepSeviye,
+  'kis.adacayi': KM.adacayiSeviye,
+  'kis.kisWaffle': KM.kisWaffleSeviye,
+  'kis.helva': KM.helvaSeviye,
+};
 export function gerekenSeviye(anahtar: string) {
   return KILITLER[anahtar] ?? 1;
 }

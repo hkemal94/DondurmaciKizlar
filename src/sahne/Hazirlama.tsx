@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { arabaCesitleri, arabaElleMi, dolumHesapla, durumuOku, useDurum, type Durum, type Susleme, type Top } from '../oyun/durum';
+import { arabaCesitleri, arabaElleMi, dolumHesapla, durumuOku, useDurum, type Altlik, type Durum, type Susleme, type Top } from '../oyun/durum';
 import { CESITLER, KUVET_Y, arabaKuvetKonumu, kuvetKonumu } from '../oyun/kuvetler';
 import { renk } from './renkler';
 import { TezgahtaGorunur } from './Dukkan';
@@ -185,6 +185,23 @@ function Kap() {
   );
 }
 
+// Helva (belge 0.27, kış): beyaz tabakta bir kalıp irmik helvası; top üstüne konur. Koddan
+// çizilmiş yer tutucu model (paketlerde helva yok)
+function Helva() {
+  return (
+    <group>
+      <mesh position={[0, -0.03, 0]}>
+        <cylinderGeometry args={[0.12, 0.1, 0.012, 16]} />
+        <meshStandardMaterial color="#f4f1ea" roughness={0.6} />
+      </mesh>
+      <mesh position={[0, 0.0, 0]} castShadow>
+        <cylinderGeometry args={[0.065, 0.075, 0.05, 9]} />
+        <meshStandardMaterial color="#c8954f" roughness={0.95} flatShading />
+      </mesh>
+    </group>
+  );
+}
+
 // Altlığın tutulduğu yer: ileride eller gelince kalkacak.
 // Altlığın tutulduğu halka (ileride eller gelince kalkacak)
 function AltlikStandi() {
@@ -202,8 +219,16 @@ function AltlikStandi() {
   );
 }
 
-function topKonumlari(altlik: 'kulah' | 'kap' | 'kup', toplar: Top[]): [number, number, number][] {
+function topKonumlari(altlik: Altlik, toplar: Top[]): [number, number, number][] {
   const r = toplar.map((t) => topYaricapi(t.boyut));
+  // Helva: top helvanın üstünde (sipariş hep bir top; fazlası üst üste)
+  if (altlik === 'helva') {
+    let y = 0.02;
+    return r.map((ri, i) => {
+      y += i === 0 ? ri * 0.6 : ri * 1.25;
+      return [0, y, 0];
+    });
+  }
   if (altlik === 'kulah') {
     let y = 0.01;
     return r.map((ri, i) => {
@@ -287,7 +312,7 @@ function AltlikVeToplar() {
         <Parcaciklar tetik={kivilcim} tur="kivilcim" renkler={['#fff6b0', '#ffc928', '#ffffff']} />
         <Parcaciklar tetik={serpinti.current.sayac} tur="serpinti" renkler={SERPINTI_RENKLERI} />
       </group>
-      {durum.altlik === 'kulah' ? <Kulah /> : durum.altlik === 'kup' ? <Kup /> : <Kap />}
+      {durum.altlik === 'kulah' ? <Kulah /> : durum.altlik === 'kup' ? <Kup /> : durum.altlik === 'helva' ? <Helva /> : <Kap />}
       {toplar}
     </group>
   );

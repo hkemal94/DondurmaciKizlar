@@ -297,6 +297,120 @@
         }
       }
     },
+    "kisMenusu": {
+      "ad": "Kış menüsü",
+      "aciklama": "Belge 0.27 (Kemal, 6 Aralık 2026): kış 2. parça, küçük kış paketi. Dört ürün yalnız kışın menüde: iki sıcak içecek (içecek standı), kış süsleri (waffle makinesi) ve dondurmalı irmik helvası (kepçe). Öbür içecekler gibi dükkân seviyesi + parayla açılır; açılan yazın görünmez ama kayıtta kalır. Kışın dondurma daha az istenir; günlük hedeflerde waffle ve içecek yerine sıcak içecek ve kış waffle'ı. Hepsi DENEME",
+      "ayarlar": {
+        "salepFiyat": {
+          "ad": "Salep açma fiyatı",
+          "deger": 500,
+          "birim": "jeton",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Türk kahvesiyle aynı"
+        },
+        "salepSeviye": {
+          "ad": "Salep açılış seviyesi",
+          "deger": 5,
+          "birim": "dükkân seviyesi",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Türk kahvesiyle aynı"
+        },
+        "salepCarpan": {
+          "ad": "Salep satış çarpanı",
+          "deger": 2.5,
+          "birim": "× içecek fiyatı",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Türk kahvesiyle aynı"
+        },
+        "adacayiFiyat": {
+          "ad": "Adaçayı açma fiyatı",
+          "deger": 150,
+          "birim": "jeton",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Çayla aynı"
+        },
+        "adacayiSeviye": {
+          "ad": "Adaçayı açılış seviyesi",
+          "deger": 2,
+          "birim": "dükkân seviyesi",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Çayla aynı"
+        },
+        "adacayiCarpan": {
+          "ad": "Adaçayı satış çarpanı",
+          "deger": 1,
+          "birim": "× içecek fiyatı",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Çayla aynı"
+        },
+        "kisWaffleFiyat": {
+          "ad": "Kış waffle'ı (kış süsleri) açma fiyatı",
+          "deger": 300,
+          "birim": "jeton",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "kisWaffleSeviye": {
+          "ad": "Kış waffle'ı açılış seviyesi",
+          "deger": 9,
+          "birim": "dükkân seviyesi",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Waffle makinesiyle aynı"
+        },
+        "kisWafflePayi": {
+          "ad": "Kışın waffle siparişlerinde kış süsü isteyen pay",
+          "deger": 60,
+          "birim": "%",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Kış süsleri açıksa"
+        },
+        "helvaFiyat": {
+          "ad": "Dondurmalı helva açma fiyatı",
+          "deger": 300,
+          "birim": "jeton",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "helvaSeviye": {
+          "ad": "Dondurmalı helva açılış seviyesi",
+          "deger": 3,
+          "birim": "dükkân seviyesi",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir"
+        },
+        "helvaEki": {
+          "ad": "Dondurmalı helvaya ek",
+          "deger": 6,
+          "birim": "jeton",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Topun fiyatına eklenir (kupta 5)"
+        },
+        "helvaMaliyeti": {
+          "ad": "Helva stok fiyatı (tabak başına)",
+          "deger": 2,
+          "birim": "jeton",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Kup 2, külah ve kap 1"
+        },
+        "helvaPayi": {
+          "ad": "Kışın dondurma siparişlerinde helva isteyen pay",
+          "deger": 25,
+          "birim": "%",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Helva açıksa; yalnız bir top"
+        },
+        "kisDondurma": {
+          "ad": "Kışın dondurma isteği",
+          "deger": 60,
+          "birim": "%",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. 100 = yazdaki kadar; dondurma kalır, daha az istenir"
+        },
+        "kisSicakAgirlik": {
+          "ad": "Kışın sıcak içeceklerin istenme ağırlığı",
+          "deger": 3,
+          "birim": "kat",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. İçecek siparişinde sıcak içecekler (salep, adaçayı, çay, Türk kahvesi, espresso) öbürlerinden bu kadar sık"
+        },
+        "hedefSicakIcecek": {
+          "ad": "Kış hedefi: satılan sıcak içecek",
+          "deger": 3,
+          "birim": "tane",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. İçecek hedefinin yerine; içecek hedefiyle aynı sayıdan başlar"
+        },
+        "hedefKisWaffle": {
+          "ad": "Kış hedefi: kış süslü waffle",
+          "deger": 3,
+          "birim": "tane",
+          "not": "DENEME (6 Aralık 2026): Kemal onaylayınca kesinleşir. Waffle hedefinin yerine; waffle hedefiyle aynı sayıdan başlar"
+        }
+      }
+    },
     "gedikli": {
       "ad": "Gedikli müşteriler",
       "aciklama": "Belge 0.15c: çok memnun kalan dondurma müşterisi bazen gedikli olur, sonra ara sıra yine gelir; ilk topu hep sevdiği çeşit",

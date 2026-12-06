@@ -28,7 +28,7 @@ export function kapasite(anahtar: string) {
 export function birimMaliyet(anahtar: string) {
   const tur = stokTuru(anahtar);
   if (tur === 'dondurma') return S.topMaliyeti;
-  if (tur === 'altlik') return anahtar === 'altlik.kup' ? S.kupMaliyeti : S.altlikMaliyeti;
+  if (tur === 'altlik') return anahtar === 'altlik.kup' ? S.kupMaliyeti : anahtar === 'altlik.helva' ? AYAR.kisMenusu.helvaMaliyeti : S.altlikMaliyeti;
   if (tur === 'susleme') return S.suslemeMaliyeti;
   return S.icecekMaliyeti;
 }

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { durumuOku, makineDolumu, pismeOrani, useDurum, yardimciCalisiyor } from '../oyun/durum';
+import { durumuOku, makineDolumu, menudekiIcecekler, pismeOrani, useDurum, yardimciCalisiyor } from '../oyun/durum';
 import { ICECEK_TANIMI, parcaYerleri, type Icecek, type IcecekAleti, type ParcaYeri, type Yardimci } from '../oyun/makine';
 import { renk } from './renkler';
 import { TezgahUrunuModeli } from './Dukkan';
@@ -102,6 +102,16 @@ function WaffleSusleri() {
       <mesh name="pudra" rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0015, 0]}>
         <circleGeometry args={[0.17, 10]} />
         <meshStandardMaterial color="#ffffff" transparent opacity={0.55} />
+      </mesh>
+      {/* Kış süsleri (belge 0.27): bal halkası, ceviz taneleri, tarçın serpintisi; koddan yer tutucu */}
+      <mesh name="camBali" rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.009, 0]}>
+        <ringGeometry args={[0.06, 0.09, 12]} />
+        <meshStandardMaterial color="#d9902a" roughness={0.2} transparent opacity={0.85} side={THREE.DoubleSide} />
+      </mesh>
+      <Taneler ad="ceviz" renkAdi="#8a5a2b" sayi={5} r={0.018} yaricap={0.1} aci={0.5} yukseklik={0.014} />
+      <mesh name="tarcin" rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0025, 0]}>
+        <circleGeometry args={[0.15, 10]} />
+        <meshStandardMaterial color="#a0522d" transparent opacity={0.4} />
       </mesh>
     </>
   );
@@ -224,6 +234,18 @@ function IcecekKutusu({ i }: { i: Icecek }) {
         <Cam konum={[0, 0.05, 0]} ust={0.029} alt={0.025} boy={0.09} />
       </group>
     );
+  if (kap === 'kupa')
+    // Kupa (salep, belge 0.27): mor, kulplu; koddan yer tutucu
+    return (
+      <group>
+        <Sivi konum={[0, 0.04, 0]} ust={0.032} alt={0.03} boy={0.08} renkAdi={renk.mor} />
+        <Sivi konum={[0, 0.0805, 0]} ust={0.028} alt={0.028} boy={0.002} renkAdi={r} />
+        <mesh position={[0.036, 0.045, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.016, 0.005, 6, 10]} />
+          <meshStandardMaterial color={renk.mor} />
+        </mesh>
+      </group>
+    );
   if (kap === 'fincan')
     return (
       <group>
@@ -291,7 +313,7 @@ function IcecekStandi() {
   const dolaptakiler = durum.acikIcecekler.filter((i) => ['kutu', 'sise'].includes(ICECEK_TANIMI[i].kap));
   const ara = Math.min(0.2, 0.96 / Math.max(1, dolaptakiler.length));
   // Dolabın üstü: açık içeceklerin aletleri (her alet bir kez)
-  const aletler = [...new Set(durum.acikIcecekler.map((i) => ICECEK_TANIMI[i].alet).filter(Boolean))] as IcecekAleti[];
+  const aletler = [...new Set(menudekiIcecekler(durum).map((i) => ICECEK_TANIMI[i].alet).filter(Boolean))] as IcecekAleti[];
   const aletAra = Math.min(0.3, 1.0 / Math.max(1, aletler.length));
   const olcek = aletler.length > 4 ? 0.7 : 0.85;
   return (

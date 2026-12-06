@@ -82,6 +82,7 @@ function kilitAdi(anahtar: string) {
   if (tur === 'parca') return m(`insaat.parca.${id}` as MetinAnahtari);
   if (tur === 'vitrin') return m('seviye.vitrin', { boy: id });
   if (tur === 'icecek') return m(`icecek.${id}` as MetinAnahtari);
+  if (tur === 'kis') return m(`kis.${id}` as MetinAnahtari);
   if (tur === 'cesit') {
     const c = CESITLER.find((x) => x.ad === id);
     return c ? m(`cesit.${c.ad}` as MetinAnahtari) : id;
