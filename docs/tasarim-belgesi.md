@@ -854,6 +854,10 @@ onaylayana kadar ekrandaki adlar aday listesinin ilk adlarıdır. Bütün sayıl
 - **Görseller:** yeni ürünlerin resimleri ve modelleri **koddan çizilmiş yer tutucu** (öbür içecekler gibi): kupa, adaçayı
   bardağı, bal / ceviz / tarçın süsleri, helva tabağı. İndirilmiş görsel yok. Asıl ikonlar Kems Ajans'tan (Canva) gelince
   değişir.
+  **7 Aralık 2026 (öneri `ajans/kis-ikonlari`):** ekrandaki resimler Canva ikonlarıyla değişti (`public/kis/`, saydam
+  PNG): Geliştir'deki kış menüsü kartları, içecek standı düğmeleri ve sipariş balonunda salep ve adaçayı, waffle süsleme
+  düğmeleri ve balonda çam balı / ceviz / tarçın, helva siparişinin balonunda kâsede helva (istenen top üstünde). Tezgahtaki
+  3B kaplar ve helva tabağı koddan çizili kaldı; salep güğümü modeli yine bekliyor.
 - **Deneme dükkânı:** dört ürün açık; yalnız kışın ("Kışı göster") görünür.
 - **Denenmeyen:** gerçek telefonda denenmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) Deneme dükkânında "Kışı
   göster" ile denendi: Geliştir'deki kış menüsü, kış hedefleri, salepli içecek siparişi, kış süslü waffle, dondurmalı helva;
@@ -994,7 +998,7 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 | Oyunun adı | Yayına yaklaşınca (21 Ekim, 0.16) |
 | ~~Mevsim / kış dönemi ne zaman~~ | Cevaplandı (Kemal, 5 Aralık 2026): kış oyunun kendi takvimiyle gelir; belli sayıda oyun ayından sonra kış, sonra yaz döner; kış gelmeden kayan yazıda haber çıkar; kış herkese bedava. 1. parça yapıldı (0.25); menü 2. parçada (0.27) |
 | Kış sayıları (0.25) | DENEME, Kemal onaylar: bir ay 30 gün, yaz 3 ay, kış 1 ay, haber 3 gün önce; kış saatleri hafta içi 12–21, hafta sonu 11–23; müşteri sıklığı %70; oturan %80, içeriyi seçen %90; kış havası güneşli %35, çok sıcak %0, bulutlu / poyraz %35, yağmurlu %30; poyrazlı günde feribot haberi %50; gezen %40 |
-| Kış menüsü (0.27) | Ürün adları aday (Salep, Adaçayı, Kış waffle'ı / Kış süsleri, Çam balı, Ceviz, Tarçın, Dondurmalı helva). DENEME sayılar: açma fiyatı ve seviyesi (salep 500 / 5, adaçayı 150 / 2, kış waffle'ı 300 / 9, helva 300 / 3), çarpanlar (salep 2,5, adaçayı 1), helva eki 6 ve stok fiyatı 2, kışın dondurma isteği %60, sıcak içecek 3 kat, helva payı %25, kış süsü payı %60, kış hedefleri 3. Asıl ikonlar ve salep güğümü modeli bekliyor |
+| Kış menüsü (0.27) | Ürün adları aday (Salep, Adaçayı, Kış waffle'ı / Kış süsleri, Çam balı, Ceviz, Tarçın, Dondurmalı helva). DENEME sayılar: açma fiyatı ve seviyesi (salep 500 / 5, adaçayı 150 / 2, kış waffle'ı 300 / 9, helva 300 / 3), çarpanlar (salep 2,5, adaçayı 1), helva eki 6 ve stok fiyatı 2, kışın dondurma isteği %60, sıcak içecek 3 kat, helva payı %25, kış süsü payı %60, kış hedefleri 3. Asıl ikonlar geldi (7 Aralık 2026, `ajans/kis-ikonlari`; Kemal'in onayı birleşmeyle); salep güğümü modeli bekliyor |
 | Kış yazıları (0.25) | Kış, yaz haberleri ve araba kartındaki not: ~~yer tutucu~~ → Kemal 6 Aralık 2026 (0.26). **Feribot haberi** yer tutucu; metni Kemal'in |
 | Para modelinin ayrıntıları | Makyaj paketleri satılabilir (14 Ekim); 5 Aralık 2026: paket eşyaları yalnız görünüş, mağaza kurulana kadar oyuna girmez, süsler hak kazanılınca istenen zaman konur, bayrak ve bayram süsleri satılır (0.18b). Fiyat, mağaza ve paket içerikleri açık |
 | Çalışanın, yardımcıların, mekânların adları | Kemal'in |

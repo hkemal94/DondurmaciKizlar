@@ -59,7 +59,7 @@ import { esyaDugmeleri } from '../sahne/Dekorlar';
 import { Gelistir, type GelistirSekmesi } from './Gelistir';
 import { VitrinEkrani } from './VitrinEkrani';
 import { MenuSeridi, type MenuIsi } from './MenuSeridi';
-import { ArabaResmi, IstasyonSecimi, MakineDugmeleri, MakineGostergesi, MakineSiparisResmi, YardimciEkrani, makineIpucu, makineSiparisAdlari } from './MakineArayuzu';
+import { ArabaResmi, IstasyonSecimi, MakineDugmeleri, MakineGostergesi, MakineSiparisResmi, YardimciEkrani, kisIkonuAdresi, makineIpucu, makineSiparisAdlari } from './MakineArayuzu';
 import { InsaatPaneli } from './InsaatPaneli';
 import { KameraDugmeleri } from './KameraDugmeleri';
 import { HaberSeridi } from './HaberSeridi';
@@ -217,7 +217,7 @@ function SiparisResmi({ siparis }: { siparis: Omit<Siparis, 'ikinci'> }) {
   const yerler: [number, number][] = kulah
     ? toplar.map((_, i) => [30, 40 - i * 15])
     : helva
-      ? toplar.map((_, i) => [30, 50 - i * 15] as [number, number])
+      ? toplar.map((_, i) => [30, 56 - i * 15] as [number, number])
     : kup
       ? toplar.map((_, i) => [i === 1 ? 24 : i === 2 ? 36 : 30, 44 - i * 11] as [number, number])
     : toplar.length === 1
@@ -225,6 +225,8 @@ function SiparisResmi({ siparis }: { siparis: Omit<Siparis, 'ikinci'> }) {
       : [[21, 46], [39, 46], [30, 33]].slice(0, toplar.length) as [number, number][];
   return (
     <svg viewBox="0 0 60 90" className="siparis-resmi" aria-hidden>
+      {/* Dondurmalı helva (belge 0.27): kâsedeki helva Canva ikonu; istenen top ikonun topunun üstüne çizilir */}
+      {helva && <image data-helva="1" href={kisIkonuAdresi('helva')} x="8" y="47" width="44" height="44" />}
       {toplar.map((r, i) => (
         <circle key={i} cx={yerler[i][0]} cy={yerler[i][1]} r="11" fill={r} stroke="rgba(0,0,0,0.18)" strokeWidth="1.5" />
       ))}
@@ -235,13 +237,7 @@ function SiparisResmi({ siparis }: { siparis: Omit<Siparis, 'ikinci'> }) {
       })}
       {kulah ? (
         <path d="M17 47 L43 47 L30 86 Z" fill="#d9a066" stroke="#a8743f" strokeWidth="2" strokeLinejoin="round" />
-      ) : helva ? (
-        // Dondurmalı helva (belge 0.27): tabakta helva kalıbı; koddan çizilmiş yer tutucu
-        <g data-helva="1">
-          <ellipse cx="30" cy="78" rx="24" ry="5" fill="#f4f1ea" stroke="#cfc7ba" strokeWidth="1.5" />
-          <path d="M15 62 L45 62 L47 76 L13 76 Z" fill="#c8954f" stroke="#9a6a32" strokeWidth="1.5" strokeLinejoin="round" />
-        </g>
-      ) : kup ? (
+      ) : helva ? null : kup ? (
         <g data-kup="1">
           <path d="M11 48 Q30 72 49 48 Z" fill="#dff1f7" stroke="#7ba7b8" strokeWidth="2" strokeLinejoin="round" />
           <rect x="28" y="62" width="4" height="16" fill="#9cc4d2" />
