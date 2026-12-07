@@ -796,7 +796,9 @@
   "haber.kisYaklasiyor": "{gun} days until winter",
   "haber.kisBasladi": "Winter is here; the beach is packed up",
   "haber.yazBasladi": "Summer is back; the cart is out of storage",
-  "haber.feribot": "[PLACEHOLDER: north wind, ferry news]",
+  "haber.feribot1": "Strong poyraz; no ferry today.",
+  "haber.feribot2": "Ferries cancelled for the poyraz; the island is on its own today.",
+  "haber.feribot3": "The ferry waits in port; the poyraz hasn't eased.",
   "istasyon.arabaKis": "In storage for winter",
   "denemeAnahtari.kisiGoster": "Show winter (test)"
 }
