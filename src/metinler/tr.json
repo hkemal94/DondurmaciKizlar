@@ -796,7 +796,9 @@
   "haber.kisYaklasiyor": "Kışa {gun} gün kaldı",
   "haber.kisBasladi": "Kış geldi; sahil toplandı",
   "haber.yazBasladi": "Yaz geri döndü; araba depodan çıktı",
-  "haber.feribot": "[YER TUTUCU: poyraz, feribot haberi]",
+  "haber.feribot1": "Poyraz sert; bugün feribot kalkmadı.",
+  "haber.feribot2": "Poyrazdan seferler iptal; ada bugün kendi kendine.",
+  "haber.feribot3": "Feribot limanda bekliyor; poyraz dinmedi.",
   "istasyon.arabaKis": "Kışın depoda",
   "denemeAnahtari.kisiGoster": "Kışı göster (deneme)"
 }
