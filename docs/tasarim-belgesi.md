@@ -784,7 +784,7 @@ Kemal'in 5 Aralık 2026 cevapları (hepsi kesin karar). Belgede yazmayan her say
 - **Takvim:** bir oyun ayı **30 gün** (albüm ayıyla aynı), **3 ay yaz**, **1 ay kış**, sonra başa (DENEME; `mevsim.ayGunu`, `yazAy`, `kisAy`). Yeni oyunda takvim 1. günden sayılır. Bu sürümden önceki kayıtlarda takvim kaydın yüklendiği günden başlar (`mevsimBasi`): eski oyuncu habersiz kışa düşmez, önce yazın kalanını oynar.
 - **Haber:** kıştan **3 gün** önce (DENEME, `mevsim.haberGun`) her sabah kayan yazıda "kış N gün sonra" haberi; kışın ve yazın ilk sabahı birer haber. Haberler yeni pul duyurusu gibi öncelikli geçer (iki kez, sonradan gelen haber kesmez). Yazılar Kemal 6 Aralık 2026 (0.26): "Kışa N gün kaldı", "Kış geldi; sahil toplandı", "Yaz geri döndü; araba depodan çıktı".
 - **Kış havaları:** kışın olasılıklar ayrı (DENEME): güneşli %35, çok sıcak %0, bulutlu / rüzgârlı %35, yağmurlu %30. Gün içinde değişim yazdaki gibi, ama o mevsimde olmayan havaya dönmez. Kışın bulutlu / rüzgârlı gün **poyrazlıdır**: dalgalar ve flamalar yazdaki rüzgârdan sert, bulutlar daha hızlı; yağmurda da rüzgâr güçlenir (yalnız görünüş). Havanın müşteriye etkisi (0.15) kışın da sürer. Kar yok.
-- **Feribot:** poyrazlı sabah ya da gün içinde poyraz çıkınca **%50** (DENEME, `mevsim.feribotOlasilik`) kayan yazıda feribot haberi (yer tutucu; metni Kemal'in, 6 Aralık 2026'da da açık). Yalnız haber; oyunda başka etkisi yok.
+- **Feribot:** poyrazlı sabah ya da gün içinde poyraz çıkınca **%50** (DENEME, `mevsim.feribotOlasilik`) kayan yazıda feribot haberi (yazıları Kemal 7 Aralık 2026, üç yazı: 0.28). Yalnız haber; oyunda başka etkisi yok.
 - **Sahil:** kışın kumsaldaki plaj şemsiyeleri kapanır (direğine sarılı), şezlonglar yanlarında ikişer üst üste durur. Dükkânın kendi şemsiyeli masaları oyuncunun eşyası, yerinde kalır. Yürüyüş yolunda gezen **%40**'a iner (DENEME, `mevsim.kisGezen`); giriş (açılış) ekranı her mevsim aynı: açık gün batımı, açık şemsiyeler, araba yerinde (0.15).
 - **Müşteri:** kışın müşteri sıklığı **%70** (DENEME, `mevsim.kisGelis`; havanın etkisiyle çarpılır). Servisten sonra oturan pay **%80** (yazın %60), oturanların **%90**'ı içeride boş yer varsa içeriyi seçer (DENEME, `kisOturma`, `kisIcPayi`).
 - **Saatler:** kışın hafta içi **12:00–21:00**, hafta sonu **11:00–23:00** (DENEME; yazın 11–24 ve 10–02).
@@ -801,7 +801,7 @@ Kemal'in 5 Aralık 2026 cevapları (hepsi kesin karar). Belgede yazmayan her say
 | Kışın ilk sabahı | "Kış geldi; sahil toplandı" (`haber.kisBasladi`) |
 | Yazın ilk sabahı | "Yaz geri döndü; araba depodan çıktı" (`haber.yazBasladi`) |
 | Araba kartındaki not (kışın) | "Kışın depoda" (`istasyon.arabaKis`) |
-| Feribot haberi | Kemal'in; yer tutucu olduğu gibi kalır (`haber.feribot`) |
+| Feribot haberi | ~~Kemal'in; yer tutucu olduğu gibi kalır (`haber.feribot`)~~ → üç yazı, Kemal 7 Aralık 2026 (0.28) |
 | Kafe köşesi fiyatı | **500** jeton (önce 260 deneme). Açılış seviyesi aynı: dükkân seviyesi 4 |
 | Seyyar araba fiyatı | **1000** jeton (önce 500 deneme). Açılış seviyesi aynı: dükkân seviyesi 6 |
 | Telefon haftası notu | Araba temposu tamam. Pul ilerlemesi henüz denenmedi |
@@ -863,6 +863,26 @@ onaylayana kadar ekrandaki adlar aday listesinin ilk adlarıdır. Bütün sayıl
   göster" ile denendi: Geliştir'deki kış menüsü, kış hedefleri, salepli içecek siparişi, kış süslü waffle, dondurmalı helva;
   yazın içecek panelinde kış içeceklerinin görünmediği. Oranlar (dondurma %60, sıcak 3 kat, helva %25, kış süsü %60)
   ölçülmedi. Ekran görüntüleri `docs/ekran/kis-2/`.
+
+### 0.28 Feribot haberinin yazıları (Kemal, 7 Aralık 2026; öneri `ajans/feribot-haberi`)
+
+Kışın poyrazlı günde kayan yazıdaki feribot haberi (0.25) için üç aday vardı; Kemal: "Hepsi farklı zamanlarda
+kullanılabilir." Yer tutucu kalktı, üç yazı girdi:
+
+| Anahtar | Türkçe | İngilizce |
+|---|---|---|
+| `haber.feribot1` | Poyraz sert; bugün feribot kalkmadı. | Strong poyraz; no ferry today. |
+| `haber.feribot2` | Poyrazdan seferler iptal; ada bugün kendi kendine. | Ferries cancelled for the poyraz; the island is on its own today. |
+| `haber.feribot3` | Feribot limanda bekliyor; poyraz dinmedi. | The ferry waits in port; the poyraz hasn't eased. |
+
+- **Hangisi çıkar:** feribot haberi çıkan ilk gün 1. yazı, sonraki feribot gününde 2., sonra 3., sonra başa. Aynı gün
+  içinde haber ikinci kez çıkarsa (sabah ve gün içinde poyraz) aynı yazı gelir. Böylece art arda iki feribot gününde
+  aynı yazı çıkmaz. Son çıkan gün ve yazının sırası kayıtta durur (`feribotSon`); eski kayıtta yoksa 1. yazıdan başlar.
+- **Olasılık aynı:** poyrazlı günde %50 (DENEME, 0.25). Uzun yazı (2.) şeride sığmazsa öbür haberler gibi kayarak okunur.
+- Yazılarda artık yer tutucu yok; derlemedeki yer tutucu denetimi hiçbir şey bulmuyor.
+- **Denenmeyen:** gerçek telefonda denenmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) Deneme dükkânında
+  "Kışı göster" ile denendi: üç yazı kayan yazıda; sıra 10. gün iki kez → 1., 11. → 2., 12. → 3., 13. → 1., 17. → 2.
+  Ekran görüntüleri `docs/ekran/feribot-haberi/`.
 
 ## 1. Oyunun özeti ve vizyonu
 

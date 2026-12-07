@@ -362,6 +362,8 @@ export interface Durum {
   yarinHava: HavaPlani | null;
   // Mevsim takviminin başladığı gün (belge 0.25): yeni oyunda 1, eski kayıtta yüklendiği gün
   mevsimBasi: number;
+  // Feribot haberi (belge 0.28): son çıktığı gün ve üç yazıdan hangisi; aynı gün aynısı, sonraki poyrazda sıradaki
+  feribotSon: { gun: number; sira: number } | null;
   gedikliler: Gedikli[];
   // Seyyar araba (belge 0.18): oyuncu bugün arabada; dükkânı yardımcılar işletir (kaydedilmez)
   arabada: boolean;
@@ -526,6 +528,7 @@ let durum: Durum = {
   havaPlani: { sabah: 'gunesli', degisim: null },
   yarinHava: null,
   mevsimBasi: 1,
+  feribotSon: null,
   gedikliler: [],
   arabada: false,
   arabaModu: 'elle',
@@ -1312,7 +1315,7 @@ export { kisiGosterAcik };
 
 // Sabah haberleri (belge 0.25): kış gelmeden önce her sabah; kışın ve yazın ilk günü; poyrazlı
 // sabah ara sıra feribot. Şeritte sonradan gelen haber öncekini örttüğü için bunlar yeni pul gibi
-// öncelikli geçer (iki kez, kesilmez); en son eklenen önce geçer. Yazılar yer tutucu (Kemal'in).
+// öncelikli geçer (iki kez, kesilmez); en son eklenen önce geçer. Yazılar Kemal'in (6 ve 7 Aralık 2026).
 const MEVSIM_HABERI_GECIS = 2;
 function mevsimHaberleri() {
   if (kisMi() && durum.havaPlani.sabah === 'bulutlu') feribotHaberi();
@@ -1321,8 +1324,16 @@ function mevsimHaberleri() {
   if (!kisiGosterAcik() && durum.gun !== durum.mevsimBasi && mevsimIlkGunu(durum.gun, durum.mevsimBasi))
     haberVer(kisMi() ? 'haber.kisBasladi' : 'haber.yazBasladi', undefined, MEVSIM_HABERI_GECIS);
 }
+// Feribot haberinin üç yazısı (Kemal, 7 Aralık 2026: "Hepsi farklı zamanlarda kullanılabilir"; belge 0.28).
+// Haber çıktığı gün hangisi seçildiyse o gün o kalır; bir sonraki feribot gününde sıradaki gelir,
+// böylece art arda iki poyrazlı günde aynı yazı çıkmaz.
+const FERIBOT_HABERLERI = ['haber.feribot1', 'haber.feribot2', 'haber.feribot3'] as const;
 function feribotHaberi() {
-  if (Math.random() * 100 < AYAR.mevsim.feribotOlasilik) haberVer('haber.feribot', undefined, MEVSIM_HABERI_GECIS);
+  if (Math.random() * 100 >= AYAR.mevsim.feribotOlasilik) return;
+  const son = durum.feribotSon;
+  const sira = son?.gun === durum.gun ? son.sira : son ? (son.sira + 1) % FERIBOT_HABERLERI.length : 0;
+  if (son?.gun !== durum.gun) guncelle({ feribotSon: { gun: durum.gun, sira } });
+  haberVer(FERIBOT_HABERLERI[sira], undefined, MEVSIM_HABERI_GECIS);
 }
 
 // O günün açılış ve kapanışı (gece yarısından sonrası 24+ olarak)
@@ -3027,6 +3038,7 @@ interface Kayit {
   havaPlani?: HavaPlani;
   yarinHava?: HavaPlani | null;
   mevsimBasi?: number;
+  feribotSon?: { gun: number; sira: number } | null;
   gedikliler?: Gedikli[];
   arabaModu?: ArabaModu;
   arabaSecimi?: number[];
@@ -3087,6 +3099,7 @@ function kaydet() {
     havaPlani: durum.havaPlani,
     yarinHava: durum.yarinHava,
     mevsimBasi: durum.mevsimBasi,
+    feribotSon: durum.feribotSon,
     gedikliler: durum.gedikliler,
     arabaModu: durum.arabaModu,
     arabaSecimi: durum.arabaSecimi,
@@ -3157,6 +3170,10 @@ export function kaydiYukle() {
       yarinHava: havaPlaniOku(k.yarinHava),
       // Mevsim (belge 0.25): eski kayıtta yok; takvim yüklendiği günden başlar, oyuncu habersiz kışa düşmez
       mevsimBasi: typeof k.mevsimBasi === 'number' ? k.mevsimBasi : typeof k.gun === 'number' ? k.gun : 1,
+      feribotSon:
+        k.feribotSon && typeof k.feribotSon.gun === 'number' && typeof k.feribotSon.sira === 'number'
+          ? { gun: k.feribotSon.gun, sira: k.feribotSon.sira % FERIBOT_HABERLERI.length }
+          : null,
       gedikliler: Array.isArray(k.gedikliler)
         ? k.gedikliler
             .filter((g) => g && typeof g.gorunum === 'number' && typeof g.cesit === 'number' && CESITLER[g.cesit])
@@ -3419,6 +3436,7 @@ function durumuSifirla() {
     havaPlani: { sabah: 'gunesli', degisim: null },
     yarinHava: null,
     mevsimBasi: 1,
+    feribotSon: null,
     gedikliler: [],
     arabaModu: 'elle',
     arabaSecimi: [],
