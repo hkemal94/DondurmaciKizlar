@@ -53,31 +53,11 @@ import {
   type KisUrunu,
 } from '../oyun/durum';
 import { ICECEKLER, ICECEK_TANIMI, icecekAcmaFiyati } from '../oyun/makine';
-import { IcecekResmi, WaffleSuslemeIsareti } from './MakineArayuzu';
+import { IcecekResmi, kisIkonuAdresi } from './MakineArayuzu';
 
-// Kış menüsü kartının küçük resmi (belge 0.27): içeceklerde kabı, waffle'da bal, helvada tabak.
-// Koddan çizilmiş yer tutucular; asıl ikonlar sonra
+// Kış menüsü kartının küçük resmi (belge 0.27): Canva ikonu
 function KisUrunuSimgesi({ u }: { u: KisUrunu }) {
-  if (u === 'salep' || u === 'adacayi')
-    return (
-      <svg viewBox="-12 -18 24 34" aria-hidden className="icecek-simge">
-        <IcecekResmi i={u} />
-      </svg>
-    );
-  if (u === 'kisWaffle')
-    return (
-      <svg viewBox="0 0 30 30" aria-hidden className="icecek-simge">
-        <rect x="4" y="5" width="22" height="22" rx="4" fill="#e0a64a" stroke="#a8743f" strokeWidth="1.5" />
-        <WaffleSuslemeIsareti s="camBali" x={15} y={14} />
-      </svg>
-    );
-  return (
-    <svg viewBox="0 0 30 30" aria-hidden className="icecek-simge">
-      <circle cx="15" cy="11" r="6" fill="#f6e7c4" stroke="rgba(0,0,0,0.18)" strokeWidth="1" />
-      <path d="M8 16 L22 16 L23 23 L7 23 Z" fill="#c8954f" stroke="#9a6a32" strokeWidth="1" />
-      <ellipse cx="15" cy="25" rx="12" ry="2.5" fill="#f4f1ea" stroke="#cfc7ba" strokeWidth="1" />
-    </svg>
-  );
+  return <img className="icecek-simge kis-simge" src={kisIkonuAdresi(u)} alt="" aria-hidden />;
 }
 import { DIS_GRUPLAR, GORUNUS_GRUPLARI, GORUNUS_SECENEKLERI, TABELALAR, type GorunusGrubu, type GorunusSecenegi } from '../oyun/gorunus';
 import { dukkanKaydirma, duvarlar, ekrandaKaydir } from '../sahne/kameraKarisimi';

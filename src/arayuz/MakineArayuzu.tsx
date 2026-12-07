@@ -133,14 +133,29 @@ const SUSLEME_RENGI: Record<WaffleSusleme, string> = {
   renkliSeker: '#ff6f7d',
   hindistanCevizi: '#fffaf0',
   pudra: '#ffffff',
-  // Kış süsleri (belge 0.27): koddan çizilmiş yer tutucu simgeler
+  // Kış süsleri (belge 0.27): resimleri Canva ikonu (KIS_IKONU); renk yalnız yedek
   camBali: '#d9902a',
   ceviz: '#8a5a2b',
   tarcin: '#a0522d',
 };
+// Kış menüsünün ikonları (belge 0.27): Canva AI ile üretilmiş saydam PNG'ler, public/kis/ altında
+export const KIS_IKONU = {
+  salep: 'salep',
+  adacayi: 'adacayi',
+  kisWaffle: 'kis-waffle',
+  helva: 'irmik-helvasi',
+  camBali: 'susleme-cam-bali',
+  ceviz: 'susleme-ceviz',
+  tarcin: 'susleme-tarcin',
+} as const;
+export function kisIkonuAdresi(ad: keyof typeof KIS_IKONU) {
+  return `${import.meta.env.BASE_URL}kis/${KIS_IKONU[ad]}.png`;
+}
+
 export function WaffleSuslemeIsareti({ s, x, y }: { s: WaffleSusleme; x: number; y: number }) {
   const renkAdi = SUSLEME_RENGI[s];
-  if (s.endsWith('Cikolata') || s === 'camBali') return <path d={`M${x - 11} ${y - 2} Q${x} ${y + 8} ${x + 11} ${y - 2}`} stroke={renkAdi} strokeWidth="5" fill="none" strokeLinecap="round" />;
+  if (s === 'camBali' || s === 'ceviz' || s === 'tarcin') return <image href={kisIkonuAdresi(s)} x={x - 9} y={y - 9} width="18" height="18" />;
+  if (s.endsWith('Cikolata')) return <path d={`M${x - 11} ${y - 2} Q${x} ${y + 8} ${x + 11} ${y - 2}`} stroke={renkAdi} strokeWidth="5" fill="none" strokeLinecap="round" />;
   if (s === 'muz' || s === 'kivi')
     return (
       <g>
@@ -156,7 +171,7 @@ export function WaffleSuslemeIsareti({ s, x, y }: { s: WaffleSusleme; x: number;
         ))}
       </g>
     );
-  if (s === 'pudra' || s === 'hindistanCevizi' || s === 'tarcin') return <ellipse cx={x} cy={y} rx="11" ry="5" fill={renkAdi} stroke="#cfc7ba" strokeWidth="1" opacity={s === 'tarcin' ? 0.75 : 1} />;
+  if (s === 'pudra' || s === 'hindistanCevizi') return <ellipse cx={x} cy={y} rx="11" ry="5" fill={renkAdi} stroke="#cfc7ba" strokeWidth="1" />;
   // Tane tane: çilek, böğürtlen, fındık
   return (
     <g>
@@ -170,6 +185,8 @@ export function WaffleSuslemeIsareti({ s, x, y }: { s: WaffleSusleme; x: number;
 // İçecek kabına göre çizilir (9d): kutu, şişe, bardak, ince belli çay bardağı, fincan
 const CIZGI = 'rgba(0,0,0,0.28)';
 export function IcecekResmi({ i, x = 0, y = 0 }: { i: Icecek; x?: number; y?: number }) {
+  // Kış içecekleri (belge 0.27): Canva ikonu
+  if (i === 'salep' || i === 'adacayi') return <image href={kisIkonuAdresi(i)} x={x - 12} y={y - 13} width="24" height="24" />;
   const renk = ICECEK_RENGI[i];
   const kap = ICECEK_TANIMI[i].kap;
   let ic;
@@ -204,17 +221,6 @@ export function IcecekResmi({ i, x = 0, y = 0 }: { i: Icecek; x?: number; y?: nu
         <path d="M7 -1 Q12 0 11 4 Q10 7 6 6" fill="none" stroke="#f4f1ea" strokeWidth="2.2" />
         <path d="M-7 -3 H7 L5 10 H-5 Z" fill="#f4f1ea" stroke={CIZGI} strokeWidth="1.1" />
         <ellipse cx="0" cy="-3" rx="7" ry="1.8" fill={renk} />
-      </>
-    );
-  else if (kap === 'kupa')
-    // Kupa (salep, belge 0.27): kulplu, üstü tarçın serpili; koddan çizilmiş yer tutucu
-    ic = (
-      <>
-        <path d="M7 -4 Q13 -3 12 3 Q11 8 6 7" fill="none" stroke="#7a3fa8" strokeWidth="2.4" />
-        <path d="M-8 -8 H8 L7 12 H-7 Z" fill="#7a3fa8" stroke={CIZGI} strokeWidth="1.1" />
-        <ellipse cx="0" cy="-8" rx="8" ry="2" fill={renk} />
-        <circle cx="-2" cy="-8" r="0.9" fill="#a0522d" />
-        <circle cx="2.5" cy="-8.3" r="0.8" fill="#a0522d" />
       </>
     );
   else

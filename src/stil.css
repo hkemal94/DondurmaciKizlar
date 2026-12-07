@@ -2211,6 +2211,12 @@ a.dugme {
   height: 24px;
   margin-right: 4px;
 }
+/* Kış menüsü kartındaki Canva ikonu (belge 0.27) */
+.kis-simge {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
 
 /* Görünüş (C paketi, belge 0.11): panel sağa dikey yerleşir, dükkân solda
    görünür ve döndürülebilir (zemin dokunmayı geçirir) */
