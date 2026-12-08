@@ -331,11 +331,10 @@ body,
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bildirim {
-    animation-duration: 0.01s;
-    animation-fill-mode: none;
-  }
+/* Animasyonları azalt (Ayarlar → Görünüm; "Sistem" iken telefonun ayarı; belge 0.29) */
+.hareket-az .bildirim {
+  animation-duration: 0.01s;
+  animation-fill-mode: none;
 }
 
 /* ---- Müşteri sırası (3. adım) ---- */
@@ -472,9 +471,8 @@ body,
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .haber-kayan { animation: none; }
-}
+/* Animasyonları azalt (Ayarlar → Görünüm; "Sistem" iken telefonun ayarı; belge 0.29) */
+.hareket-az .haber-kayan { animation: none; }
 .gun-saat {
   position: absolute;
   top: max(10px, env(safe-area-inset-top));
@@ -645,10 +643,9 @@ body,
     transform: scale(1.07);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dugme.dikkat {
-    animation: none;
-  }
+/* Animasyonları azalt (Ayarlar → Görünüm; "Sistem" iken telefonun ayarı; belge 0.29) */
+.hareket-az .dugme.dikkat {
+  animation: none;
 }
 
 /* ---- Süsleme ve sos ---- */
@@ -930,10 +927,9 @@ body,
   font-size: 23px;
   color: var(--sari);
 }
-@media (prefers-reduced-motion: reduce) {
-  .balon-ic.hatirlat {
-    animation: none;
-  }
+/* Animasyonları azalt (Ayarlar → Görünüm; "Sistem" iken telefonun ayarı; belge 0.29) */
+.hareket-az .balon-ic.hatirlat {
+  animation: none;
 }
 
 /* Sabır çubuğu (balonun altında) */
@@ -1860,10 +1856,9 @@ a.dugme {
     transform: translate(var(--dx), var(--dy)) scale(0.7);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ucan-jeton {
-    display: none;
-  }
+/* Animasyonları azalt (Ayarlar → Görünüm; "Sistem" iken telefonun ayarı; belge 0.29) */
+.hareket-az .ucan-jeton {
+  display: none;
 }
 
 /* Mola menüsü yine tek sütun: ayarlar artık Ayarlar ekranında (14 Ekim) */
@@ -2399,10 +2394,9 @@ a.dugme {
 .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 1s ease-out 0.25s both; }
 @keyframes pul-acilis-boy { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @keyframes pul-acilis-renk { 0%, 10% { opacity: 0; } 75%, 100% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .pul.pul-acilis { animation: none; }
-  .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 0.9s ease-out 0.25s both; }
-}
+/* Animasyonları azalt (Ayarlar → Görünüm; "Sistem" iken telefonun ayarı; belge 0.29) */
+.hareket-az .pul.pul-acilis { animation: none; }
+.hareket-az .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 0.9s ease-out 0.25s both; }
 .pul-sayac { margin: 0; font-size: 13px; font-weight: 600; text-align: center; }
 .pul-ilerleme { margin: 0; font-size: 12px; text-align: center; }
 .pul-yil {
@@ -3636,3 +3630,297 @@ li.tamam .hedef-ad {
   height: 20px;
   flex: none;
 }
+
+/* ---------- Çıkışa hazırlık (8 Aralık 2026; belge 0.29) ----------
+   Ayarlar gruplu, ferah ve kompakt; yatay ekranda üç sütun, her sütunda grup kartları
+   (küçük başlık, içinde satırlar). Tamam üst satırda. Hakkında tek alt sayfa: solda oyun ve
+   sürüm, sağda aynı sayfada açılıp kapanan hukuki metinler ve lisanslar. */
+.gelistir.ayarlar {
+  width: min(820px, 100%);
+}
+.ayarlar .gel-ust {
+  min-height: 34px;
+}
+.ayarlar .gel-ust h2 {
+  flex: 1;
+  text-align: center;
+}
+.ayarlar .gel-ust .baslik-logo,
+.ayar-geri {
+  width: 96px;
+  object-fit: contain;
+  object-position: left center;
+}
+.ayarlar .dugme.gel-tamam {
+  margin: 0;
+  min-width: 96px;
+}
+.ayar-geri {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mor-koyu);
+  background: #fff;
+  border: 1.5px solid rgba(78, 36, 112, 0.3);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  text-align: left;
+}
+.ayar-geri span {
+  font-size: 18px;
+  line-height: 1;
+}
+.ayarlar-icerik {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  align-items: start;
+  padding-bottom: 2px;
+}
+.ayar-sutun {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ayar-grup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+  border: 1.5px solid rgba(78, 36, 112, 0.18);
+  border-radius: 14px;
+  padding: 8px 12px 10px;
+}
+.ayar-grup.tek {
+  padding-top: 7px;
+  padding-bottom: 8px;
+}
+.ayar-grup-ad {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mor);
+}
+.ayar-grup-ad.satir-ad {
+  font-size: 13px;
+}
+.ayar-grup .gel-not {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  opacity: 0.75;
+}
+.ayar-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+}
+.ayar-satir.alta {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.ayar-satir-ad {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+  white-space: nowrap;
+}
+.ayar-cipler {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+.ayar-satir.alta .ayar-cipler {
+  justify-content: flex-start;
+}
+.ayar-cipler .cip {
+  padding: 4px 11px;
+}
+.ayarlar-icerik .ses-satir {
+  grid-template-columns: 58px 1fr 28px;
+  font-size: 13px;
+}
+.ayarlar-icerik .ekran-satir {
+  align-items: flex-start;
+  line-height: 1.3;
+}
+.ayarlar-icerik .ekran-satir input {
+  flex: none;
+  margin: 0;
+}
+.ayarlar-icerik .ayarlar-satir {
+  gap: 6px 12px;
+  margin-top: 2px;
+}
+.ayar-git {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mor-koyu);
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid rgba(78, 36, 112, 0.18);
+  border-radius: 14px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.ayar-git > span:last-child {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--mor);
+  transition: transform 0.15s;
+}
+.hakkinda-metin.acik > .ayar-git > .ok {
+  transform: rotate(90deg);
+}
+.hakkinda-icerik {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(200px, 240px) 1fr;
+  gap: 12px;
+  overflow: hidden;
+}
+.hakkinda-sol {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  background: #fff;
+  border: 1.5px solid rgba(78, 36, 112, 0.18);
+  border-radius: 14px;
+  padding: 10px 12px;
+  overflow: auto;
+  align-self: start;
+  max-height: 100%;
+}
+.hakkinda-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  align-self: center;
+}
+.hakkinda-oyun {
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--mor);
+}
+.hakkinda-sirket {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 4px;
+}
+.hakkinda-sol .ekran-satir {
+  justify-content: space-between;
+  border-top: 1px solid rgba(78, 36, 112, 0.12);
+  padding-top: 5px;
+}
+.destek-satir b {
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.hakkinda-sag {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+.hakkinda-metin.acik {
+  background: #fff;
+  border: 1.5px solid rgba(78, 36, 112, 0.18);
+  border-radius: 14px;
+}
+.hakkinda-metin.acik > .ayar-git {
+  border: none;
+  border-bottom: 1px solid rgba(78, 36, 112, 0.12);
+  border-radius: 14px 14px 0 0;
+  position: sticky;
+  top: 0;
+}
+.metin-govde {
+  padding: 4px 12px 10px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.metin-govde h3 {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 10px 0 2px;
+  color: var(--mor);
+}
+.metin-govde p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+.metin-taslak {
+  display: inline-block;
+  background: var(--sari);
+  color: var(--mor-koyu);
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 3px 9px;
+  margin-top: 6px;
+}
+.metin-not {
+  font-size: 11.5px !important;
+  opacity: 0.7;
+}
+.metin-govde .gel-bag {
+  display: inline-block;
+  padding: 0;
+  margin-top: 4px;
+}
+
+/* Yazı boyu "Büyük": menü ve bilgi yazıları büyür; 3B sahne, sipariş balonu ve tezgah aynı kalır. */
+.yazi-buyuk .gelistir .gel-ust h2 { font-size: 19px; }
+.yazi-buyuk .gel-baslik,
+.yazi-buyuk .gel-ad,
+.yazi-buyuk .gel-aciklama,
+.yazi-buyuk .gel-durum,
+.yazi-buyuk .gel-sekmeler button,
+.yazi-buyuk .cip,
+.yazi-buyuk .ekran-satir,
+.yazi-buyuk .ses-satir,
+.yazi-buyuk .ayar-satir-ad,
+.yazi-buyuk .gel-bag,
+.yazi-buyuk .dugme.gel-kucuk,
+.yazi-buyuk .metin-govde h3 { font-size: 15px; }
+.yazi-buyuk .gel-not,
+.yazi-buyuk .ayar-grup .gel-not,
+.yazi-buyuk .metin-taslak,
+.yazi-buyuk .metin-not { font-size: 13.5px !important; }
+.yazi-buyuk .ayar-grup-ad { font-size: 13px; }
+.yazi-buyuk .ayar-grup-ad.satir-ad { font-size: 15px; }
+.yazi-buyuk .ayar-git { font-size: 16px; }
+.yazi-buyuk .metin-govde p { font-size: 14.5px; }
+.yazi-buyuk .hakkinda-oyun { font-size: 18px; }
+.yazi-buyuk .hakkinda-sirket { font-size: 15px; }
+.yazi-buyuk .ayarlar-icerik .ses-satir { grid-template-columns: 66px 1fr 30px; }
+.yazi-buyuk .gun-sonu { font-size: 16px; }
+
+/* Animasyonları azalt: pencerelerin belirmesi ve düğme geçişleri kısalır (3B sahne aynı kalır). */
+.hareket-az .gun-sonu-zemin { animation-duration: 0.01s; }
+.hareket-az .dugme,
+.hareket-az .ayar-git > span:last-child { transition: none; }

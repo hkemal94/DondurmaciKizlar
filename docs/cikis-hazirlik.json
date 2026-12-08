@@ -16,7 +16,7 @@
      "id": "ayarlar",
      "ad": "Ayarlar",
      "durum": "var",
-     "not": "AyarlarEkrani.tsx: müzik ve ses çubukları, ekran (küvet etiketi, balon adları, otomatik kamera, grafik), eğitimi yeniden göster, dil, baştan başla, sürüm"
+     "not": "Gruplu ve kompakt, yatay ekranda üç sütun (tasarım belgesi 0.29, ajans/cikis-hazirligi, 8 Aralık 2026): Ses (Müzik ve Sesler çubukları, sıfırda kapanır) · Titreşim (iPhone Safari notu) · Görünüm (Yazı boyu, Animasyonları azalt, Grafik) · Oyun (küvet etiketi, balon adları, otomatik kamera, eğitimi yeniden göster, baştan başla) · Dil · Hakkında (alt sayfa). Tamam üst satırda"
     },
     {
      "id": "duraklat",
@@ -33,8 +33,8 @@
     {
      "id": "hakkinda",
      "ad": "Hakkında / künye",
-     "durum": "yarim",
-     "not": "Künye/Hakkında ekranı yok; yalnız Ayarlar'da Sürüm satırı (\"Deneme sürümü\", ayarlar.surumDeger)"
+     "durum": "var",
+     "not": "Ayarlar → Hakkında (tasarım belgesi 0.29, ajans/cikis-hazirligi, 8 Aralık 2026): oyunun görünen adı ve logosu, Kems Company, Sürüm (gizli deneme anahtarı burada sürer), Destek, aynı sayfada açılıp kapanan Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler"
     }
    ]
   },
@@ -81,26 +81,26 @@
     {
      "id": "dokunma",
      "ad": "Dokunma titreşimi",
-     "durum": "yok",
-     "not": "Kodda navigator.vibrate yok"
+     "durum": "var",
+     "not": "Kepçeyle top konunca kısa titreşim 12 ms (src/ses/titresim.ts, SesOlaylari.tsx; DENEME). iPhone Safari web'de desteklemez (Ayarlar'da notu var). Gerçek telefonda denenmedi"
     },
     {
      "id": "eslesme",
      "ad": "Eşleşme titreşimi",
-     "durum": "yok",
-     "not": "Yok"
+     "durum": "var",
+     "not": "MÜKEMMEL topta kısa çift titreşim [18,40,18] (src/ses/titresim.ts; desen DENEME). Gerçek telefonda denenmedi"
     },
     {
      "id": "kazanma",
      "ad": "Kazanma titreşimi",
-     "durum": "yok",
-     "not": "Yok"
+     "durum": "var",
+     "not": "Servisten sonra ödeme (jeton) anında 25 ms titreşim (DENEME). Gün sonu ekranına titreşim konmadı (ödül akışına dokunulmadı). Gerçek telefonda denenmedi"
     },
     {
      "id": "ayardanKapatma",
      "ad": "Ayardan kapatma",
-     "durum": "yok",
-     "not": "Titreşim özelliği ve ayarı yok"
+     "durum": "var",
+     "not": "Ayarlar → Titreşim Açık / Kapalı; kayıt dondurmaci-kizlar-titresim; kapalıyken hiç titremez"
     }
    ]
   },
@@ -111,8 +111,8 @@
     {
      "id": "yaziBoyu",
      "ad": "Yazı boyu",
-     "durum": "yok",
-     "not": "Yazı boyu seçeneği yok (3B oyun, sabit arayüz)"
+     "durum": "var",
+     "not": "Ayarlar → Görünüm → Yazı boyu Normal / Büyük (tasarım belgesi 0.29, ajans/cikis-hazirligi, 8 Aralık 2026): menü, pencere ve bilgi yazıları büyür; 3B sahne, sipariş balonu ve tezgah aynı kalır. Tarayıcı yakınlaştırması kapalı kaldı (user-scalable=no; yakınlaştırma Kemal'in kararı, 3B sahnede iki parmakla yakınlaştırma var)"
     },
     {
      "id": "renkKorlugu",
@@ -124,7 +124,7 @@
      "id": "animasyonAzalt",
      "ad": "Animasyonları azalt",
      "durum": "yarim",
-     "not": "stil.css'te 6 yerde prefers-reduced-motion var (arayüz geçişleri); 3B sahne hareketleri (müşteri, hava, kamera) etkilenmiyor; uygulama içi anahtar yok"
+     "not": "Ayarlar → Görünüm → Animasyonları azalt: Sistem / Açık / Kapalı (tasarım belgesi 0.29, ajans/cikis-hazirligi, 8 Aralık 2026); eski 6 prefers-reduced-motion kuralı .hareket-az sınıfına bağlandı (Sistem iken aynı davranış), pencerelerin belirmesi kısalır. 3B sahne hareketleri (müşteri, hava, kamera geçişi) etkilenmiyor: yarım"
     }
    ]
   },
@@ -171,26 +171,26 @@
     {
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
-     "durum": "yok",
-     "not": "Gizlilik metni yok; bulut kayıt açılırsa Google girişi ve Firestore için zorunlu olur"
+     "durum": "yarim",
+     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DondurmaciKizlar/gizlilik.html). Gerçek veriye göre: yerel kayıt, galeri fotoğrafları, kayıt kodu; \"Şu an bulut kaydı kullanılmıyor\" ve pasif Firebase kodu açıkça anlatıldı. Eksik: hukuki kontrol, [Kemal: veri sorumlusu], [Kemal: destek e-postası]; bulut kayıt açılırsa metin önceden güncellenmeli"
     },
     {
      "id": "kvkk",
      "ad": "KVKK aydınlatma metni",
-     "durum": "yok",
-     "not": "Yok"
+     "durum": "yarim",
+     "not": "Taslak: oyunda ve public/kvkk.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu] (şirket kurulmadı), [Kemal: destek e-postası]"
     },
     {
      "id": "kullanimKosullari",
      "ad": "Kullanım koşulları",
-     "durum": "yok",
-     "not": "Yok"
+     "durum": "yarim",
+     "not": "Taslak: oyunda ve public/kosullar.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu], [Kemal: destek e-postası]"
     },
     {
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
      "durum": "yarim",
-     "not": "docs/lisanslar.md çok ayrıntılı (Kenney, Quaternius, KayKit, Tiny Treats CC0; Poppins OFL, public/yazitipi/OFL.txt; Canva yapay zekâ görselleri) ama oyunun içinde lisans/emeği geçenler ekranı yok. Not: bazı paket sayfa doğrulamaları 30 Kasım'da yapılmış"
+     "not": "Oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den): 3B model paketleri CC0, Poppins OFL, Canva yapay zekâ görselleri notu, kodla kurulan modeller, sesler kodla üretilir, yazılım lisansları. Eksik: [Kemal: emeği geçenler] adları"
     }
    ]
   },
@@ -231,18 +231,19 @@
     {
      "id": "destekEposta",
      "ad": "Destek e-postası",
-     "durum": "yok",
-     "not": "Yok"
+     "durum": "yarim",
+     "not": "Yeri hazır (Hakkında → Destek, hukuki metinler); adres yok: [Kemal: destek e-postası]"
     }
    ]
   }
  ],
  "veriler": [
-  "localStorage (cihazda): dondurmaci-kizlar-kayit-1 (dükkân kaydı: gün, para, eşyalar, çalışan adı/görünüşü, takma ad, oyuncu ID'si), dondurmaci-kizlar-deneme-1 (deneme dükkânı), dondurmaci-kizlar-ses (müzik/efekt düzeyi), -dil, -ekran (küvet etiketi, balon adları, kamera, grafik), -toplam, -pul, -pul-acilislari, -pul-duyurusu, -kisi-goster, -deneme-modu. Kanıt: src/oyun/durum.ts, ses/ses.ts, metinler/index.ts, arayuz/ekranAyari.ts, pul/*.ts",
+  "localStorage (cihazda): dondurmaci-kizlar-kayit-1 (dükkân kaydı: gün, para, eşyalar, çalışan adı/görünüşü, takma ad, oyuncu ID'si), dondurmaci-kizlar-deneme-1 (deneme dükkânı), dondurmaci-kizlar-ses (müzik/efekt düzeyi), -dil, -ekran (küvet etiketi, balon adları, kamera, grafik, yazı boyu, animasyon), -titresim (8 Aralık 2026), -toplam, -pul, -pul-acilislari, -pul-duyurusu, -kisi-goster, -deneme-modu. Kanıt: src/oyun/durum.ts, ses/ses.ts, metinler/index.ts, arayuz/ekranAyari.ts, pul/*.ts",
   "IndexedDB dondurmaci-kizlar-galeri / fotolar: oyunda çekilen dükkân fotoğrafları (3B sahneden, oyuncunun yüzü değil); cihazda kalır (oyun/galeri.ts)",
   "Firebase (Authentication + Firestore): kod var (oyun/bulut.ts, firestore.rules; paket firebase ^12) ama src/bulutAyari.json boş olduğu için pasif ve yalnız dinamik yüklenir; etkinleşirse Google girişi yapılır, buluta dükkân kaydı (içinde takma ad + oyuncu ID'si) gider, Google adı/e-posta yazılmaz diye tasarlanmış (kod yorumu); uid ve e-posta yalnız bellekte tutuluyor",
   "Ağ: galeri.ts içindeki fetch yerel bir resim adresini blob'a çeviriyor; başka dış istek yok; yazı tipi public/yazitipi'nden yerel (woff2); analitik ve reklam SDK'sı yok",
   "Cihaz: Web Audio (ses kodla üretilir, dosya yok), navigator.clipboard / navigator.share (kayıt kodu paylaşma, kullanıcı eylemiyle), matchMedia (dikey/yatay), Fullscreen API; kamera/mikrofon/konum yok",
   "Dolaylı: GitHub Pages barındırması IP/tarayıcı bilgisini sunucu günlüğüne düşürür"
- ]
+ ],
+ "guncelleme": "2026-12-08 (ajans/cikis-hazirligi)"
 }

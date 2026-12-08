@@ -884,6 +884,24 @@ kullanılabilir." Yer tutucu kalktı, üç yazı girdi:
   "Kışı göster" ile denendi: üç yazı kayan yazıda; sıra 10. gün iki kez → 1., 11. → 2., 12. → 3., 13. → 1., 17. → 2.
   Ekran görüntüleri `docs/ekran/feribot-haberi/`.
 
+### 0.29 Çıkışa hazırlık: Ayarlar, Hakkında, hukuki taslaklar, titreşim (Kemal, 8 Aralık 2026; öneri `ajans/cikis-hazirligi`)
+
+Ajansın çıkışa hazırlık denetiminin (`docs/cikis-hazirlik.json`) eksikleri; DK Lite ve Düzada Cards Club'daki düzenin
+bu oyuna (yatay ekran, 3B) uyarlanmışı. Oynanış, müşteri akışı, ekonomi, gün sonu ve pul akışı değişmedi.
+
+| Konu | Karar |
+|---|---|
+| Ayarlar | Gruplu, ferah ve kompakt; yatay ekranda üç sütun, her grup beyaz bir kart: **Ses** (Müzik, Sesler çubukları aynen; sıfırda kapanır) · **Titreşim** (Açık / Kapalı, küçük yazıyla iPhone notu) · **Görünüm** (Yazı boyu, Animasyonları azalt, Grafik) · **Oyun** (küvet etiketi, balon adları, otomatik kamera, Eğitimi yeniden göster, Baştan başla) · **Dil** · **Hakkında ›**. Tamam üst satıra çıktı, alttaki şerit kalktı |
+| Hakkında | Tek alt sayfa (Geri ile Ayarlar'a döner). Solda oyunun görünen adı ve logosu, Kems Company, **Sürüm** (gizli deneme anahtarının 7 dokunuşu buraya taşındı, 0.24), Destek; sağda aynı sayfada açılıp kapanan Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler |
+| Hukuki metinler | **TASLAK · hukuki kontrol bekliyor.** Tek kaynak `src/hukuki/hukuki.json` (TR + EN); oyun içi metin ve herkese açık `public/gizlilik.html`, `kosullar.html`, `kvkk.html` oradan üretilir (`araclar/hukuki-sayfalari.mjs`; derleme sayfalar eskiyse durur). İçerik yalnız bugünkü gerçeğe göre: kayıt, fotoğraflar ve ayarlar yalnız cihazda; kayıt kodu oyuncunun elinde; analitik, reklam, gerçek ödeme, dış istek yok; GitHub Pages sunucu günlüğü notu. **Şu an bulut kaydı kullanılmıyor**: Firebase kodu var ama ayarı boş, çalışmaz (paket E); açılırsa metin önceden güncellenir. `[Kemal: veri sorumlusu]`, `[Kemal: destek e-postası]`, `[Kemal: emeği geçenler]` yer tutucu |
+| Titreşim | Kepçeyle top konunca 12 ms, MÜKEMMEL topta [18, 40, 18], ödemede (jeton) 25 ms (DENEME; `src/ses/titresim.ts`). Kapalıyken hiç titremez; telefon desteklemiyorsa (web'de iPhone) hiçbir şey olmaz |
+| Yazı boyu | Normal / Büyük: menü, pencere ve bilgi yazıları büyür; 3B sahne, sipariş balonu ve tezgah aynı kalır. Tarayıcı yakınlaştırması kapalı kaldı (yakınlaştırma Kemal'in kararı) |
+| Animasyonları azalt | Sistem (telefonun "hareketi azalt" ayarı) / Açık / Kapalı. Eski altı "hareketi azalt" kuralı bu ayara bağlandı (Sistem'de davranış aynı); pencerelerin belirmesi kısalır. 3B sahnedeki hareketler etkilenmez |
+
+- **Denenmeyen:** gerçek telefonda denenmedi (titreşim dahil). Bot tarayıcıda yatay telefon boyunda (844 × 390) denendi:
+  Ayarlar TR / EN / Büyük yazı, Hakkında ve açılan metinler, 7 dokunuşla deneme kodu penceresi, ayarların saklanması,
+  herkese açık gizlilik sayfasının dış adrese istek yapmadığı. Ekran görüntüleri `docs/ekran/cikis-hazirligi/`.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet
@@ -995,7 +1013,8 @@ toparlamada kalktı (cevaplananlar bölüm 0'da; geçmişi GitHub'da).
 
 | Konu | Durum |
 |---|---|
-| Oyunun adı | Yayına yaklaşınca (21 Ekim, 0.16) |
+| Oyunun adı | Yayına yaklaşınca (21 Ekim, 0.16). Hakkında'da şimdilik görünen ad "Dondurmacı Kızlar" (0.29) |
+| Çıkışa hazırlık (0.29) | Kemal'in: veri sorumlusu (şirket kurulmadı), destek e-postası, emeği geçenler adları, hukuki kontrol; titreşim desenleri (DENEME); bulut kayıt açılınca hukuki metinlerin güncellenmesi. Renk körlüğü biçimi, tarayıcı yakınlaştırması ve 3B sahnede "hareketi azalt" açık |
 | ~~Mevsim / kış dönemi ne zaman~~ | Cevaplandı (Kemal, 5 Aralık 2026): kış oyunun kendi takvimiyle gelir; belli sayıda oyun ayından sonra kış, sonra yaz döner; kış gelmeden kayan yazıda haber çıkar; kış herkese bedava. 1. parça yapıldı (0.25); menü 2. parçada (0.27) |
 | Kış sayıları (0.25) | DENEME, Kemal onaylar: bir ay 30 gün, yaz 3 ay, kış 1 ay, haber 3 gün önce; kış saatleri hafta içi 12–21, hafta sonu 11–23; müşteri sıklığı %70; oturan %80, içeriyi seçen %90; kış havası güneşli %35, çok sıcak %0, bulutlu / poyraz %35, yağmurlu %30; poyrazlı günde feribot haberi %50; gezen %40 |
 | Kış menüsü (0.27) | Ürün adları aday (Salep, Adaçayı, Kış waffle'ı / Kış süsleri, Çam balı, Ceviz, Tarçın, Dondurmalı helva). DENEME sayılar: açma fiyatı ve seviyesi (salep 500 / 5, adaçayı 150 / 2, kış waffle'ı 300 / 9, helva 300 / 3), çarpanlar (salep 2,5, adaçayı 1), helva eki 6 ve stok fiyatı 2, kışın dondurma isteği %60, sıcak içecek 3 kat, helva payı %25, kış süsü payı %60, kış hedefleri 3. Asıl ikonlar geldi (7 Aralık 2026, `ajans/kis-ikonlari`; Kemal'in onayı birleşmeyle); salep güğümü modeli bekliyor |

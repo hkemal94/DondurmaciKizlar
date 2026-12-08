@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "node scripts/yer-tutucu-denetimi.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/yer-tutucu-denetimi.mjs && node araclar/hukuki-sayfalari.mjs --denetle && tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "denetim:yer-tutucu": "node scripts/yer-tutucu-denetimi.mjs"
+    "denetim:yer-tutucu": "node scripts/yer-tutucu-denetimi.mjs",
+    "hukuki-sayfalari": "node araclar/hukuki-sayfalari.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.1",

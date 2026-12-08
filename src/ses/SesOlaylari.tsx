@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { saatDakikasi, havaNe, useDurum, type Durum } from '../oyun/durum';
 import { geceAyari, havaSesi, sesiBaslat, sesler } from './ses';
+import { titret } from './titresim';
 
 // Oyunda olanları dinler, uygun sesi çalar. Ekrana bir şey çizmez.
 export function SesOlaylari() {
@@ -27,16 +28,24 @@ export function SesOlaylari() {
     if (o === durum) return;
 
     if (durum.asama === 'dolduruyor' && o.asama !== 'dolduruyor') sesler.kepce();
-    if (durum.toplar.length > o.toplar.length) sesler.top();
+    if (durum.toplar.length > o.toplar.length) {
+      sesler.top();
+      titret('top'); // kısa titreşim (Ayarlar → Titreşim; belge 0.29)
+    }
     if (durum.susleme.length > o.susleme.length) sesler.susleme();
     if (durum.sabirMusteri !== null && durum.sabirMusteri !== o.sabirMusteri) sesler.zil();
 
     const b = durum.bildirim;
     if (b && b !== o.bildirim) {
       if (b.tur === 'top') {
-        if (b.sonuc === 'mukemmel') sesler.mukemmel();
-        else if (b.sonuc === 'iyi') sesler.iyi();
-      } else if (b.tur === 'para') sesler.jeton();
+        if (b.sonuc === 'mukemmel') {
+          sesler.mukemmel();
+          titret('mukemmel');
+        } else if (b.sonuc === 'iyi') sesler.iyi();
+      } else if (b.tur === 'para') {
+        sesler.jeton();
+        titret('jeton');
+      }
       else if (b.tur === 'yanlis') sesler.yanlis();
       else if (b.tur === 'sikildi') sesler.sikildi();
       else if (b.tur === 'susleme') sesler.hatirlat();

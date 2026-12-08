@@ -1,0 +1,449 @@
+{
+ "aciklama": "Ayarlar → Hakkında'daki metinler (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.29). Oyun içinde src/hukuki/hukuki.ts okur; herkese açık sayfalar (public/gizlilik.html, kosullar.html, kvkk.html) araclar/hukuki-sayfalari.mjs ile bu dosyadan üretilir, elle düzenlenmez. Hukuki metinler TASLAK: hukuki kontrol bekliyor. {veriSorumlusu} ve {destek} yer tutucuları Kemal verince doldurulur. İçerik yalnız oyunun bugün gerçekten yaptığını anlatır (denetim: Kems Ajans, 8 Aralık 2026). Bulut kayıt (Firebase) kodu var ama kapalı; açılmadan önce bu metin güncellenir.",
+ "destek": "[Kemal: destek e-postası]",
+ "veriSorumlusu": "[Kemal: veri sorumlusu]",
+ "sayfalar": {
+  "gizlilik": {
+   "dosya": "gizlilik.html",
+   "tr": {
+    "baslik": "Gizlilik politikası",
+    "taslak": "TASLAK · hukuki kontrol bekliyor",
+    "bolumler": [
+     {
+      "baslik": "Kısaca",
+      "paragraflar": [
+       "Dondurmacı Kızlar kişisel veri toplamaz. Oyunda hesap, analitik, reklam ve gerçek parayla satın alma yoktur; oyun oynarken internete veri göndermez. Şu an bulut kaydı kullanılmıyor."
+      ]
+     },
+     {
+      "baslik": "Cihazında saklananlar",
+      "paragraflar": [
+       "İlerlemen yalnız kendi cihazında, tarayıcının yerel kayıt alanında saklanır: dükkânın kaydı (gün, oyun içi para, eşyalar ve dükkânın düzeni, çalışanın adı ve görünüşü, yazdığın takma ad ve oyunun kendiliğinden verdiği oyuncu kodu), deneme dükkânının kaydı, toplamlar ve pullar, ayarlar (müzik ve ses düzeyi, titreşim, ekran ve görünüm, dil) ve geliştiricinin deneme ayarı.",
+       "Oyunda çektiğin dükkân fotoğrafları da yalnız bu cihazda, tarayıcının veritabanında durur. Fotoğraflar oyunun kendi 3B sahnesinden çekilir ve çekildiği tarihi taşır; telefonun kamerası kullanılmaz.",
+       "Bu bilgiler bize gelmez. Tarayıcının site verilerini silersen ya da cihaz değiştirirsen kaybolur."
+      ]
+     },
+     {
+      "baslik": "Kayıt kodu",
+      "paragraflar": [
+       "Dükkânını başka bir cihaza kayıt koduyla taşıyabilirsin. Kod kaydın kendisidir: yalnız sen kopyalar ya da paylaşırsın, oyun onu hiçbir yere göndermez. Kodu kime verirsen o kişi dükkânını kendi cihazında açabilir."
+      ]
+     },
+     {
+      "baslik": "Cihazdan okunanlar",
+      "paragraflar": [
+       "Telefonun dili (ilk açılışta oyunun dilini seçmek için), ekranın yönü ve boyu, telefonun \"hareketi azalt\" ayarı (Animasyonları azalt \"Sistem\"deyken) ve titreşim (ayarda açıksa). Sesler ve müzik telefonda kodla üretilir. Bunlar cihazda kalır, hiçbir yere gönderilmez. Oyun kamera, mikrofon, konum ya da rehbere erişmez."
+      ]
+     },
+     {
+      "baslik": "Ağ ve üçüncü taraflar",
+      "paragraflar": [
+       "Oyun çalışırken dış bir adrese istek yapmaz; yazı tipi, 3B modeller ve görseller oyunla birlikte gelir. Oyunda reklam ya da analitik aracı yoktur. Oyundaki jeton ve mağaza oyun içidir; gerçek ödeme yoktur."
+      ]
+     },
+     {
+      "baslik": "Bulut kaydı",
+      "paragraflar": [
+       "Şu an bulut kaydı kullanılmıyor. Oyunun içinde ileride açılabilecek bir \"Google ile bağlan\" kaydı için hazır kod (Google Firebase) bulunur ama kapalıdır: ayarları boş olduğu için çalışmaz, ekranda görünmez, Google'a ya da Firebase'e bağlanmaz. Açılırsa bu metin önceden güncellenir."
+      ]
+     },
+     {
+      "baslik": "Barındırma",
+      "paragraflar": [
+       "Oyunun web sürümü GitHub Pages'te durur. GitHub, sayfayı sunarken ziyaretçinin IP adresini ve tarayıcı bilgisini kendi sunucu günlüklerine yazabilir. Bu bilgiyi oyun toplamaz ve bize gelmez; GitHub'ın gizlilik bildirimine bağlıdır: https://docs.github.com/tr/site-policy/privacy-policies/github-general-privacy-statement"
+      ]
+     },
+     {
+      "baslik": "Kişisel veri",
+      "paragraflar": [
+       "Oyun ad, e-posta, telefon numarası, konum, kamera, mikrofon ya da rehber istemez. Takma ad ve çalışanın adı senin yazdığın oyun içi adlardır; yalnız cihazında kalır."
+      ]
+     },
+     {
+      "baslik": "Değişiklikler",
+      "paragraflar": [
+       "Bu metin değişirse oyunun içinde ve bu adreste güncellenir."
+      ]
+     },
+     {
+      "baslik": "İletişim",
+      "paragraflar": [
+       "Veri sorumlusu: {veriSorumlusu}",
+       "E-posta: {destek}"
+      ]
+     }
+    ]
+   },
+   "en": {
+    "baslik": "Privacy policy",
+    "taslak": "DRAFT · awaiting legal review",
+    "bolumler": [
+     {
+      "baslik": "In short",
+      "paragraflar": [
+       "Dondurmacı Kızlar does not collect personal data. The game has no account, analytics, ads or real-money purchases, and it sends no data over the internet while you play. Cloud saving is not used at the moment."
+      ]
+     },
+     {
+      "baslik": "Stored on your device",
+      "paragraflar": [
+       "Your progress is stored only on your own device, in the browser's local storage: the shop's save (day, in-game money, items and the shop layout, the worker's name and look, the nickname you type and the player code the game gives automatically), the trial shop's save, totals and stamps, settings (music and sound volume, vibration, display and appearance, language) and the developer's test setting.",
+       "The shop photos you take in the game also stay only on this device, in the browser's database. They are taken from the game's own 3D scene and carry the date they were taken; the phone's camera is not used.",
+       "This information never reaches us. It is lost if you clear the browser's site data or change devices."
+      ]
+     },
+     {
+      "baslik": "Save code",
+      "paragraflar": [
+       "You can move your shop to another device with a save code. The code is the save itself: only you copy or share it, and the game never sends it anywhere. Whoever you give the code to can open your shop on their device."
+      ]
+     },
+     {
+      "baslik": "Read from your device",
+      "paragraflar": [
+       "The phone's language (to pick the game's language on first launch), the screen's orientation and size, the phone's \"reduce motion\" setting (when Reduce animations is set to \"System\") and vibration (if turned on in settings). Sounds and music are generated in code on the phone. These stay on the device and are not sent anywhere. The game does not access the camera, microphone, location or contacts."
+      ]
+     },
+     {
+      "baslik": "Network and third parties",
+      "paragraflar": [
+       "The game makes no requests to outside addresses while it runs; the font, 3D models and images ship with the game. There are no ad or analytics tools. The in-game coins and shop are part of the game only; there are no real payments."
+      ]
+     },
+     {
+      "baslik": "Cloud saving",
+      "paragraflar": [
+       "Cloud saving is not used at the moment. The game contains ready code (Google Firebase) for a \"Connect with Google\" save that may be turned on later, but it is off: its settings are empty, so it does not run, does not appear on screen and does not connect to Google or Firebase. If it is turned on, this text will be updated beforehand."
+      ]
+     },
+     {
+      "baslik": "Hosting",
+      "paragraflar": [
+       "The web version is hosted on GitHub Pages. While serving the page, GitHub may record the visitor's IP address and browser information in its own server logs. The game does not collect this and it does not reach us; it is covered by GitHub's privacy statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      ]
+     },
+     {
+      "baslik": "Personal data",
+      "paragraflar": [
+       "The game does not ask for your name, email, phone number, location, camera, microphone or contacts. The nickname and the worker's name are in-game names you type; they stay only on your device."
+      ]
+     },
+     {
+      "baslik": "Changes",
+      "paragraflar": [
+       "If this text changes, it is updated in the game and at this address."
+      ]
+     },
+     {
+      "baslik": "Contact",
+      "paragraflar": [
+       "Data controller: {veriSorumlusu}",
+       "Email: {destek}"
+      ]
+     }
+    ]
+   }
+  },
+  "kosullar": {
+   "dosya": "kosullar.html",
+   "tr": {
+    "baslik": "Kullanım koşulları",
+    "taslak": "TASLAK · hukuki kontrol bekliyor",
+    "bolumler": [
+     {
+      "baslik": "Kapsam",
+      "paragraflar": [
+       "Bu koşullar Kems Company'nin Dondurmacı Kızlar oyununun kullanımı için geçerlidir. Oyunu oynayan bu koşulları kabul etmiş sayılır."
+      ]
+     },
+     {
+      "baslik": "Deneme sürümü",
+      "paragraflar": [
+       "Oyun şu an deneme sürümüdür. İçerik, kurallar ve sayılar güncellemelerle değişebilir."
+      ]
+     },
+     {
+      "baslik": "Oyun içi para ve eşyalar",
+      "paragraflar": [
+       "Oyundaki jeton, eşyalar, çeşitler, yardımcılar ve pullar yalnız oyunun içindir. Gerçek parayla satın alınmaz, gerçek paraya ya da başka bir değere çevrilmez."
+      ]
+     },
+     {
+      "baslik": "Kayıt",
+      "paragraflar": [
+       "İlerleme yalnız cihazında saklanır. Tarayıcının site verileri silinirse ya da cihaz değişirse, kayıt kodu alınmadıysa ilerleme geri getirilemez; bulut yedeği yoktur. Kayıt kodunu kime verdiğinden sen sorumlusun."
+      ]
+     },
+     {
+      "baslik": "Haklar",
+      "paragraflar": [
+       "Oyunun görselleri, logoları, yazıları ve kodu Kems Company'nin ya da lisansla kullanılan üçüncü kişilerindir (oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler). İzinsiz kopyalanamaz, dağıtılamaz, satılamaz."
+      ]
+     },
+     {
+      "baslik": "Sorumluluk",
+      "paragraflar": [
+       "Oyun olduğu gibi sunulur; kesintisiz ya da hatasız çalışacağı garanti edilmez."
+      ]
+     },
+     {
+      "baslik": "Değişiklikler",
+      "paragraflar": [
+       "Oyun ve bu koşullar güncellenebilir; güncel metin oyunun içinde ve bu adreste durur."
+      ]
+     },
+     {
+      "baslik": "İletişim",
+      "paragraflar": [
+       "{veriSorumlusu}",
+       "E-posta: {destek}"
+      ]
+     }
+    ]
+   },
+   "en": {
+    "baslik": "Terms of use",
+    "taslak": "DRAFT · awaiting legal review",
+    "bolumler": [
+     {
+      "baslik": "Scope",
+      "paragraflar": [
+       "These terms apply to the use of Dondurmacı Kızlar, a game by Kems Company. By playing the game you accept these terms."
+      ]
+     },
+     {
+      "baslik": "Test build",
+      "paragraflar": [
+       "The game is currently a test build. Content, rules and numbers may change with updates."
+      ]
+     },
+     {
+      "baslik": "In-game money and items",
+      "paragraflar": [
+       "The coins, items, flavours, helpers and stamps in the game exist only inside the game. They cannot be bought with real money or exchanged for real money or any other value."
+      ]
+     },
+     {
+      "baslik": "Saving",
+      "paragraflar": [
+       "Progress is stored only on your device. If the browser's site data is cleared or you change devices without taking a save code, progress cannot be restored; there is no cloud backup. You are responsible for who you give your save code to."
+      ]
+     },
+     {
+      "baslik": "Rights",
+      "paragraflar": [
+       "The game's images, logos, texts and code belong to Kems Company or to third parties whose work is used under license (in the game: Settings → About → Licenses and credits). They may not be copied, distributed or sold without permission."
+      ]
+     },
+     {
+      "baslik": "Liability",
+      "paragraflar": [
+       "The game is provided as is; it is not guaranteed to run without interruption or errors."
+      ]
+     },
+     {
+      "baslik": "Changes",
+      "paragraflar": [
+       "The game and these terms may be updated; the current text is in the game and at this address."
+      ]
+     },
+     {
+      "baslik": "Contact",
+      "paragraflar": [
+       "{veriSorumlusu}",
+       "Email: {destek}"
+      ]
+     }
+    ]
+   }
+  },
+  "kvkk": {
+   "dosya": "kvkk.html",
+   "tr": {
+    "baslik": "KVKK aydınlatma metni",
+    "taslak": "TASLAK · hukuki kontrol bekliyor",
+    "bolumler": [
+     {
+      "baslik": "Veri sorumlusu",
+      "paragraflar": [
+       "{veriSorumlusu}"
+      ]
+     },
+     {
+      "baslik": "İşlenen kişisel veriler",
+      "paragraflar": [
+       "Dondurmacı Kızlar ad, e-posta, telefon numarası, konum gibi kişisel veri istemez ve toplamaz. Oyun ilerlemesi, oyuncunun yazdığı takma ad, ayarlar ve oyunda çekilen dükkân fotoğrafları yalnız oyuncunun cihazında, tarayıcının yerel kayıt alanında saklanır; veri sorumlusuna aktarılmaz ve veri sorumlusu bunlara erişmez. Şu an bulut kaydı kullanılmıyor."
+      ]
+     },
+     {
+      "baslik": "Amaç",
+      "paragraflar": [
+       "Cihazdaki kayıt yalnız oyunun çalışması, yani ilerlemenin, fotoğrafların ve ayarların hatırlanması içindir."
+      ]
+     },
+     {
+      "baslik": "Aktarım",
+      "paragraflar": [
+       "Oyun kişisel veriyi üçüncü kişilere ya da yurt dışına aktarmaz. Oyunun web sürümünü barındıran GitHub Pages (GitHub), sayfayı sunarken IP adresi ve tarayıcı bilgisini kendi sunucu günlüklerine yazabilir; bu, barındırma hizmetinin kendi işlemesidir. Oyundaki kapalı bulut kaydı (Google Firebase) açılırsa bu metin önceden güncellenir."
+      ]
+     },
+     {
+      "baslik": "Haklarınız",
+      "paragraflar": [
+       "6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesindeki haklarınızla ilgili başvurularınızı {destek} adresine iletebilirsiniz."
+      ]
+     }
+    ]
+   },
+   "en": {
+    "baslik": "KVKK privacy notice",
+    "taslak": "DRAFT · awaiting legal review",
+    "bolumler": [
+     {
+      "baslik": "Data controller",
+      "paragraflar": [
+       "{veriSorumlusu}"
+      ]
+     },
+     {
+      "baslik": "Personal data processed",
+      "paragraflar": [
+       "Dondurmacı Kızlar does not ask for or collect personal data such as your name, email, phone number or location. Game progress, the nickname the player types, settings and the shop photos taken in the game are stored only on the player's device, in the browser's local storage; they are not transferred to the data controller and the data controller has no access to them. Cloud saving is not used at the moment."
+      ]
+     },
+     {
+      "baslik": "Purpose",
+      "paragraflar": [
+       "The data on the device is used only to run the game, that is, to remember progress, photos and settings."
+      ]
+     },
+     {
+      "baslik": "Transfers",
+      "paragraflar": [
+       "The game does not transfer personal data to third parties or abroad. GitHub Pages (GitHub), which hosts the web version, may record the IP address and browser information in its own server logs while serving the page; this is the hosting service's own processing. If the game's switched-off cloud save (Google Firebase) is turned on, this text will be updated beforehand."
+      ]
+     },
+     {
+      "baslik": "Your rights",
+      "paragraflar": [
+       "You can send requests about your rights under Article 11 of the Turkish Personal Data Protection Law No. 6698 (KVKK) to {destek}."
+      ]
+     }
+    ]
+   }
+  },
+  "lisanslar": {
+   "dosya": null,
+   "tr": {
+    "baslik": "Lisanslar ve emeği geçenler",
+    "taslak": null,
+    "bolumler": [
+     {
+      "baslik": "Yapım",
+      "paragraflar": [
+       "Kems Company",
+       "[Kemal: emeği geçenler]"
+      ]
+     },
+     {
+      "baslik": "3B modeller",
+      "paragraflar": [
+       "Kenney: Mini Characters, Furniture Kit, Food Kit, Watercraft Kit, City Kit Commercial, Modular Buildings, Pirate Kit · CC0 1.0",
+       "Quaternius: Ultimate Modular Women ve Men, Stylized Nature MegaKit, Simple Buildings · CC0 1.0",
+       "Tiny Treats: Bakery Interior, Charming Kitchen, Pretty Park, House Plants · CC0 1.0",
+       "KayKit (Kay Lousberg): Restaurant Bits, City Builder Bits, Furniture Bits · CC0 1.0",
+       "Bazı modeller (seyyar araba, tabelalar, raflar, süsler) oyunun içinde kodla kuruldu."
+      ]
+     },
+     {
+      "baslik": "Yazı tipi",
+      "paragraflar": [
+       "Poppins · The Poppins Project Authors · SIL Open Font License 1.1"
+      ]
+     },
+     {
+      "baslik": "Görseller",
+      "paragraflar": [
+       "Tablo resimleri ve kış menüsü ikonları Canva'nın resim üretme aracıyla yapay zekâ ile üretildi (Canva'nın içerik koşulları).",
+       "Mağazadaki eşya ve ürün resimleri oyunun kendi 3B modellerinden çekildi.",
+       "Logo ve uygulama ikonu: Kems Company."
+      ]
+     },
+     {
+      "baslik": "Sesler",
+      "paragraflar": [
+       "Müzik ve sesler oyunun içinde kodla üretilir; ses dosyası kullanılmaz."
+      ]
+     },
+     {
+      "baslik": "Yazılım",
+      "paragraflar": [
+       "React, React DOM · MIT Lisansı",
+       "three.js · MIT Lisansı",
+       "React Three Fiber · MIT Lisansı",
+       "Firebase JavaScript SDK · Apache Lisansı 2.0 (oyunla gelir, şu an kapalı)",
+       "Vite · MIT Lisansı",
+       "TypeScript · Apache Lisansı 2.0"
+      ]
+     }
+    ],
+    "not": "Ayrıntılı liste: oyunun deposunda docs/lisanslar.md."
+   },
+   "en": {
+    "baslik": "Licenses and credits",
+    "taslak": null,
+    "bolumler": [
+     {
+      "baslik": "Made by",
+      "paragraflar": [
+       "Kems Company",
+       "[Kemal: emeği geçenler]"
+      ]
+     },
+     {
+      "baslik": "3D models",
+      "paragraflar": [
+       "Kenney: Mini Characters, Furniture Kit, Food Kit, Watercraft Kit, City Kit Commercial, Modular Buildings, Pirate Kit · CC0 1.0",
+       "Quaternius: Ultimate Modular Women and Men, Stylized Nature MegaKit, Simple Buildings · CC0 1.0",
+       "Tiny Treats: Bakery Interior, Charming Kitchen, Pretty Park, House Plants · CC0 1.0",
+       "KayKit (Kay Lousberg): Restaurant Bits, City Builder Bits, Furniture Bits · CC0 1.0",
+       "Some models (the ice cream cart, signs, shelves, decorations) were built in code inside the game."
+      ]
+     },
+     {
+      "baslik": "Font",
+      "paragraflar": [
+       "Poppins · The Poppins Project Authors · SIL Open Font License 1.1"
+      ]
+     },
+     {
+      "baslik": "Images",
+      "paragraflar": [
+       "The paintings and the winter menu icons were generated with AI using Canva's image tool (Canva's content terms).",
+       "The item and product pictures in the shop were taken from the game's own 3D models.",
+       "Logo and app icon: Kems Company."
+      ]
+     },
+     {
+      "baslik": "Sounds",
+      "paragraflar": [
+       "Music and sounds are generated in code inside the game; no sound files are used."
+      ]
+     },
+     {
+      "baslik": "Software",
+      "paragraflar": [
+       "React, React DOM · MIT License",
+       "three.js · MIT License",
+       "React Three Fiber · MIT License",
+       "Firebase JavaScript SDK · Apache License 2.0 (ships with the game, currently off)",
+       "Vite · MIT License",
+       "TypeScript · Apache License 2.0"
+      ]
+     }
+    ],
+    "not": "Full list: docs/lisanslar.md in the game's repository."
+   }
+  }
+ }
+}
