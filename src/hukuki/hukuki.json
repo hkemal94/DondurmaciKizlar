@@ -1,6 +1,6 @@
 {
- "aciklama": "Ayarlar → Hakkında'daki metinler (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.29). Oyun içinde src/hukuki/hukuki.ts okur; herkese açık sayfalar (public/gizlilik.html, kosullar.html, kvkk.html) araclar/hukuki-sayfalari.mjs ile bu dosyadan üretilir, elle düzenlenmez. Hukuki metinler TASLAK: hukuki kontrol bekliyor. {veriSorumlusu} ve {destek} yer tutucuları Kemal verince doldurulur. İçerik yalnız oyunun bugün gerçekten yaptığını anlatır (denetim: Kems Ajans, 8 Aralık 2026). Bulut kayıt (Firebase) kodu var ama kapalı; açılmadan önce bu metin güncellenir.",
- "destek": "[Kemal: destek e-postası]",
+ "aciklama": "Ayarlar → Hakkında'daki metinler (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.29). Oyun içinde src/hukuki/hukuki.ts okur; herkese açık sayfalar (public/gizlilik.html, kosullar.html, kvkk.html) araclar/hukuki-sayfalari.mjs ile bu dosyadan üretilir, elle düzenlenmez. Hukuki metinler TASLAK: hukuki kontrol bekliyor. {veriSorumlusu} yer tutucusu Kemal verince doldurulur; {destek} Kemal'in kişisel adresi (8 Aralık 2026, Kemal: \"Şimdilik benim şahsi mailimi kullan\"). İçerik yalnız oyunun bugün gerçekten yaptığını anlatır (denetim: Kems Ajans, 8 Aralık 2026). Bulut kayıt (Firebase) kodu var ama kapalı; açılmadan önce bu metin güncellenir.",
+ "destek": "hkemal94@gmail.com",
  "veriSorumlusu": "[Kemal: veri sorumlusu]",
  "sayfalar": {
   "gizlilik": {
