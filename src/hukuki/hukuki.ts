@@ -16,7 +16,7 @@ export interface HukukiSayfa {
   not?: string;
 }
 
-// {veriSorumlusu} ve {destek} yerine dosyadaki değer (Kemal verene kadar yer tutucu)
+// {veriSorumlusu} ve {destek} yerine dosyadaki değer (veri sorumlusu Kemal verene kadar yer tutucu)
 const doldur = (s: string) => s.split('{veriSorumlusu}').join(VERI.veriSorumlusu).split('{destek}').join(VERI.destek);
 
 export const DESTEK_EPOSTASI: string = VERI.destek;

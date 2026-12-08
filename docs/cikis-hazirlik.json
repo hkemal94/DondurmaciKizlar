@@ -172,19 +172,19 @@
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
      "durum": "yarim",
-     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DondurmaciKizlar/gizlilik.html). Gerçek veriye göre: yerel kayıt, galeri fotoğrafları, kayıt kodu; \"Şu an bulut kaydı kullanılmıyor\" ve pasif Firebase kodu açıkça anlatıldı. Eksik: hukuki kontrol, [Kemal: veri sorumlusu], [Kemal: destek e-postası]; bulut kayıt açılırsa metin önceden güncellenmeli"
+     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DondurmaciKizlar/gizlilik.html). Gerçek veriye göre: yerel kayıt, galeri fotoğrafları, kayıt kodu; \"Şu an bulut kaydı kullanılmıyor\" ve pasif Firebase kodu açıkça anlatıldı. Eksik: hukuki kontrol, [Kemal: veri sorumlusu]; bulut kayıt açılırsa metin önceden güncellenmeli"
     },
     {
      "id": "kvkk",
      "ad": "KVKK aydınlatma metni",
      "durum": "yarim",
-     "not": "Taslak: oyunda ve public/kvkk.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu] (şirket kurulmadı), [Kemal: destek e-postası]"
+     "not": "Taslak: oyunda ve public/kvkk.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu] (şirket kurulmadı)"
     },
     {
      "id": "kullanimKosullari",
      "ad": "Kullanım koşulları",
      "durum": "yarim",
-     "not": "Taslak: oyunda ve public/kosullar.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu], [Kemal: destek e-postası]"
+     "not": "Taslak: oyunda ve public/kosullar.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu]"
     },
     {
      "id": "lisanslarEmegiGecenler",
@@ -231,8 +231,8 @@
     {
      "id": "destekEposta",
      "ad": "Destek e-postası",
-     "durum": "yarim",
-     "not": "Yeri hazır (Hakkında → Destek, hukuki metinler); adres yok: [Kemal: destek e-postası]"
+     "durum": "var",
+     "not": "Ayarlar → Hakkında → Destek (dokununca e-posta uygulaması açılır) ve hukuki metinlerde (oyunda ve herkese açık sayfalarda): Kemal'in kişisel adresi (8 Aralık 2026, Kemal: \"Şimdilik benim şahsi mailimi kullan\"); şirket kurulunca değişebilir"
     }
    ]
   }

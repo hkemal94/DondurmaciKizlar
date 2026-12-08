@@ -3830,10 +3830,11 @@ li.tamam .hedef-ad {
   border-top: 1px solid rgba(78, 36, 112, 0.12);
   padding-top: 5px;
 }
-.destek-satir b {
+.destek-satir a {
   text-align: right;
   overflow-wrap: anywhere;
   font-weight: 600;
+  color: inherit;
 }
 .hakkinda-sag {
   display: flex;
