@@ -902,6 +902,31 @@ bu oyuna (yatay ekran, 3B) uyarlanmışı. Oynanış, müşteri akışı, ekonom
   Ayarlar TR / EN / Büyük yazı, Hakkında ve açılan metinler, 7 dokunuşla deneme kodu penceresi, ayarların saklanması,
   herkese açık gizlilik sayfasının dış adrese istek yapmadığı. Ekran görüntüleri `docs/ekran/cikis-hazirligi/`.
 
+### 0.30 Geri tuşu oyunu kapatmaz (Kemal, 8 Aralık 2026; öneri `ajans/cikis-hazirligi`, ayrı commit)
+
+Kemal: telefonun geri tuşu / geri hareketi oyunu hiçbir zaman kapatmasın, bir önceki ekrana dönsün.
+
+| Nerede | Geri tuşu ne yapar |
+|---|---|
+| Açık pencere (Geliştir, Çalışan, Vitrin, Yardımcılar, Yetenekler, Stok, Arka tezgah, Galeri, Kayıt kodu, Yenilikler, deneme kodu) | Pencere kapanır. Galeride büyütülmüş fotoğraf önce küçülür |
+| Alt menü (Dükkân, Ekip, Ürünler, Mağaza grubu açıkken) | Alt menü kapanır |
+| Ayarlar | Açık metin kapanır → Hakkında'dan Ayarlar'a → Ayarlar kapanır |
+| İstasyon seçimi | "Geri" düğmesi gibi kapanır |
+| İnşaat / Yerleştir | Seçili kare bırakılır, sonra inşaattan çıkılır; yerleştirmede "Bitti" gibi |
+| Tezgah yakın planı | Dükkânın genel görünümüne döner (sonra müşteri tezgaha gelirse otomatik kamera yine geçer, 8c) |
+| Oyun ekranı | **Mola menüsü** açılır: saat, müşteriler ve sabır durur, hiçbir şey kaybolmaz. Molada geri: oyun sürer. Ana ekrana mola menüsündeki **Çıkış** ile dönülür (kaydeder; 15 Ekim akşam kararı). Dükkânı gezerken geri: mola menüsüne |
+| Gün sonu ekranı, kepçe elde | Yerinde kalır (gün sonu bir seçim bekler; kapatmak günü değiştirirdi) |
+| Ana ekran | Küçük **"Çıkmak istiyor musun?"** (Evet / Hayır). Hayır ya da yeniden geri: soru kapanır. Evet: geri davranışı tarayıcıya bırakılır (bir önceki sayfa; yoksa bir sonraki geri tuşu telefonun bildiği gibi) |
+
+- **Nasıl:** oyunun üstünde tarayıcı geçmişinde ara kayıtlar durur (`src/arayuz/geriTusu.ts`, 10 tane); her
+  dokunuşta tamamlanır. Chrome, dokunuş olmadan konan kaydı geri tuşunda atladığı için kayıtlar yalnız dokunuşta
+  konur: ekrana hiç dokunmadan art arda 10'dan çok geri basılırsa tarayıcının kendi geri davranışı çalışır.
+- **Denenmeyen:** gerçek telefonda (Android geri tuşu, iPhone kaydırma) denenmedi. Bot tarayıcıda (844 × 390) denendi:
+  açılışta soru, Hayır, art arda 6 ve 10 hızlı geri (aynı anda, 30 ms ve 80 ms arayla; oyunda kaldı), Ayarlar →
+  Hakkında → metin → geri zinciri, alt menü ve Çalışan penceresi, istasyon seçimi, oyunda mola ve devam (molada saat
+  durdu), tezgahtan genel görünüm, oyunda 5 hızlı geri, Çıkış → açılış → Evet (önceki sayfaya döndü). Gün sonu ve
+  gezme ekranında geri denenmedi. Ekran görüntüsü `docs/ekran/cikis-hazirligi/geri-cikis-sorusu-844x390.png`.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet

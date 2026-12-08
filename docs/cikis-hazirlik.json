@@ -22,7 +22,7 @@
      "id": "duraklat",
      "ad": "Duraklat",
      "durum": "var",
-     "not": "Duraklat.tsx: Devam et, Dükkânı gez, Galeri, Ayarlar, Tam ekran, Çıkış; saat, müşteri ve sabır durur"
+     "not": "Duraklat.tsx: Devam et, Dükkânı gez, Galeri, Ayarlar, Tam ekran, Çıkış; saat, müşteri ve sabır durur. Telefonun geri tuşu (belge 0.30, 8 Aralık 2026): oyunda mola menüsünü açar, molada oyunu sürdürür; pencereler kapanır, ana ekranda \"Çıkmak istiyor musun?\"; gerçek telefonda denenmedi"
     },
     {
      "id": "nasilOynanir",

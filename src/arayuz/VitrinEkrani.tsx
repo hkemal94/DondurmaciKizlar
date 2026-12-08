@@ -2,11 +2,13 @@ import { otomatikVitrinSec, useDurum, vitrinDegistir } from '../oyun/durum';
 import { CESITLER } from '../oyun/kuvetler';
 import { m, type MetinAnahtari } from '../metinler';
 import { logoAdresi } from '../sahne/logo';
+import { useGeriTusu } from './geriTusu';
 
 // Gün başında vitrin seçimi (Kemal, 14 Ekim): açık çeşitlerden hangileri
 // bugün küvette olacak. Elle seçilir ya da "Otomatik" denir; otomatikte her
 // sabah dünün en çok satanları ve bir yeni çeşit gelir.
 export function VitrinEkrani({ kapat }: { kapat: () => void }) {
+  useGeriTusu(kapat); // telefonun geri tuşu pencereyi kapatır (belge 0.30)
   const durum = useDurum();
   const dolu = durum.vitrin.length >= durum.vitrinBoyu;
   return (

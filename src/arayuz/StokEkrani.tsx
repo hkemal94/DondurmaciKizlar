@@ -4,6 +4,7 @@ import { CESITLER } from '../oyun/kuvetler';
 import { kapasite, miktar, paket, stokTuru, type StokTuru } from '../oyun/stok';
 import { m, type MetinAnahtari } from '../metinler';
 import { logoAdresi } from '../sahne/logo';
+import { useGeriTusu } from './geriTusu';
 
 // Stok (belge 0.13, 9c): tek tuşla "Hepsini doldur" ya da kalem kalem
 // artı / eksi; düz liste. Gün sonunda ve gün başında Ürünler → Stok'tan.
@@ -47,6 +48,7 @@ export function GunSonuStok({ ayrinti }: { ayrinti: () => void }) {
 const TUR_SIRASI: StokTuru[] = ['dondurma', 'altlik', 'susleme', 'icecek'];
 
 export function StokEkrani({ kapat }: { kapat: () => void }) {
+  useGeriTusu(kapat); // telefonun geri tuşu pencereyi kapatır (belge 0.30)
   const durum = useDurum();
   const [ek, setEk] = useState<Record<string, number>>({});
   const kalemler = stokKalemleriNe(durum);

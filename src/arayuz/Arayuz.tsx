@@ -3,6 +3,13 @@ import {
   acilisiKapat,
   arabaElleMi,
   devamEt,
+  duraklat,
+  duraklatilabilir,
+  istasyonSeciminiKapat,
+  durumuOku,
+  gezmeyiBitir,
+  insaattanCik,
+  parselSec,
   egitimGor,
   altlikSec,
   birak,
@@ -70,7 +77,8 @@ import { AyarlarEkrani } from './AyarlarEkrani';
 import { useEkranAyari } from './ekranAyari';
 import { EgitimEli, egitimHedefi } from './EgitimEli';
 import { CalisanAdi, CalisanEkrani } from './CalisanEkrani';
-import { dondur, ekrandaKaydir, insaatKamerasi, yakinlikDegistir } from '../sahne/kameraKarisimi';
+import { dondur, ekrandaKaydir, insaatKamerasi, ortala, yakinlikDegistir } from '../sahne/kameraKarisimi';
+import { oyunCikisi, useGeriTabani, useGeriTusu } from './geriTusu';
 import { DuraklatDugmesi, DuraklatMenusu, GezmeEkrani } from './Duraklat';
 import { ESYALAR, ESYA_BOYU, ESYA_RENKLERI, RENKLI_ESYALAR } from '../oyun/dekorasyon';
 
@@ -769,7 +777,28 @@ export function Arayuz() {
   const [yetenekAcik, setYetenekAcik] = useState(false);
   const [stokAcik, setStokAcik] = useState(false);
   const [arkaAcik, setArkaAcik] = useState(false);
+  const [cikisSorusu, setCikisSorusu] = useState(false);
   useYakinlastirma(durum.kamera === 'dukkan');
+
+  // Telefonun geri tuşu, hiçbir pencere açık değilken (Kemal, 8 Aralık 2026; belge 0.30; src/arayuz/geriTusu.ts).
+  // Oyunu hiç kapatmaz: bir önceki ekrana döner. Açık pencereler kendi geri işini taşır (useGeriTusu).
+  useGeriTabani(() => {
+    const d = durumuOku();
+    if (d.acilis) setCikisSorusu(true); // açılış ekranı: "Çıkmak istiyor musun?"
+    else if (d.gezme) gezmeyiBitir(); // dükkânı gezme → mola menüsü
+    else if (d.duraklatildi) devamEt(); // mola menüsü kapanır, oyun sürer
+    else if (d.istasyonSecimi) istasyonSeciminiKapat(); // istasyon seçimi: "Geri" düğmesi gibi
+    else if (d.gunSonu || d.asama === 'dolduruyor') return; // gün sonu ekranı ve kepçe elde: yerinde kalır
+    else if (d.insaat) {
+      if (d.seciliParsel) parselSec(null);
+      else {
+        insaattanCik();
+        ortala();
+      }
+    } else if (d.yerlestirme) yerlestirmeyiKapat();
+    else if (d.kamera === 'tezgah') kameraSec('dukkan'); // tezgah yakın planı → genel görünüm
+    else if (duraklatilabilir(d)) duraklat(); // oyun → mola menüsü (saat, müşteri, sabır durur; ilerleme korunur)
+  });
 
   // Parmak ekranın neresinde kalkarsa kalksın kepçe bırakılır.
   useEffect(() => {
@@ -804,6 +833,7 @@ export function Arayuz() {
         <AcilisEkrani ayarlar={() => setAyarlarAcik(true)} />
         <BulutSecimi />
         {ayarlarAcik && <AyarlarEkrani kapat={() => setAyarlarAcik(false)} egitimSonrasi={acilisiKapat} />}
+        {cikisSorusu && <CikisSorusu kapat={() => setCikisSorusu(false)} />}
       </div>
     );
 
@@ -990,6 +1020,27 @@ export function Arayuz() {
       {yetenekAcik && durum.hazirlik && <YetenekEkrani kapat={() => setYetenekAcik(false)} />}
       {stokAcik && (durum.hazirlik || durum.gunSonu) && <StokEkrani kapat={() => setStokAcik(false)} />}
       {arkaAcik && durum.hazirlik && <ArkaTezgahEkrani kapat={() => setArkaAcik(false)} />}
+    </div>
+  );
+}
+
+// Açılış ekranında geri tuşu (belge 0.30): oyun kendiliğinden kapanmaz, önce sorar. Evet: geri davranışı
+// tarayıcıya bırakılır (bir önceki sayfa; yoksa bir sonraki geri tuşu telefonun bildiği gibi). Geri tuşu = Hayır.
+function CikisSorusu({ kapat }: { kapat: () => void }) {
+  useGeriTusu(kapat);
+  return (
+    <div className="gun-sonu-zemin cikis-zemin" onClick={kapat}>
+      <div className="gun-sonu cikis-sorusu" role="dialog" aria-labelledby="cikis-baslik" onClick={(e) => e.stopPropagation()}>
+        <h2 id="cikis-baslik">{m('cikis.soru')}</h2>
+        <div className="gun-sonu-dugmeler">
+          <button className="dugme" data-cikis-evet onClick={() => { kapat(); oyunCikisi(); }}>
+            {m('cikis.evet')}
+          </button>
+          <button className="dugme dugme-yeni-gun" onClick={kapat}>
+            {m('cikis.hayir')}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

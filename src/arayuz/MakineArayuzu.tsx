@@ -60,6 +60,7 @@ import {
   type WaffleSusleme,
 } from '../oyun/makine';
 import { AD_EN_UZUN } from '../oyun/calisan';
+import { useGeriTusu } from './geriTusu';
 
 // Waffle (belge 0.5) ve içecek standı (0.6): tezgah yakın planındaki düğmeler, gösterge,
 // sipariş resmi; güne başlarken istasyon seçimi; yardımcı işe alma.
@@ -528,6 +529,7 @@ function IstasyonResmi({ ist }: { ist: Istasyon }) {
 
 // ---- Yardımcı işe alma (menü şeridinden) ----
 export function YardimciEkrani({ kapat }: { kapat: () => void }) {
+  useGeriTusu(kapat); // telefonun geri tuşu pencereyi kapatır (belge 0.30)
   const durum = useDurum();
   const [adlar, setAdlar] = useState<Record<number, string>>({});
   // Adaylar hazır adla gelir (görünüşüne uyan, dükkânda olmayan); kutudan değişir

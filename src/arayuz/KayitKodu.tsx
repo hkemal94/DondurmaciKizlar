@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { kayitKodunuYukle, kayitKoduUret } from '../oyun/kayitKodu';
 import { kayittanDevamEt, kayitVar } from '../oyun/durum';
 import { m } from '../metinler';
+import { useGeriTusu } from './geriTusu';
 
 // Kayıt kodu ekranı (belge 0.14): bu cihazdaki dükkânı başka cihaza taşı ya da
 // başka cihazdan gelen kodu yükle. Kod uzun: kopyalayıp kendine mesajla gönder.
 export function KayitKoduEkrani({ kapat }: { kapat: () => void }) {
+  useGeriTusu(kapat); // telefonun geri tuşu pencereyi kapatır (belge 0.30)
   const [kod, setKod] = useState<string | null>(null);
   const [gelen, setGelen] = useState('');
   const [soruyor, setSoruyor] = useState(false);

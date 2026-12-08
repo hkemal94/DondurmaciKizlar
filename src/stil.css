@@ -3924,3 +3924,20 @@ li.tamam .hedef-ad {
 .hareket-az .gun-sonu-zemin { animation-duration: 0.01s; }
 .hareket-az .dugme,
 .hareket-az .ayar-git > span:last-child { transition: none; }
+
+/* Telefonun geri tuşu: açılış ekranındaki "Çıkmak istiyor musun?" (8 Aralık 2026; belge 0.30) */
+.cikis-zemin {
+  z-index: 30;
+}
+.gun-sonu.cikis-sorusu {
+  width: min(320px, 100%);
+  padding: 14px 18px;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+}
+.cikis-sorusu h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--mor);
+}

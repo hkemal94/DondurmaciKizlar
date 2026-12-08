@@ -6,6 +6,7 @@ import { sesAyariniOku, sesAyariniYaz, type SesAyari } from '../ses/ses';
 import { titresimAyarla, useTitresim, titret } from '../ses/titresim';
 import { ANIMASYONLAR, GRAFIK_KALITELERI, YAZI_BOYLARI, ekranAyariniYaz, useEkranAyari } from './ekranAyari';
 import { denemeKoduDene, denemeModuAcik, denemeModuAyarla, surumDokunusu } from '../oyun/denemeAnahtari';
+import { useGeriTusu } from './geriTusu';
 import { DESTEK_EPOSTASI, HUKUKI_SAYFALAR, herkeseAcikAdres, hukukiSayfa, type HukukiSayfaId } from '../hukuki/hukuki';
 
 // Ayarlar (Kemal, 14 Ekim; çıkışa hazırlık 8 Aralık 2026, belge 0.29): gruplu, ferah ve kompakt.
@@ -18,6 +19,9 @@ export function AyarlarEkrani({ kapat, egitimSonrasi }: { kapat: () => void; egi
   // Gizli deneme anahtarı (Kemal, 5 Aralık 2026; src/oyun/denemeAnahtari.ts): Hakkında → Sürüm satırı
   const [deneme, setDeneme] = useState(denemeModuAcik);
   const hakkinda = sayfa === 'hakkinda';
+  // Telefonun geri tuşu (belge 0.30): Hakkında → Ayarlar → pencere kapanır (açık metin ve kod penceresi kendi işini taşır)
+  useGeriTusu(kapat);
+  useGeriTusu(() => setSayfa('ayarlar'), hakkinda);
   return (
     <div className="gun-sonu-zemin ayarlar-zemin">
       <div className={`gelistir ayarlar ${hakkinda ? 'hakkinda-sayfa' : ''}`} role="dialog" aria-labelledby="ayarlar-baslik">
@@ -241,6 +245,7 @@ function Hakkinda({ deneme, setDeneme, kodAc }: { deneme: boolean; setDeneme: (a
   const [acik, setAcik] = useState<HukukiSayfaId | null>(null);
   const [kisGoster, setKisGoster] = useState(kisiGosterAcik);
   const sag = useRef<HTMLDivElement>(null);
+  useGeriTusu(() => setAcik(null), acik !== null); // geri tuşu açık metni kapatır
   // Açılan metin sağ sütunun başına kayar (alttaki başlık açılınca metni görünsün)
   useEffect(() => {
     const kap = sag.current;
@@ -340,6 +345,7 @@ function Hakkinda({ deneme, setDeneme, kodAc }: { deneme: boolean; setDeneme: (a
 function DenemeKodu({ kapat, acildi }: { kapat: () => void; acildi: () => void }) {
   const [kod, setKod] = useState('');
   const [yanlis, setYanlis] = useState(false);
+  useGeriTusu(kapat); // geri tuşu kod penceresini kapatır
   const dene = () => {
     if (denemeKoduDene(kod)) acildi();
     else {

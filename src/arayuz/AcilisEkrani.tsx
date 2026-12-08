@@ -7,6 +7,7 @@ import type { MetinAnahtari } from '../metinler';
 import { m } from '../metinler';
 import { logoAdresi } from '../sahne/logo';
 import { Galeri } from './Galeri';
+import { useGeriTusu } from './geriTusu';
 import { tamEkraniDegistir, tamEkranVar, useTamEkran } from './tamEkran';
 import { bulutCikis, bulutHazir, googleIleBaglan, secimiUygula, useBulut } from '../oyun/bulut';
 
@@ -25,6 +26,8 @@ export function AcilisEkrani({ ayarlar }: { ayarlar: () => void }) {
   const [yenilikler, setYenilikler] = useState(false);
   const [kodAcik, setKodAcik] = useState(false);
   const tamEkran = useTamEkran();
+  // "Yeni oyun" sorusunda geri tuşu Vazgeç gibi (belge 0.30)
+  useGeriTusu(() => setSoruyor(false), soruyor);
   if (galeri) return <Galeri kapat={() => setGaleri(false)} />;
   if (yenilikler) return <YeniliklerEkrani kapat={() => setYenilikler(false)} />;
   if (kodAcik) return <KayitKoduEkrani kapat={() => setKodAcik(false)} />;
@@ -143,6 +146,7 @@ function OyuncuKarti({ kayit }: { kayit: boolean }) {
 }
 
 function YeniliklerEkrani({ kapat }: { kapat: () => void }) {
+  useGeriTusu(kapat); // telefonun geri tuşu pencereyi kapatır (belge 0.30)
   return (
     <div className="gun-sonu-zemin">
       <div className="gun-sonu yenilikler-ekrani" role="dialog" aria-labelledby="yenilik-baslik">

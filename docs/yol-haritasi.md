@@ -11,6 +11,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | Geri tuşu oyunu kapatmaz (Kemal 8 Aralık 2026; belge 0.30; aynı öneride ayrı commit): telefonun geri tuşu açık pencereyi ve alt menüyü kapatır, Ayarlar'da bir üst sayfaya döner, tezgahtan genel görünüme, oyundan mola menüsüne geçer (ilerleme korunur); ana ekranda "Çıkmak istiyor musun?" sorar. Gerçek telefonda denenmedi |
 | Son biten | Çıkışa hazırlık (8 Aralık 2026; belge 0.29; öneri `ajans/cikis-hazirligi`): Ayarlar gruplu ve kompakt (Ses · Titreşim · Görünüm · Oyun · Dil · Hakkında), yeni Hakkında sayfası (sürüm, Kems Company, destek, açılıp kapanan hukuki taslaklar ve lisanslar), titreşim (DENEME), yazı boyu, animasyonları azalt; herkese açık gizlilik, koşullar ve KVKK sayfaları (TASLAK · hukuki kontrol bekliyor). Tablo: 11 var / 8 yarım / 12 yok → 17 var / 11 yarım / 3 yok |
 | Son biten | Kış menüsünün ikonları (7 Aralık 2026; belge 0.27; öneri `ajans/kis-ikonlari`): koddan çizilmiş yer tutucular yerine Kemal'in Canva'da hazırlattığı 7 ikon (salep, adaçayı, kış waffle'ı, dondurmalı helva; çam balı, ceviz, tarçın). Geliştir → Yeni çeşitler → Kış menüsü kartlarında, içecek standı ve waffle süsleme düğmelerinde, sipariş balonlarında görünür. Bot tarayıcıda telefon boyunda (844 × 390, yatay) denendi; gerçek telefonda denenmedi. Ekran görüntüleri `docs/ekran/kis-ikonlari/` |
 | Son biten | Feribot haberinin yazıları (Kemal 7 Aralık 2026: "Hepsi farklı zamanlarda kullanılabilir"; belge 0.28; öneri `ajans/feribot-haberi`): kışın poyrazlı günde kayan yazıda yer tutucu yerine üç yazıdan biri: "Poyraz sert; bugün feribot kalkmadı.", "Poyrazdan seferler iptal; ada bugün kendi kendine.", "Feribot limanda bekliyor; poyraz dinmedi." (İngilizceleri de). Sırayla gelir: aynı gün aynı yazı, art arda iki feribot gününde aynısı çıkmaz. Ekranda yer tutucu yazı kalmadı. Bot tarayıcıda telefon boyunda (844 × 390, yatay) denendi; gerçek telefonda denenmedi. Ekran görüntüleri `docs/ekran/feribot-haberi/` |
@@ -57,6 +58,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
+- 8 Aralık 2026 (öneri; `ajans/cikis-hazirligi`, ayrı commit; belge 0.30): geri tuşu oyunu kapatmaz (pencere kapanır, tezgah → genel görünüm, oyun → mola menüsü, ana ekranda çıkış sorusu)
 - 8 Aralık 2026 (öneri; `ajans/cikis-hazirligi`; belge 0.29): Ayarlar gruplu (Ses, Titreşim, Görünüm, Oyun, Dil), Hakkında alt sayfası, hukuki taslaklar oyunda ve `public/gizlilik.html`, `kosullar.html`, `kvkk.html`; titreşim, yazı boyu, animasyonları azalt. Kemal'den: veri sorumlusu, destek e-postası, emeği geçenler, hukuki kontrol. `docs/cikis-hazirlik.json`: 17 var / 11 yarım / 3 yok
 - 8 Aralık 2026 (öneri; `ajans/cikis-tablosu`): Çıkışa hazırlık denetimi: `docs/cikis-hazirlik.json` (11 var / 8 yarım / 12 yok); KKM'de Çıkışa hazırlık sekmesinde görünür. Oyun kodu değişmedi.
 - 7 Aralık 2026 (öneri; `ajans/kis-ikonlari`; belge 0.27): kış menüsünün 7 Canva ikonu yer tutucuların yerine girdi (Geliştir kartları, içecek ve süsleme düğmeleri, sipariş balonları)

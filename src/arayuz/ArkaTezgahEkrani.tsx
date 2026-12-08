@@ -3,6 +3,7 @@ import { urunAl, urunAlinabilir, useDurum, yuvayaKoy } from '../oyun/durum';
 import { TEZGAH_URUNLERI, yuvaSayisi } from '../oyun/tezgahUrunleri';
 import { m, type MetinAnahtari } from '../metinler';
 import { logoAdresi } from '../sahne/logo';
+import { useGeriTusu } from './geriTusu';
 
 // Arka tezgah (belge 0.14; Kemal, 15 Ekim gece: "tezgahın içindeki ürünler de
 // değiştirilebilir olmalı"): üstte yuvalar, altta ürünler. Yuvaya dokun, sonra
@@ -13,6 +14,7 @@ function urunResmi(id: string) {
 }
 
 export function ArkaTezgahEkrani({ kapat }: { kapat: () => void }) {
+  useGeriTusu(kapat); // telefonun geri tuşu pencereyi kapatır (belge 0.30)
   const durum = useDurum();
   const n = yuvaSayisi(durum.tezgah.boy);
   const [secili, setSecili] = useState(0);
