@@ -1,6 +1,6 @@
 # Dondurmacı Kızlar · Yol haritası
 
-Son güncelleme: **7 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
+Son güncelleme: **8 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
 Oyun → Dondurmacı Kızlar → **Yol haritası** sekmesi onu buradan canlı okur.
 Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12);
 bu sayfa yalnız nerede olduğumuzu ve sırayı gösterir. Sıralamayı Claude
@@ -56,6 +56,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
+- 8 Aralık 2026 (öneri; `ajans/cikis-tablosu`): Çıkışa hazırlık denetimi: `docs/cikis-hazirlik.json` (11 var / 8 yarım / 12 yok); KKM'de Çıkışa hazırlık sekmesinde görünür. Oyun kodu değişmedi.
 - 7 Aralık 2026 (öneri; `ajans/kis-ikonlari`; belge 0.27): kış menüsünün 7 Canva ikonu yer tutucuların yerine girdi (Geliştir kartları, içecek ve süsleme düğmeleri, sipariş balonları)
 - 7 Aralık 2026 (öneri; `ajans/feribot-haberi`; belge 0.28): feribot haberine Kemal'in üç yazısı girdi, sırayla çıkar (aynı gün aynı, art arda iki feribot gününde farklı); ekranda yer tutucu kalmadı. Ekran görüntüleri `docs/ekran/feribot-haberi/`
 - 6 Aralık 2026 (öneri; `ajans/kis-2-menu`; belge 0.27): kış, ikinci parça: salep, adaçayı, kış waffle'ı (kış süsleri), dondurmalı helva yalnız kışın menüde, seviye + parayla açılır; kışın dondurma daha az, sıcak içecek daha sık; kış hedefleri "sıcak içecek" ve "kış waffle'ı". Adlar aday, sayılar DENEME, görseller yer tutucu. Ekran görüntüleri `docs/ekran/kis-2/`

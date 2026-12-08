@@ -1,0 +1,248 @@
+{
+ "oyun": "Dondurmacı Kızlar",
+ "denetim": "2026-12-08",
+ "gruplar": [
+  {
+   "id": "menuler",
+   "ad": "Menüler",
+   "maddeler": [
+    {
+     "id": "anaEkran",
+     "ad": "Ana ekran",
+     "durum": "var",
+     "not": "AcilisEkrani.tsx: Devam et, Yeni oyun, Deneme dükkânı, Ayarlar, Galeri, Yenilikler (tr.json acilis.*)"
+    },
+    {
+     "id": "ayarlar",
+     "ad": "Ayarlar",
+     "durum": "var",
+     "not": "AyarlarEkrani.tsx: müzik ve ses çubukları, ekran (küvet etiketi, balon adları, otomatik kamera, grafik), eğitimi yeniden göster, dil, baştan başla, sürüm"
+    },
+    {
+     "id": "duraklat",
+     "ad": "Duraklat",
+     "durum": "var",
+     "not": "Duraklat.tsx: Devam et, Dükkânı gez, Galeri, Ayarlar, Tam ekran, Çıkış; saat, müşteri ve sabır durur"
+    },
+    {
+     "id": "nasilOynanir",
+     "ad": "Nasıl oynanır",
+     "durum": "yarim",
+     "not": "Ayrı Nasıl oynanır ekranı yok; EgitimEli.tsx ile eğitim eli + \"İpucunu geç\"; Ayarlar'dan \"Eğitimi yeniden göster\""
+    },
+    {
+     "id": "hakkinda",
+     "ad": "Hakkında / künye",
+     "durum": "yarim",
+     "not": "Künye/Hakkında ekranı yok; yalnız Ayarlar'da Sürüm satırı (\"Deneme sürümü\", ayarlar.surumDeger)"
+    }
+   ]
+  },
+  {
+   "id": "sesler",
+   "ad": "Sesler",
+   "maddeler": [
+    {
+     "id": "muzik",
+     "ad": "Müzik",
+     "durum": "yarim",
+     "not": "ses.ts muzikBaslat ile kodla üretilen müzik var; \"Müzik geçici; senin müziğin gelince yerini alacak\" (tr.json ses.not) — Kemal'in müziği yok"
+    },
+    {
+     "id": "dokunmaSesi",
+     "ad": "Dokunma / kart sesi",
+     "durum": "var",
+     "not": "SesOlaylari.tsx: her düğmeye tıklayınca sesler.tik(); kepçe, top, süsleme, zil sesleri; hepsi kodla (WebAudio), dosya yok"
+    },
+    {
+     "id": "kazanmaSesi",
+     "ad": "Kazanma / ödül sesi",
+     "durum": "var",
+     "not": "sesler.mukemmel / iyi / jeton / yanlis (SesOlaylari.tsx); gün sonu için ayrı bir kutlama sesi doğrulanmadı"
+    },
+    {
+     "id": "ayarMuzikEfektAyri",
+     "ad": "Müzik ve efekt ayrı aç-kapa",
+     "durum": "var",
+     "not": "Ayarlar → Müzik ve Sesler (efekt) ayrı çubuklar; ses.ts SesAyari {muzik, efekt}"
+    },
+    {
+     "id": "sesSeviyesi",
+     "ad": "Ses seviyesi",
+     "durum": "var",
+     "not": "0-100 aralık çubukları, kayıt dondurmaci-kizlar-ses; sıfıra çekince kapanır; sekme gizlenince ses durur"
+    }
+   ]
+  },
+  {
+   "id": "titresim",
+   "ad": "Titreşim",
+   "maddeler": [
+    {
+     "id": "dokunma",
+     "ad": "Dokunma titreşimi",
+     "durum": "yok",
+     "not": "Kodda navigator.vibrate yok"
+    },
+    {
+     "id": "eslesme",
+     "ad": "Eşleşme titreşimi",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "kazanma",
+     "ad": "Kazanma titreşimi",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "ayardanKapatma",
+     "ad": "Ayardan kapatma",
+     "durum": "yok",
+     "not": "Titreşim özelliği ve ayarı yok"
+    }
+   ]
+  },
+  {
+   "id": "erisilebilirlik",
+   "ad": "Erişilebilirlik",
+   "maddeler": [
+    {
+     "id": "yaziBoyu",
+     "ad": "Yazı boyu",
+     "durum": "yok",
+     "not": "Yazı boyu seçeneği yok (3B oyun, sabit arayüz)"
+    },
+    {
+     "id": "renkKorlugu",
+     "ad": "Renk körlüğüne uygun",
+     "durum": "yarim",
+     "not": "Ayarlar → \"Küvetlerde çeşit adı\" ve \"Balon adları\" metin etiketi veriyor (ekran.kuvetEtiketi, ekran.balonAdlari) ama renk körlüğü modu yok, varsayılanı doğrulanmadı"
+    },
+    {
+     "id": "animasyonAzalt",
+     "ad": "Animasyonları azalt",
+     "durum": "yarim",
+     "not": "stil.css'te 6 yerde prefers-reduced-motion var (arayüz geçişleri); 3B sahne hareketleri (müşteri, hava, kamera) etkilenmiyor; uygulama içi anahtar yok"
+    }
+   ]
+  },
+  {
+   "id": "kayit",
+   "ad": "Kayıt",
+   "maddeler": [
+    {
+     "id": "yerel",
+     "ad": "Yerel kayıt",
+     "durum": "var",
+     "not": "localStorage dondurmaci-kizlar-kayit-1 (ve deneme-1 yuvası); galeri fotoğrafları IndexedDB dondurmaci-kizlar-galeri; kayıt kodu (KayitKodu.tsx) ile cihazlar arası taşıma"
+    },
+    {
+     "id": "bulut",
+     "ad": "Bulut kayıt",
+     "durum": "yarim",
+     "not": "Kod hazır: oyun/bulut.ts Google ile bağlan + Firestore, firestore.rules yazılı; ama src/bulutAyari.json boş (apiKey, projectId yok) → bulutHazir=false, ekranda hiç görünmez; Firebase kurulumu Kemal'de bekliyor (yol haritası E)"
+    }
+   ]
+  },
+  {
+   "id": "dil",
+   "ad": "Dil",
+   "maddeler": [
+    {
+     "id": "tr",
+     "ad": "Türkçe",
+     "durum": "var",
+     "not": "src/metinler/tr.json"
+    },
+    {
+     "id": "en",
+     "ad": "İngilizce",
+     "durum": "var",
+     "not": "src/metinler/en.json; index.ts en: Record<MetinAnahtari,string> ile eksik anahtarda derleme hatası (yalnız eksik yönü). Not: ayarlar.surumDeger İngilizcede \"Test build\""
+    }
+   ]
+  },
+  {
+   "id": "hukuki",
+   "ad": "Hukuki",
+   "maddeler": [
+    {
+     "id": "gizlilikPolitikasi",
+     "ad": "Gizlilik politikası",
+     "durum": "yok",
+     "not": "Gizlilik metni yok; bulut kayıt açılırsa Google girişi ve Firestore için zorunlu olur"
+    },
+    {
+     "id": "kvkk",
+     "ad": "KVKK aydınlatma metni",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "kullanimKosullari",
+     "ad": "Kullanım koşulları",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "lisanslarEmegiGecenler",
+     "ad": "Lisanslar ve emeği geçenler",
+     "durum": "yarim",
+     "not": "docs/lisanslar.md çok ayrıntılı (Kenney, Quaternius, KayKit, Tiny Treats CC0; Poppins OFL, public/yazitipi/OFL.txt; Canva yapay zekâ görselleri) ama oyunun içinde lisans/emeği geçenler ekranı yok. Not: bazı paket sayfa doğrulamaları 30 Kasım'da yapılmış"
+    }
+   ]
+  },
+  {
+   "id": "magaza",
+   "ad": "Mağaza hazırlığı",
+   "maddeler": [
+    {
+     "id": "veriGuvenligiFormu",
+     "ad": "Veri güvenliği formu / gizlilik etiketleri",
+     "durum": "yok",
+     "not": "Yok; bulut kayıt ve Google girişi açılırsa Firebase veri beyanı gerekir"
+    },
+    {
+     "id": "yasDerecelendirme",
+     "ad": "Yaş derecelendirmesi",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "magazaGorselleri",
+     "ad": "Mağaza görselleri",
+     "durum": "yarim",
+     "not": "docs/ekran-goruntuleri (telefon-*, masaustu-*) ve docs/ekran/* çok var; mağaza öne çıkan görseli ve mağaza boyutlu set yok"
+    },
+    {
+     "id": "aciklama",
+     "ad": "Mağaza açıklaması",
+     "durum": "yok",
+     "not": "Yok (manifest.webmanifest'te açıklama alanı yok)"
+    },
+    {
+     "id": "ikon",
+     "ad": "İkon",
+     "durum": "var",
+     "not": "public/ikon/ (1024, 512, 192, apple-touch, 32, 16, favicon.ico); Kemal onaylı 30 Kasım"
+    },
+    {
+     "id": "destekEposta",
+     "ad": "Destek e-postası",
+     "durum": "yok",
+     "not": "Yok"
+    }
+   ]
+  }
+ ],
+ "veriler": [
+  "localStorage (cihazda): dondurmaci-kizlar-kayit-1 (dükkân kaydı: gün, para, eşyalar, çalışan adı/görünüşü, takma ad, oyuncu ID'si), dondurmaci-kizlar-deneme-1 (deneme dükkânı), dondurmaci-kizlar-ses (müzik/efekt düzeyi), -dil, -ekran (küvet etiketi, balon adları, kamera, grafik), -toplam, -pul, -pul-acilislari, -pul-duyurusu, -kisi-goster, -deneme-modu. Kanıt: src/oyun/durum.ts, ses/ses.ts, metinler/index.ts, arayuz/ekranAyari.ts, pul/*.ts",
+  "IndexedDB dondurmaci-kizlar-galeri / fotolar: oyunda çekilen dükkân fotoğrafları (3B sahneden, oyuncunun yüzü değil); cihazda kalır (oyun/galeri.ts)",
+  "Firebase (Authentication + Firestore): kod var (oyun/bulut.ts, firestore.rules; paket firebase ^12) ama src/bulutAyari.json boş olduğu için pasif ve yalnız dinamik yüklenir; etkinleşirse Google girişi yapılır, buluta dükkân kaydı (içinde takma ad + oyuncu ID'si) gider, Google adı/e-posta yazılmaz diye tasarlanmış (kod yorumu); uid ve e-posta yalnız bellekte tutuluyor",
+  "Ağ: galeri.ts içindeki fetch yerel bir resim adresini blob'a çeviriyor; başka dış istek yok; yazı tipi public/yazitipi'nden yerel (woff2); analitik ve reklam SDK'sı yok",
+  "Cihaz: Web Audio (ses kodla üretilir, dosya yok), navigator.clipboard / navigator.share (kayıt kodu paylaşma, kullanıcı eylemiyle), matchMedia (dikey/yatay), Fullscreen API; kamera/mikrofon/konum yok",
+  "Dolaylı: GitHub Pages barındırması IP/tarayıcı bilgisini sunucu günlüğüne düşürür"
+ ]
+}
