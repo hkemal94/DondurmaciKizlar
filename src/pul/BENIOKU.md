@@ -10,7 +10,7 @@ uygulaması. Ortak standart: Kems Ajans deposunda `docs/pul-koleksiyonu.md`. Kar
 - `acilis.ts`: pulun açılışı (1 Aralık 2026). Yeni kazanılan pul Galeri → Pullar'da ilk görünüşünde bir kez açılır;
   gösterilenler bu cihazda (`dondurmaci-kizlar-pul-acilislari`). Kart oyunundakinin kopyası, yalnız kaydın adı farklı.
 - `KoleksiyonSayfasi.tsx`: koleksiyon sayfası. Yazıları oyun verir (`yazilar`, `src/arayuz/PulEkrani.tsx`).
-- `pullar.ts`: görsel kaydı (boş; onaylı pul yok) ve koleksiyonun ilk ayı (`PUL_BASLANGIC`, 2027-01).
+- `pullar.ts`: görsel kaydı (8 Aralık 2026: onaylı dört pul, 2027-10, 11, 12 ve 2027-Q4; `public/pullar/`) ve koleksiyonun ilk ayı (`PUL_BASLANGIC`, 2027-01).
   Onaylı pul gelince tek satır: `'2027-01': 'pullar/2027-01.webp'` (görsel `public/pullar/`).
 - `kazanma.ts`: pul toplam kazanımla gelir (Kemal, 1 Aralık 2026), takvime bakmaz. Eşikler sırayla döner:
   toplam müşteri → MÜKEMMEL top → 5 yıldızlı yorum → tutulan günlük hedef; her geçilen eşik sıradaki pulu

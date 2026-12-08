@@ -11,6 +11,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | Onaylı pullar (Kemal 7 ve 8 Aralık 2026; belge 0.19; öneri `ajans/onayli-pullar`): Galeri → Pullar'da 2027 Ekim, Kasım, Aralık ve 4. çeyreğin büyük pulu kazanılınca kendi resmiyle görünür (Kemal'in Pul Onay Panosu'nda onayladığı dört pul; yazısız). Pullar Ocak 2027 ile başlar; bu dört pul önce 2026 diye çizilmişti, yalnız yılı değişti. Oyuncunun kaydı zaten 2027'den başladığı için kayıtta taşınan bir şey yok. Pul açılışı, eşikler, ödül değişmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) denendi; gerçek telefonda denenmedi. Ekran görüntüleri `docs/ekran/onayli-pullar/` |
 | Son biten | Geri tuşu oyunu kapatmaz (Kemal 8 Aralık 2026; belge 0.30; aynı öneride ayrı commit): telefonun geri tuşu açık pencereyi ve alt menüyü kapatır, Ayarlar'da bir üst sayfaya döner, tezgahtan genel görünüme, oyundan mola menüsüne geçer (ilerleme korunur); ana ekranda "Çıkmak istiyor musun?" sorar. Gerçek telefonda denenmedi |
 | Son biten | Çıkışa hazırlık (8 Aralık 2026; belge 0.29; öneri `ajans/cikis-hazirligi`): Ayarlar gruplu ve kompakt (Ses · Titreşim · Görünüm · Oyun · Dil · Hakkında), yeni Hakkında sayfası (sürüm, Kems Company, destek, açılıp kapanan hukuki taslaklar ve lisanslar), titreşim (DENEME), yazı boyu, animasyonları azalt; herkese açık gizlilik, koşullar ve KVKK sayfaları (TASLAK · hukuki kontrol bekliyor). Tablo: 11 var / 8 yarım / 12 yok → 17 var / 11 yarım / 3 yok |
 | Son biten | Kış menüsünün ikonları (7 Aralık 2026; belge 0.27; öneri `ajans/kis-ikonlari`): koddan çizilmiş yer tutucular yerine Kemal'in Canva'da hazırlattığı 7 ikon (salep, adaçayı, kış waffle'ı, dondurmalı helva; çam balı, ceviz, tarçın). Geliştir → Yeni çeşitler → Kış menüsü kartlarında, içecek standı ve waffle süsleme düğmelerinde, sipariş balonlarında görünür. Bot tarayıcıda telefon boyunda (844 × 390, yatay) denendi; gerçek telefonda denenmedi. Ekran görüntüleri `docs/ekran/kis-ikonlari/` |
@@ -58,6 +59,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
+- 8 Aralık 2026 (öneri; `ajans/onayli-pullar`; belge 0.19): Kemal'in onayladığı dört pul (2027-10, 11, 12, 2027-Q4) oyunda resmiyle; pul yılı Ocak 2027'den (7 Aralık ötelemesi). Ekran görüntüleri `docs/ekran/onayli-pullar/`
 - 8 Aralık 2026 (öneri; `ajans/cikis-hazirligi`, ayrı commit; belge 0.30): geri tuşu oyunu kapatmaz (pencere kapanır, tezgah → genel görünüm, oyun → mola menüsü, ana ekranda çıkış sorusu)
 - 8 Aralık 2026 (öneri; `ajans/cikis-hazirligi`; belge 0.29): Ayarlar gruplu (Ses, Titreşim, Görünüm, Oyun, Dil), Hakkında alt sayfası, hukuki taslaklar oyunda ve `public/gizlilik.html`, `kosullar.html`, `kvkk.html`; titreşim, yazı boyu, animasyonları azalt. Kemal'den: veri sorumlusu, destek e-postası, emeği geçenler, hukuki kontrol. `docs/cikis-hazirlik.json`: 17 var / 11 yarım / 3 yok
 - 8 Aralık 2026 (öneri; `ajans/cikis-tablosu`): Çıkışa hazırlık denetimi: `docs/cikis-hazirlik.json` (11 var / 8 yarım / 12 yok); KKM'de Çıkışa hazırlık sekmesinde görünür. Oyun kodu değişmedi.
