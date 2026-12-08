@@ -5,6 +5,7 @@ import { m, type MetinAnahtari } from '../metinler';
 import { logoAdresi } from '../sahne/logo';
 import { odak } from '../sahne/kameraKarisimi';
 import { calisanEtiketi } from '../sahne/Calisan';
+import { useGeriTusu } from './geriTusu';
 
 // Çalışanı kişiselleştirme (Kemal, 13 Ekim): sağda panel, kamera çalışana
 // yaklaşır, seçimler anında görünür. Desenli önlükler ve aksesuarlar parayla.
@@ -18,6 +19,7 @@ function Para({ miktar }: { miktar: number }) {
 }
 
 export function CalisanEkrani({ kapat }: { kapat: () => void }) {
+  useGeriTusu(kapat); // telefonun geri tuşu pencereyi kapatır (belge 0.30)
   const durum = useDurum();
   const c = durum.calisan;
 

@@ -3,6 +3,7 @@ import { kayitYuvasi } from '../oyun/durum';
 import { fotolar, fotoSil, galeriDegisince, type Foto, type FotoTuru } from '../oyun/galeri';
 import { m, yerel } from '../metinler';
 import { PulEkrani } from './PulEkrani';
+import { useGeriTusu } from './geriTusu';
 
 // Galeri (belge 0.12, 5. adım): "Fotoğraflarım" dükkânı gezerken
 // çekilenler, "Albüm" ayda bir kendiliğinden çekilen dükkân fotoğrafları.
@@ -13,6 +14,12 @@ export function Galeri({ kapat, ilkSekme = 'gezme' }: { kapat: () => void; ilkSe
   const [liste, setListe] = useState<Foto[] | null>(null);
   const [secili, setSecili] = useState<Foto | null>(null);
   const [siliyor, setSiliyor] = useState(false);
+  // Telefonun geri tuşu (belge 0.30): büyütülmüş fotoğraf küçülür, yoksa galeri kapanır
+  useGeriTusu(kapat);
+  useGeriTusu(() => {
+    setSecili(null);
+    setSiliyor(false);
+  }, !!secili);
 
   useEffect(() => {
     const yukle = () => void fotolar(kayitYuvasi()).then(setListe);

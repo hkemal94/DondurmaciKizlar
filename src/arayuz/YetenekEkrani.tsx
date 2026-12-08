@@ -4,6 +4,7 @@ import { EN_COK_BASAMAK, YETENEKLER, basamakBedeli, yetenekEtkisi, type Yetenek 
 import { AYAR } from '../oyun/ayarlar';
 import { m, type MetinAnahtari } from '../metinler';
 import { logoAdresi } from '../sahne/logo';
+import { useGeriTusu } from './geriTusu';
 
 // Çalışanın yetenek ağacı (belge 0.12, 8b; Kemal'in taslağındaki "tarif
 // ağacı" gibi): her satır bir yetenek, üç basamak sırayla alınır. Puan
@@ -16,6 +17,7 @@ function etkiYazisi(y: Yetenek, basamak: number) {
 }
 
 export function YetenekEkrani({ kapat }: { kapat: () => void }) {
+  useGeriTusu(kapat); // telefonun geri tuşu pencereyi kapatır (belge 0.30)
   const durum = useDurum();
   const puan = yetenekPuani(durum);
   const cal = seviyeBilgisi('calisan', durum.exp.calisan);

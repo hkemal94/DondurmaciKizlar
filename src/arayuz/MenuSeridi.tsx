@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { stokAzMi, useDurum, yetenekPuani } from '../oyun/durum';
+import { useGeriTusu } from './geriTusu';
 
 // Gün başı menüsü (Kemal, 14 Ekim: "menü sistemi yok, her şey ortada").
 // 15 Ekim (belge 0.12): işe göre dört grup — Dükkân (inşaat, yerleştir,
@@ -121,6 +122,7 @@ function Simge({ is }: { is: MenuIsi }) {
 
 export function MenuSeridi({ sec }: { sec: (is: MenuIsi) => void }) {
   const [acik, setAcik] = useState<Grup | null>(null);
+  useGeriTusu(() => setAcik(null), acik !== null); // geri tuşu açık alt menüyü kapatır (belge 0.30)
   // Harcanmamış yetenek puanı varsa Ekip ve Yetenekler'de küçük nokta (8b)
   const durum = useDurum();
   const puanVar = yetenekPuani(durum) > 0;

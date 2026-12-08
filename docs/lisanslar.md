@@ -67,3 +67,20 @@ Dekorasyon eşyaları (`public/gorseller/esyalar/`, 26 dosya; `seyyarAraba` yuka
 | `tabloDondurma`, `tabloDeniz` | Kodla kurulan çerçeve; içindeki resim yukarıdaki "Tablo resimleri" (Kems Ajans, Canva yapay zekâ üretimi, Kemal onaylı) | Çerçeve dış kaynak yok; resim Canva | Kemal onaylı (14 Kasım 2026) | 16 Kasım 2026'da yeni resimle yeniden çekildi (`902d3aa`, PR #73) |
 
 Kaynağı bulunamayan dosya yok (54 dosyanın 54'ü). Not: resimli mağaza ilk kez PR #9 (14 Ekim 2026) ile geldi; dosya geçmişi git'te 15 Ekim'den (PR #42, #43) öncesine izlenemiyor, bu yüzden "İlk ekleniş" o tarihi gösterir.
+
+## Oyun içi liste ve yazılım (8 Aralık 2026; belge 0.29)
+
+Ayarlar → Hakkında → Lisanslar ve emeği geçenler bu dosyanın kısa hâlini gösterir (`src/hukuki/hukuki.json`, `lisanslar`).
+Yeni paket buraya eklenince oradaki liste de güncellenir. Oyunla gelen yazılım kütüphaneleri:
+
+| Kütüphane | Lisans |
+|---|---|
+| React, React DOM 19 | MIT |
+| three.js 0.186 | MIT |
+| React Three Fiber 9 | MIT |
+| Firebase JavaScript SDK 12 | Apache 2.0 (oyunla gelir; bulut kayıt kapalı, çalışmaz) |
+| Vite 8 (derleme) | MIT |
+| TypeScript (derleme) | Apache 2.0 |
+
+Ses dosyası yok: müzik ve sesler kodla üretilir (`src/ses/ses.ts`). Titreşim (`src/ses/titresim.ts`) dış kaynak kullanmaz.
+Herkese açık hukuki sayfalar (`public/gizlilik.html`, `kosullar.html`, `kvkk.html`) oyunla gelen Poppins dosyalarını kullanır; dış istek yok.
