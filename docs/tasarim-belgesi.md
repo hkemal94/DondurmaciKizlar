@@ -938,6 +938,15 @@ açık sayfalardaki (`public/gizlilik.html`, `kosullar.html`, `kvkk.html`) gizli
 bu adresi gösterir; sayfalar `src/hukuki/hukuki.json`'dan yeniden üretildi. Kişisel adres oyunda ve belgelerde kalmadı.
 Veri sorumlusu ve emeği geçenler yine `[Kemal: …]`. Oynanış değişmedi.
 
+### 0.32 Tek tip "Düzada" yazımı ve marka imzası (Kemal, 10 Aralık 2026; öneri `ajans/duzada-yazim`)
+
+Her yerde aynı yazım **Düzada** (ü, D büyük), İngilizce alanlarda da (tescil yerine önceki kullanım kanıtı). İmza satırı
+Kemal'in metni, harfiyen: TR "Düzada, bir Kems Company markasıdır." / EN "Düzada is a Kems Company brand." **İmza yalnız
+Düzada adının geçtiği ekrana ya da metne konur** (Kemal'in aynı günkü düzeltmesi); geçmiyorsa eklenmez. 10 Aralık taraması:
+depoda farklı yazım yok. Ayarlar → Hakkında ve hukuki metinler (gizlilik, koşullar, KVKK, lisanslar) Düzada'yı anmıyor;
+imza konmadı. Mağaza açıklaması henüz yok; yazılınca Düzada geçerse imza sonuna eklenir. Açılış ekranındaki
+"Düzada, TR / yıl" etiketi bu işin kapsamında değil, dokunulmadı. Oynanış değişmedi.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet
