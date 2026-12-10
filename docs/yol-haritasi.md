@@ -1,6 +1,6 @@
 # Dondurmacı Kızlar · Yol haritası
 
-Son güncelleme: **8 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
+Son güncelleme: **10 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
 Oyun → Dondurmacı Kızlar → **Yol haritası** sekmesi onu buradan canlı okur.
 Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12);
 bu sayfa yalnız nerede olduğumuzu ve sırayı gösterir. Sıralamayı Claude
@@ -60,7 +60,8 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
-- 8 Aralık 2026 (öneri; `ajans/destek-eposta`; belge 0.29): destek e-postası yazıldı (Kemal, soru turu: "Şimdilik benim şahsi mailimi kullan"). Ayarlar → Hakkında → Destek satırında Kemal'in kişisel adresi; dokununca telefonun e-posta uygulaması açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda) aynı adres. Veri sorumlusu ve emeği geçenler yine `[Kemal: …]`. Oynanış değişmedi. Ekran görüntüsü `docs/ekran-goruntuleri/destek-eposta-hakkinda-844x390.png`
+- 10 Aralık 2026 (öneri; `ajans/destek-eposta-kurumsal`; belge 0.31): destek e-postası **contact@kems.company** (Kemal: Kems Company'nin kurumsal postası açıldı). Ayarlar → Hakkında → Destek satırında ve gizlilik, kullanım koşulları, KVKK metinlerinde (oyunda ve herkese açık sayfalarda) yeni adres; Kemal'in kişisel adresi kalmadı. Oynanış değişmedi. Ekran görüntüsü `docs/ekran-goruntuleri/destek-eposta-kurumsal-hakkinda-844x390.png`
+- 8 Aralık 2026 (öneri; `ajans/destek-eposta`; belge 0.29): destek e-postası yazıldı (Kemal, soru turu; 10 Aralık'ta contact@kems.company oldu). Ayarlar → Hakkında → Destek satırında adres; dokununca telefonun e-posta uygulaması açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda) aynı adres. Veri sorumlusu ve emeği geçenler yine `[Kemal: …]`. Oynanış değişmedi. Ekran görüntüsü `docs/ekran-goruntuleri/destek-eposta-hakkinda-844x390.png`
 - 8 Aralık 2026 (öneri; `ajans/onayli-pullar`; belge 0.19): Kemal'in onayladığı dört pul (2027-10, 11, 12, 2027-Q4) oyunda resmiyle; pul yılı Ocak 2027'den (7 Aralık ötelemesi). Ekran görüntüleri `docs/ekran/onayli-pullar/`
 - 8 Aralık 2026 (öneri; `ajans/cikis-hazirligi`, ayrı commit; belge 0.30): geri tuşu oyunu kapatmaz (pencere kapanır, tezgah → genel görünüm, oyun → mola menüsü, ana ekranda çıkış sorusu)
 - 8 Aralık 2026 (öneri; `ajans/cikis-hazirligi`; belge 0.29): Ayarlar gruplu (Ses, Titreşim, Görünüm, Oyun, Dil), Hakkında alt sayfası, hukuki taslaklar oyunda ve `public/gizlilik.html`, `kosullar.html`, `kvkk.html`; titreşim, yazı boyu, animasyonları azalt. Kemal'den: veri sorumlusu, destek e-postası, emeği geçenler, hukuki kontrol. `docs/cikis-hazirlik.json`: 17 var / 11 yarım / 3 yok

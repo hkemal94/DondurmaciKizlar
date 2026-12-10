@@ -3830,7 +3830,13 @@ li.tamam .hedef-ad {
   border-top: 1px solid rgba(78, 36, 112, 0.12);
   padding-top: 5px;
 }
+/* Adres sığmazsa ortadan bölünmez, "Destek"in altına tek satır iner (10 Aralık 2026) */
+.destek-satir {
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
 .destek-satir a {
+  margin-left: auto;
   text-align: right;
   overflow-wrap: anywhere;
   font-weight: 600;
