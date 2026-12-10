@@ -896,7 +896,7 @@ bu oyuna (yatay ekran, 3B) uyarlanmışı. Oynanış, müşteri akışı, ekonom
 |---|---|
 | Ayarlar | Gruplu, ferah ve kompakt; yatay ekranda üç sütun, her grup beyaz bir kart: **Ses** (Müzik, Sesler çubukları aynen; sıfırda kapanır) · **Titreşim** (Açık / Kapalı, küçük yazıyla iPhone notu) · **Görünüm** (Yazı boyu, Animasyonları azalt, Grafik) · **Oyun** (küvet etiketi, balon adları, otomatik kamera, Eğitimi yeniden göster, Baştan başla) · **Dil** · **Hakkında ›**. Tamam üst satıra çıktı, alttaki şerit kalktı |
 | Hakkında | Tek alt sayfa (Geri ile Ayarlar'a döner). Solda oyunun görünen adı ve logosu, Kems Company, **Sürüm** (gizli deneme anahtarının 7 dokunuşu buraya taşındı, 0.24), Destek; sağda aynı sayfada açılıp kapanan Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler |
-| Hukuki metinler | **TASLAK · hukuki kontrol bekliyor.** Tek kaynak `src/hukuki/hukuki.json` (TR + EN); oyun içi metin ve herkese açık `public/gizlilik.html`, `kosullar.html`, `kvkk.html` oradan üretilir (`araclar/hukuki-sayfalari.mjs`; derleme sayfalar eskiyse durur). İçerik yalnız bugünkü gerçeğe göre: kayıt, fotoğraflar ve ayarlar yalnız cihazda; kayıt kodu oyuncunun elinde; analitik, reklam, gerçek ödeme, dış istek yok; GitHub Pages sunucu günlüğü notu. **Şu an bulut kaydı kullanılmıyor**: Firebase kodu var ama ayarı boş, çalışmaz (paket E); açılırsa metin önceden güncellenir. `[Kemal: veri sorumlusu]`, `[Kemal: emeği geçenler]` yer tutucu; destek e-postası Kemal'in kişisel adresi (8 Aralık 2026 soru turu; Hakkında'da dokununca e-posta açılır) |
+| Hukuki metinler | **TASLAK · hukuki kontrol bekliyor.** Tek kaynak `src/hukuki/hukuki.json` (TR + EN); oyun içi metin ve herkese açık `public/gizlilik.html`, `kosullar.html`, `kvkk.html` oradan üretilir (`araclar/hukuki-sayfalari.mjs`; derleme sayfalar eskiyse durur). İçerik yalnız bugünkü gerçeğe göre: kayıt, fotoğraflar ve ayarlar yalnız cihazda; kayıt kodu oyuncunun elinde; analitik, reklam, gerçek ödeme, dış istek yok; GitHub Pages sunucu günlüğü notu. **Şu an bulut kaydı kullanılmıyor**: Firebase kodu var ama ayarı boş, çalışmaz (paket E); açılırsa metin önceden güncellenir. `[Kemal: veri sorumlusu]`, `[Kemal: emeği geçenler]` yer tutucu; destek e-postası contact@kems.company, Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal; 0.31; Hakkında'da dokununca e-posta açılır) |
 | Titreşim | Kepçeyle top konunca 12 ms, MÜKEMMEL topta [18, 40, 18], ödemede (jeton) 25 ms (DENEME; `src/ses/titresim.ts`). Kapalıyken hiç titremez; telefon desteklemiyorsa (web'de iPhone) hiçbir şey olmaz |
 | Yazı boyu | Normal / Büyük: menü, pencere ve bilgi yazıları büyür; 3B sahne, sipariş balonu ve tezgah aynı kalır. Tarayıcı yakınlaştırması kapalı kaldı (yakınlaştırma Kemal'in kararı) |
 | Animasyonları azalt | Sistem (telefonun "hareketi azalt" ayarı) / Açık / Kapalı. Eski altı "hareketi azalt" kuralı bu ayara bağlandı (Sistem'de davranış aynı); pencerelerin belirmesi kısalır. 3B sahnedeki hareketler etkilenmez |
@@ -929,6 +929,14 @@ Kemal: telefonun geri tuşu / geri hareketi oyunu hiçbir zaman kapatmasın, bir
   Hakkında → metin → geri zinciri, alt menü ve Çalışan penceresi, istasyon seçimi, oyunda mola ve devam (molada saat
   durdu), tezgahtan genel görünüm, oyunda 5 hızlı geri, Çıkış → açılış → Evet (önceki sayfaya döndü). Gün sonu ve
   gezme ekranında geri denenmedi. Ekran görüntüsü `docs/ekran/cikis-hazirligi/geri-cikis-sorusu-844x390.png`.
+
+### 0.31 Destek e-postası kurumsal adres (Kemal, 10 Aralık 2026; öneri `ajans/destek-eposta-kurumsal`)
+
+Kems Company'nin kurumsal postası açıldı. Oyunun destek e-postası ve mağaza iletişim adresi **contact@kems.company**
+(8 Aralık'taki "şimdilik şahsi mailimi kullan" kararının yerine). Ayarlar → Hakkında → Destek satırı, oyundaki ve herkese
+açık sayfalardaki (`public/gizlilik.html`, `kosullar.html`, `kvkk.html`) gizlilik, kullanım koşulları ve KVKK metinleri
+bu adresi gösterir; sayfalar `src/hukuki/hukuki.json`'dan yeniden üretildi. Kişisel adres oyunda ve belgelerde kalmadı.
+Veri sorumlusu ve emeği geçenler yine `[Kemal: …]`. Oynanış değişmedi.
 
 ## 1. Oyunun özeti ve vizyonu
 

@@ -269,7 +269,7 @@ function Hakkinda({ deneme, setDeneme, kodAc }: { deneme: boolean; setDeneme: (a
           <span>{m('ayarlar.surum')}</span>
           <b>{m('ayarlar.surumDeger')}</b>
         </div>
-        {/* Destek e-postası (8 Aralık 2026, Kemal: şimdilik kişisel adresi); dokununca e-posta açılır */}
+        {/* Destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal); dokununca e-posta açılır */}
         <div className="ekran-satir destek-satir">
           <span>{m('hakkinda.destek')}</span>
           <a href={`mailto:${DESTEK_EPOSTASI}`}>{DESTEK_EPOSTASI}</a>
