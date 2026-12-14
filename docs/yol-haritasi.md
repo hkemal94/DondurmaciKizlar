@@ -1,6 +1,6 @@
 # Dondurmacı Kızlar · Yol haritası
 
-Son güncelleme: **10 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
+Son güncelleme: **14 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
 Oyun → Dondurmacı Kızlar → **Yol haritası** sekmesi onu buradan canlı okur.
 Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12);
 bu sayfa yalnız nerede olduğumuzu ve sırayı gösterir. Sıralamayı Claude
@@ -11,6 +11,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | Veri sorumlusu yazıldı (Kemal 14 Aralık 2026; belge 0.29; öneri `ajans/veri-sorumlusu`): gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda Ayarlar → Hakkında ve herkese açık sayfalarda, TR + EN) `[Kemal: veri sorumlusu]` yerine **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (Kems Company kayıtlı şirket değil; Kemal bireysel geliştirici). Metinler yine TASLAK · hukuki kontrol bekliyor. Oynanış değişmedi |
 | Son biten | Tek tip "Düzada" yazımı ve marka imzası (Kemal 10 Aralık 2026; belge 0.32; öneri `ajans/duzada-yazim`): imza ("Düzada, bir Kems Company markasıdır." / "Düzada is a Kems Company brand.") yalnız Düzada adının geçtiği yere konur. Taramada farklı yazım çıkmadı; Hakkında ve hukuki metinler Düzada'yı anmıyor, imza konmadı; mağaza açıklaması henüz yok. Oyun değişmedi, yalnız belge |
 | Son biten | Onaylı pullar (Kemal 7 ve 8 Aralık 2026; belge 0.19; öneri `ajans/onayli-pullar`): Galeri → Pullar'da 2027 Ekim, Kasım, Aralık ve 4. çeyreğin büyük pulu kazanılınca kendi resmiyle görünür (Kemal'in Pul Onay Panosu'nda onayladığı dört pul; yazısız). Pullar Ocak 2027 ile başlar; bu dört pul önce 2026 diye çizilmişti, yalnız yılı değişti. Oyuncunun kaydı zaten 2027'den başladığı için kayıtta taşınan bir şey yok. Pul açılışı, eşikler, ödül değişmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) denendi; gerçek telefonda denenmedi. Ekran görüntüleri `docs/ekran/onayli-pullar/` |
 | Son biten | Kış menüsünün adları onaylı (Kemal 7 Aralık 2026; belge 0.27; 8 Aralık 2026, öneri `ajans/kis-menusu-onay`): Salep, Adaçayı, Kış waffle'ı, Kış süsleri (Çam balı, Ceviz, Tarçın), Dondurmalı helva; ekrandaki adlar aynı kaldı. Sayılar DENEME kalır, Kemal oynarken KKM → Ayarlar'dan kendisi düzeltir. "Kemal'in kararını bekleyenler"den çıktı. Ekranda değişiklik yok, belge işi |
@@ -61,6 +62,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
+- 14 Aralık 2026 (öneri; `ajans/veri-sorumlusu`; belge 0.29): veri sorumlusu **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (Kemal, 14 Aralık). Tek kaynak `src/hukuki/hukuki.json` → `veriSorumlusu`; oyundaki ve herkese açık gizlilik, kullanım koşulları, KVKK metinleri yeniden üretildi. Çıkış tablosunda üç hukuki maddenin eksiği yalnız hukuki kontrol. Belge 7. bölümde soru cevaplandı. Ekran görüntüsü `docs/ekran-goruntuleri/veri-sorumlusu-gizlilik-844x390.png`. Denendi: `npm run build` temiz, bilgisayarda 844 × 390; gerçek telefonda denenmedi
 - 10 Aralık 2026 (öneri; `ajans/destek-eposta-kurumsal`; belge 0.31): destek e-postası **contact@kems.company** (Kemal: Kems Company'nin kurumsal postası açıldı). Ayarlar → Hakkında → Destek satırında ve gizlilik, kullanım koşulları, KVKK metinlerinde (oyunda ve herkese açık sayfalarda) yeni adres; Kemal'in kişisel adresi kalmadı. Oynanış değişmedi. Ekran görüntüsü `docs/ekran-goruntuleri/destek-eposta-kurumsal-hakkinda-844x390.png`
 - 8 Aralık 2026 (öneri; `ajans/destek-eposta`; belge 0.29): destek e-postası yazıldı (Kemal, soru turu; 10 Aralık'ta contact@kems.company oldu). Ayarlar → Hakkında → Destek satırında adres; dokununca telefonun e-posta uygulaması açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda) aynı adres. Veri sorumlusu ve emeği geçenler yine `[Kemal: …]`. Oynanış değişmedi. Ekran görüntüsü `docs/ekran-goruntuleri/destek-eposta-hakkinda-844x390.png`
 - 8 Aralık 2026 (öneri; `ajans/onayli-pullar`; belge 0.19): Kemal'in onayladığı dört pul (2027-10, 11, 12, 2027-Q4) oyunda resmiyle; pul yılı Ocak 2027'den (7 Aralık ötelemesi). Ekran görüntüleri `docs/ekran/onayli-pullar/`
