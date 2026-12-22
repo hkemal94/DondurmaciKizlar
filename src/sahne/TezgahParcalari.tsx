@@ -5,6 +5,7 @@ import { durumuOku, makineDolumu, menudekiIcecekler, pismeOrani, useDurum, yardi
 import { ICECEK_TANIMI, parcaYerleri, type Icecek, type IcecekAleti, type ParcaYeri, type Yardimci } from '../oyun/makine';
 import { renk } from './renkler';
 import { TezgahUrunuModeli } from './Dukkan';
+import { SalepGugumu } from './SalepGugumu';
 import { InsanKarakter, type Hareket } from './InsanKarakter';
 import { rastgeleVaryant } from './karakterler';
 import { onlukTakici, uniformaAksesuari, UNIFORMA_USTU } from './Calisan';
@@ -175,7 +176,7 @@ function WaffleMakinesi() {
 // İçecek standı (belge 0.6, 9d): tezgahın üstünde camı çalışana dönük soğutucu
 // dolap; içinde açık şişe / kutu içeceklerden ikişer sıra. Dolabın üstünde
 // açık içeceklerin aletleri (çaydanlık, cezve, espresso, blender, sürahi,
-// sıkacak). Alınanlar kabıyla müşteri tarafında tezgahın önüne dizilir.
+// sıkacak, güğüm). Alınanlar kabıyla müşteri tarafında tezgahın önüne dizilir.
 function Cam({ konum, ust, alt, boy }: { konum: [number, number, number]; ust: number; alt: number; boy: number }) {
   return (
     <mesh position={konum}>
@@ -298,6 +299,7 @@ function IcecekAleti({ alet }: { alet: IcecekAleti }) {
         </mesh>
       </group>
     );
+  if (alet === 'gugum') return <SalepGugumu />;
   return <TezgahUrunuModeli id={alet} />;
 }
 

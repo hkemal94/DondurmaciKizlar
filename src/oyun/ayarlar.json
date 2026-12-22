@@ -9,7 +9,7 @@
           "ad": "Geliştirme jetonu (her açılışta en az bu kadar para)",
           "deger": 10000,
           "birim": "jeton",
-          "not": "Yayında 0 olur"
+          "not": "Yalnız web denemesinde; mağaza derlemesinde yok, oyun 0 jetonla başlar"
         },
         "mukemmelEki": {
           "ad": "MÜKEMMEL topa ek",

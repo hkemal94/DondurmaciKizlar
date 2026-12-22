@@ -122,7 +122,7 @@ import {
   type CalisanGorunumu,
 } from './calisan';
 import { DENEME_KAYDI } from './denemeDukkani';
-import { denemeModuAcik } from './denemeAnahtari';
+import { DENEME_GIRISI, denemeModuAcik } from './denemeAnahtari';
 import { toplamaEkle } from './toplamlar';
 import { pullariKontrolEt } from '../pul/kazanma';
 import { bekleyenPulDuyurusu, pulDuyurusuEkle, pulDuyurusuGosterildi } from '../pul/duyuru';
@@ -134,9 +134,9 @@ import { altlikAnahtari, artir, azalt, birimMaliyet, dondurmaAnahtari, eksik, ic
 import { ekranAyariniOku } from '../arayuz/ekranAyari';
 import { BOS_YETENEKLER, EN_COK_BASAMAK, basamakBedeli, harcananPuan, kazanilanPuan, yetenekEtkisi, yetenekleriOku, type Yetenek, type Yetenekler } from './yetenek';
 import { BOS_EXP, acilanKilitler, araziSeviyesi, gerekenSeviye, seviye, yardimciSeviyesi, type Expler, type SeviyeTuru } from './seviye';
-// Geliştirme jetonu (belge 0.8): oyun yayınlanana kadar her açılışta para
-// en az bu kadar olur. Yayından önce 0 yapılır.
-export const GELISTIRME_JETONU = AYAR.para.gelistirmeJetonu;
+// Geliştirme jetonu (belge 0.8): web denemesinde her açılışta para en az bu kadar olur. Mağaza derlemesinde yok:
+// oyun 0 jetonla başlar (belge 0.8 "Yayında kalkar"; docs/deneme-girisi.md).
+export const GELISTIRME_JETONU = DENEME_GIRISI ? AYAR.para.gelistirmeJetonu : 0;
 
 // Oyunun durumu: kepçe mini oyunu (belge bölüm 3: altlık → kepçe →
 // yerleştir → servis) ve müşteri sırası (iş sırası 3).
@@ -3531,6 +3531,7 @@ export function yeniOyun() {
 }
 // Deneme dükkânı her açılışta hazır kayıttan baştan kurulur
 export function denemeDukkani() {
+  if (!DENEME_GIRISI) return; // mağaza derlemesinde hazır kayıt pakete girmez
   kayitAnahtari = DENEME_ANAHTARI;
   durumuSifirla();
   try {

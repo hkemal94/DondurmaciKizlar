@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { OYUNCU_ADI_EN_UZUN, denemeDukkani, kayitVar, kayittanDevamEt, oyuncuAdiniDegistir, useDurum, yeniOyun } from '../oyun/durum';
+import { DENEME_GIRISI } from '../oyun/denemeAnahtari';
 import { seviyeBilgisi } from '../oyun/seviye';
 import { YENILIKLER } from '../oyun/yenilikler';
 import { KayitKoduEkrani } from './KayitKodu';
@@ -13,7 +14,7 @@ import { bulutCikis, bulutHazir, googleIleBaglan, secimiUygula, useBulut } from 
 
 // Açılış ekranı (Kemal, 14 Ekim; belge 0.8): arkada dükkânın sakin genel
 // görünümü, önde külahlı logo. Kayıt varsa Devam et öne çıkar; Yeni oyun
-// kayıtlı dükkânı silmeden önce sorar. Deneme dükkânı yayına kadar durur.
+// kayıtlı dükkânı silmeden önce sorar. Deneme dükkânı yalnız web denemesinde.
 // 5. adımdan beri (belge 0.12) arkada oyuncunun kendi dükkânı gün batımında,
 // kamera yavaşça döner (Sahne.tsx); Galeri buradan da açılır.
 export function AcilisEkrani({ ayarlar }: { ayarlar: () => void }) {
@@ -58,9 +59,12 @@ export function AcilisEkrani({ ayarlar }: { ayarlar: () => void }) {
         <button className={`dugme ${kayit ? '' : 'dugme-servis acilis-oyna'}`} onClick={() => (kayit ? setSoruyor(true) : yeniOyun())}>
           {m('acilis.yeni')}
         </button>
-        <button className="dugme acilis-deneme" onClick={denemeDukkani}>
-          {m('acilis.deneme')}
-        </button>
+        {/* Deneme dükkânı yalnız web denemesinde; mağaza derlemesinde yok (docs/deneme-girisi.md) */}
+        {DENEME_GIRISI && (
+          <button className="dugme acilis-deneme" onClick={denemeDukkani}>
+            {m('acilis.deneme')}
+          </button>
+        )}
         {kayit && (
           <button className="dugme" onClick={() => setGaleri(true)}>
             {m('acilis.galeri')}

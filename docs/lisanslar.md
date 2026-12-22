@@ -32,6 +32,8 @@ Kış menüsü ikonları (`public/kis/`: `salep.png`, `adacayi.png`, `kis-waffle
 
 Kodla kurulan modeller (dış kaynak yok, lisans gerekmez): seyyar dondurma arabası (`src/sahne/DisSusler.tsx`, `SeyyarAraba`; 4 Kasım 2026, belge 0.18). Depodaki hazır paketlerde seyyar araba yoktu. Mağaza resmi `public/gorseller/esyalar/seyyarAraba.webp` bu modelden çekildi.
 
+Salep güğümü (`src/sahne/SalepGugumu.tsx`; 22 Aralık 2026, belge 0.27) de kodla kurulan bir model: dış kaynak yok, lisans gerekmez.
+
 "Düzada Games" yatay logosu, ters renk (`public/gorseller/duzada-games-yatay-ters.svg`; 22 Aralık 2026; açılış ekranının altı): Kems Ajans marka kiti (`marka-kiti/duzada-games/logo/duzada-games_logo-yatay-ters.svg`; Kemal 10 Aralık 2026'da onayladı); dosya değiştirilmedi. Kems Company'nin kendi markası; harfler Poppins'ten yola çevrili (SIL OFL 1.1).
 
 Uygulama ikonu (`public/ikon/ikon-1024.png` ve boyları: `ikon-512`, `ikon-192`, `ikon-32`, `ikon-16`, `favicon.ico`, `apple-touch-icon`; 30 Kasım 2026): Kems Ajans hazırladı, Kemal onayladı; ortadaki külahlı logo Kemal'in logosu, değiştirilmedi. Boylar `araclar/ikon-boyutlari.py` ile.

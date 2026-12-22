@@ -109,7 +109,7 @@ export type Icecek =
   | 'adacayi';
 export type IcecekKabi = 'kutu' | 'sise' | 'bardak' | 'cayBardagi' | 'fincan' | 'kupa';
 // Hazırlanan içeceğin aleti: standın üstünde durur (arka tezgah ürünleriyle aynı modeller)
-export type IcecekAleti = 'caydanlik' | 'cezve' | 'espresso' | 'blender' | 'surahi' | 'sikacak';
+export type IcecekAleti = 'caydanlik' | 'cezve' | 'espresso' | 'blender' | 'surahi' | 'sikacak' | 'gugum';
 export interface IcecekTanimi {
   kap: IcecekKabi;
   renk: string;
@@ -136,9 +136,9 @@ export const ICECEK_TANIMI: Record<Icecek, IcecekTanimi> = {
   espresso: { kap: 'fincan', renk: '#3a2014', hazirlik: true, alet: 'espresso', carpan: 2, sicak: true },
   buzluKahve: { kap: 'bardak', renk: '#8a5a3a', hazirlik: true, alet: 'espresso', carpan: 3 },
   portakalSuyu: { kap: 'bardak', renk: '#ff9a1f', hazirlik: true, alet: 'sikacak', carpan: 2.5 },
-  // Kış menüsü (belge 0.27): salep basılı tutularak kupaya dökülür (Türk kahvesi gibi); güğüm modeli
-  // henüz yok, standın üstünde aleti görünmez. Adaçayı çay gibi seç ver, çaydanlıktan.
-  salep: { kap: 'kupa', renk: '#efe3cc', hazirlik: true, carpan: K.salepCarpan, sicak: true, kis: true },
+  // Kış menüsü (belge 0.27): salep basılı tutularak kupaya dökülür (Türk kahvesi gibi); standın üstünde
+  // güğümü durur (src/sahne/SalepGugumu.tsx). Adaçayı çay gibi seç ver, çaydanlıktan.
+  salep: { kap: 'kupa', renk: '#efe3cc', hazirlik: true, alet: 'gugum', carpan: K.salepCarpan, sicak: true, kis: true },
   adacayi: { kap: 'cayBardagi', renk: '#9aa45a', alet: 'caydanlik', carpan: K.adacayiCarpan, sicak: true, kis: true },
 };
 export const ICECEKLER = Object.keys(ICECEK_TANIMI) as Icecek[];
