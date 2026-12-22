@@ -1,5 +1,8 @@
 # Dondurmacı Kızlar · Yol haritası
 
+**Kısaca:** Dondurma dükkânı yaz ve kış menüsüyle web'de oynanıyor; şimdi ufak düzeltmeler yapılıyor.  
+**Sırada:** Salep güğümünün modeli yapılacak; oyun gerçek telefonda denenip deneme sayıları ayarlanacak.
+
 Son güncelleme: **22 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
 Oyun → Dondurmacı Kızlar → **Yol haritası** sekmesi onu buradan canlı okur.
 Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12);
