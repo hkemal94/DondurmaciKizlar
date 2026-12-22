@@ -84,6 +84,12 @@ export function AcilisEkrani({ ayarlar }: { ayarlar: () => void }) {
         </div>
       </div>
       <Kunye />
+      {/* "Düzada Games" imzası (Kemal, 22 Aralık 2026): altta ortada */}
+      <div className="acilis-imza">
+        <div className="dg-imza">
+          <img src={import.meta.env.BASE_URL + 'gorseller/duzada-games-yatay-ters.svg'} alt={m('acilis.duzadaGames')} draggable={false} />
+        </div>
+      </div>
       {(kayit || bulutHazir) && <OyuncuKarti kayit={kayit} />}
     </div>
   );
