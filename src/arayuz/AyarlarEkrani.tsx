@@ -5,7 +5,7 @@ import { logoAdresi } from '../sahne/logo';
 import { sesAyariniOku, sesAyariniYaz, type SesAyari } from '../ses/ses';
 import { titresimAyarla, useTitresim, titret } from '../ses/titresim';
 import { ANIMASYONLAR, GRAFIK_KALITELERI, YAZI_BOYLARI, ekranAyariniYaz, useEkranAyari } from './ekranAyari';
-import { denemeKoduDene, denemeModuAcik, denemeModuAyarla, surumDokunusu } from '../oyun/denemeAnahtari';
+import { denemeKoduDene, denemeModuAyarla, useDenemeModu } from '../oyun/denemeAnahtari';
 import { useGeriTusu } from './geriTusu';
 import { DESTEK_EPOSTASI, HUKUKI_SAYFALAR, herkeseAcikAdres, hukukiSayfa, type HukukiSayfaId } from '../hukuki/hukuki';
 
@@ -15,11 +15,8 @@ import { DESTEK_EPOSTASI, HUKUKI_SAYFALAR, herkeseAcikAdres, hukukiSayfa, type H
 // aynı sayfada açılıp kapanan hukuki metinler ve lisanslar. Açılış ekranından ve mola menüsünden açılır.
 export function AyarlarEkrani({ kapat, egitimSonrasi }: { kapat: () => void; egitimSonrasi?: () => void }) {
   const [sayfa, setSayfa] = useState<'ayarlar' | 'hakkinda'>('ayarlar');
-  const [kodAcik, setKodAcik] = useState(false);
-  // Gizli deneme anahtarı (Kemal, 5 Aralık 2026; src/oyun/denemeAnahtari.ts): Hakkında → Sürüm satırı
-  const [deneme, setDeneme] = useState(denemeModuAcik);
   const hakkinda = sayfa === 'hakkinda';
-  // Telefonun geri tuşu (belge 0.30): Hakkında → Ayarlar → pencere kapanır (açık metin ve kod penceresi kendi işini taşır)
+  // Telefonun geri tuşu (belge 0.30): Hakkında → Ayarlar → pencere kapanır (açık metin, Sürüm satırı ve kod alanı kendi işini taşır)
   useGeriTusu(kapat);
   useGeriTusu(() => setSayfa('ayarlar'), hakkinda);
   return (
@@ -39,20 +36,11 @@ export function AyarlarEkrani({ kapat, egitimSonrasi }: { kapat: () => void; egi
           </button>
         </div>
         {hakkinda ? (
-          <Hakkinda deneme={deneme} setDeneme={setDeneme} kodAc={() => setKodAcik(true)} />
+          <Hakkinda />
         ) : (
           <AyarlarIcerik kapat={kapat} egitimSonrasi={egitimSonrasi} hakkindaAc={() => setSayfa('hakkinda')} />
         )}
       </div>
-      {kodAcik && (
-        <DenemeKodu
-          kapat={() => setKodAcik(false)}
-          acildi={() => {
-            setKodAcik(false);
-            setDeneme(true);
-          }}
-        />
-      )}
     </div>
   );
 }
@@ -240,12 +228,17 @@ function AyarlarIcerik({ kapat, egitimSonrasi, hakkindaAc }: { kapat: () => void
 }
 
 // Hakkında: solda oyun, şirket, sürüm ve destek; sağda aynı sayfada açılıp kapanan metinler.
-function Hakkinda({ deneme, setDeneme, kodAc }: { deneme: boolean; setDeneme: (a: boolean) => void; kodAc: () => void }) {
+function Hakkinda() {
   useDil(); // dil değişince metinler yenilensin
   const [acik, setAcik] = useState<HukukiSayfaId | null>(null);
   const [kisGoster, setKisGoster] = useState(kisiGosterAcik);
+  // Gizli deneme anahtarı (src/oyun/denemeAnahtari.ts): Sürüm satırı açık mı, kod alanı açık mı
+  const deneme = useDenemeModu();
+  const [surumAcik, setSurumAcik] = useState(false);
+  const [kodAcik, setKodAcik] = useState(false);
   const sag = useRef<HTMLDivElement>(null);
   useGeriTusu(() => setAcik(null), acik !== null); // geri tuşu açık metni kapatır
+  useGeriTusu(() => setSurumAcik(false), surumAcik && !deneme);
   // Açılan metin sağ sütunun başına kayar (alttaki başlık açılınca metni görünsün)
   useEffect(() => {
     const kap = sag.current;
@@ -258,17 +251,39 @@ function Hakkinda({ deneme, setDeneme, kodAc }: { deneme: boolean; setDeneme: (a
         <img className="hakkinda-logo" src={logoAdresi('kulahli')} alt="" aria-hidden />
         <div className="hakkinda-oyun">{m('hakkinda.oyunAdi')}</div>
         <div className="hakkinda-sirket">{m('hakkinda.yapim')}</div>
-        {/* Sürüm satırı: 7 kez art arda dokununca gizli deneme kodu penceresi (belge 0.24) */}
-        <div
-          className="ekran-satir surum-satir"
-          data-deneme="surum-satiri"
-          onClick={() => {
-            if (surumDokunusu() && !deneme) kodAc();
-          }}
-        >
-          <span>{m('ayarlar.surum')}</span>
-          <b>{m('ayarlar.surumDeger')}</b>
-        </div>
+        {/* Sürüm satırı aynı yerde açılır, içinde "Deneme kodu" düğmesi (belge 0.24; Kemal 13 Aralık 2026).
+            Deneme modu açıkken düz yazı. */}
+        {deneme ? (
+          <div className="ekran-satir surum-satir" data-deneme="surum-satiri">
+            <span>{m('ayarlar.surum')}</span>
+            <b>{m('ayarlar.surumDeger')}</b>
+          </div>
+        ) : (
+          <div className={`surum-kutu ${surumAcik ? 'acik' : ''}`}>
+            <button
+              className="ekran-satir surum-satir"
+              data-deneme="surum-satiri"
+              aria-expanded={surumAcik}
+              onClick={() => {
+                setSurumAcik(!surumAcik);
+                setKodAcik(false);
+              }}
+            >
+              <span>{m('ayarlar.surum')}</span>
+              <b>
+                {m('ayarlar.surumDeger')} <span className="ok" aria-hidden>›</span>
+              </b>
+            </button>
+            {surumAcik &&
+              (kodAcik ? (
+                <DenemeKodu kapat={() => setKodAcik(false)} />
+              ) : (
+                <button className="dugme gel-kucuk" data-deneme="deneme-kodu-dugme" onClick={() => setKodAcik(true)}>
+                  {m('denemeAnahtari.kodBaslik')}
+                </button>
+              ))}
+          </div>
+        )}
         {/* Destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal); dokununca e-posta açılır */}
         <div className="ekran-satir destek-satir">
           <span>{m('hakkinda.destek')}</span>
@@ -281,7 +296,8 @@ function Hakkinda({ deneme, setDeneme, kodAc }: { deneme: boolean; setDeneme: (a
               className="dugme gel-kucuk"
               onClick={() => {
                 denemeModuAyarla(false);
-                setDeneme(false);
+                setSurumAcik(false);
+                setKodAcik(false);
               }}
             >
               {m('denemeAnahtari.kapat')}
@@ -341,47 +357,34 @@ function Hakkinda({ deneme, setDeneme, kodAc }: { deneme: boolean; setDeneme: (a
   );
 }
 
-// Küçük kod penceresi: 4 haneli kod; doğruysa bu telefon deneme olur.
-function DenemeKodu({ kapat, acildi }: { kapat: () => void; acildi: () => void }) {
+// Kod alanı ve "Aç" (Sürüm satırının içinde). Yanlış kodda alan sessizce kapanır, düğme geri gelir.
+function DenemeKodu({ kapat }: { kapat: () => void }) {
   const [kod, setKod] = useState('');
-  const [yanlis, setYanlis] = useState(false);
-  useGeriTusu(kapat); // geri tuşu kod penceresini kapatır
-  const dene = () => {
-    if (denemeKoduDene(kod)) acildi();
-    else {
-      setYanlis(true);
-      setKod('');
-    }
-  };
+  useGeriTusu(kapat); // geri tuşu önce kod alanını kapatır
   return (
-    <div className="deneme-kodu-zemin" onClick={kapat}>
-      <div className="deneme-kodu" role="dialog" aria-label={m('denemeAnahtari.kodBaslik')} onClick={(e) => e.stopPropagation()}>
-        <div className="gel-baslik">{m('denemeAnahtari.kodBaslik')}</div>
-        <p className="gel-not">{m('denemeAnahtari.kodNot')}</p>
-        <input
-          className="deneme-kodu-giris"
-          type="password"
-          inputMode="numeric"
-          maxLength={4}
-          autoComplete="off"
-          autoFocus
-          aria-label={m('denemeAnahtari.kodBaslik')}
-          value={kod}
-          onChange={(e) => setKod(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') dene();
-          }}
-        />
-        <div className="deneme-kodu-hata">{yanlis ? m('denemeAnahtari.yanlis') : ''}</div>
-        <div className="deneme-kodu-dugmeler">
-          <button className="dugme gel-kucuk" onClick={kapat}>
-            {m('denemeAnahtari.vazgec')}
-          </button>
-          <button className="dugme gel-kucuk dugme-yeni-gun" onClick={dene}>
-            {m('denemeAnahtari.ac')}
-          </button>
-        </div>
-      </div>
-    </div>
+    <form
+      className="deneme-kodu"
+      onSubmit={(e) => {
+        e.preventDefault();
+        denemeKoduDene(kod);
+        kapat();
+      }}
+    >
+      <input
+        className="deneme-kodu-giris"
+        type="text"
+        autoComplete="off"
+        autoCapitalize="off"
+        autoCorrect="off"
+        spellCheck={false}
+        autoFocus
+        aria-label={m('denemeAnahtari.kodBaslik')}
+        value={kod}
+        onChange={(e) => setKod(e.target.value)}
+      />
+      <button type="submit" className="dugme gel-kucuk dugme-yeni-gun">
+        {m('denemeAnahtari.ac')}
+      </button>
+    </form>
   );
 }

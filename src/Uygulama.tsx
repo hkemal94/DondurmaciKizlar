@@ -1,6 +1,7 @@
 import { Sahne } from './sahne/Sahne';
 import { useEffect } from 'react';
 import { Arayuz } from './arayuz/Arayuz';
+import { Akicilik } from './arayuz/Akicilik';
 import { SesOlaylari } from './ses/SesOlaylari';
 import { kaydiYukle, musteriDongusu, zamanIlerlet } from './oyun/durum';
 import { bulutuBaslat } from './oyun/bulut';
@@ -30,6 +31,7 @@ export function Uygulama() {
     <div className="oyun">
       <Sahne />
       <Arayuz />
+      <Akicilik />
       <SesOlaylari />
     </div>
   );

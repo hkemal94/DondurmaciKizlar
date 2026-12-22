@@ -277,7 +277,7 @@ isterim." Sıralama Claude'da; Kemal "şimdi" demedikçe işler bu sırayla gide
 | Deneme dükkânı | Ayrı kayıtta, ileri seviyede kurulmuş dükkân (geniş arazi, mutfak, tezgah parçaları, yardımcılar, dekor). Her açılışta baştan kurulur; yeni eklenen her şey buraya da konur. Oyuncunun kendi kaydına dokunmaz |
 | Kamera düğmeleri | Yakınlaştır / uzaklaştır / ortala'nın yanına **basılı tuttukça dönen** döndürme düğmesi ve **tek duvar düğmesi**: açık (duvarsız) → yarım (kameraya bakan duvarlar kaybolur) → kapalı (hepsi ve tavan yerinde) |
 | Haber şeridi | "Günaydın" yazısı ortadan kalkar; üstte saat ile jeton arasında bir şerit. Yeni haber ya da ipucu gelince **makul bir hızda 3 kez geçer, sonra kaybolur** (Kemal, 14 Ekim gece: "sürekli aynı yazının dönmesini sevmedim"). Genel görünümdeki ipuçları ve oyun haberleri oradan geçer. Tezgah ipuçları yerinde kalır |
-| Gizli deneme anahtarı | 5 Aralık 2026'da eklendi (0.24): Ayarlar → Sürüm satırına 7 dokunuş, kodla seviye kilitleri açık. Yayında kalkar |
+| Gizli deneme anahtarı | 5 Aralık 2026'da eklendi (0.24), girişi 22 Aralık'ta değişti (0.33): Ayarlar → Hakkında → Sürüm → Deneme kodu, kodla seviye kilitleri açık. Yayında kalkar |
 | Kayıt nerede | Şimdilik oyunun açıldığı tarayıcıda; telefon ve bilgisayar ayrı dükkân. Aynı dükkân için hesap + bulut kayıt gerekir (paket E) |
 
 ### 0.9 Karakterler (Kemal, 14 Ekim gece soru turu)
@@ -759,10 +759,10 @@ oyunda aynı (DK Lite, Dondurmacı Kızlar, Düzada Minigolf Club, Düzada Cards
 
 | Konu | Karar |
 |---|---|
-| Nasıl açılır | Ayarlar'ın en altında yeni **Sürüm** satırı ("Deneme sürümü"). Satıra 7 kez art arda dokununca (dokunuşlar arası en çok 1,5 sn) küçük **Deneme kodu** penceresi açılır (Vazgeç · Aç; yanlışta "Kod yanlış."). Doğru 4 haneli kodla o telefon "deneme" olur, telefonda hatırlanır (oyun kaydından ayrı; "Baştan başla" silmez); Ayarlar'da "Deneme modu açık · Kapat" satırı görünür |
+| Nasıl açılır | **Değişti, 0.33.** Eskisi: Ayarlar'ın en altında yeni **Sürüm** satırı ("Deneme sürümü"). Satıra 7 kez art arda dokununca (dokunuşlar arası en çok 1,5 sn) küçük **Deneme kodu** penceresi açılır (Vazgeç · Aç; yanlışta "Kod yanlış."). Doğru 4 haneli kodla o telefon "deneme" olur, telefonda hatırlanır (oyun kaydından ayrı; "Baştan başla" silmez); Ayarlar'da "Deneme modu açık · Kapat" satırı görünür |
 | Ne açılır | Dükkân seviyesi kilitlerinin hepsi: çeşit, içecek, eşya, görünüş, tabela, vitrin büyütme, ışık, tezgah parçası, arazi, yardımcı. Alırken para yine gider |
 | Ne değişmez | Exp, seviye, yıldız, pul, gün sonu normal işler; kilit açmak ilerlemeyi doldurmaz. Seviye atlayınca "YENİ!" kartı yine gelir |
-| Mevcut deneme kolaylıklarıyla bağ | Para tarafı **geliştirme jetonu** (0.8; her açılışta 10.000) olduğu gibi kalır; kod da aynı yerde, ayar dosyasında jetonun yanında: `src/oyun/ayarlar.json` → `para` → `denemeKodu` (DENEME; KKM'nin Ayarlar sekmesinde görünür). **Deneme dükkânı** (ayrı kayıt yuvası) ayrı bir şeydir; ikisi çakışmaz, birlikte de çalışır |
+| Mevcut deneme kolaylıklarıyla bağ | Para tarafı **geliştirme jetonu** (0.8; her açılışta 10.000) olduğu gibi kalır; kod `src/oyun/denemeAnahtari.ts`'te (0.33; eskiden ayar dosyasındaydı). **Deneme dükkânı** (ayrı kayıt yuvası) ayrı bir şeydir; ikisi çakışmaz, birlikte de çalışır |
 | Yayın | Mağaza sürümünden önce kalkar (yol haritası, "Yayından önce") |
 
 ### 0.25 Kış, birinci parça (Kemal, 5 Aralık 2026; öneri `ajans/kis-1`)
@@ -895,7 +895,7 @@ bu oyuna (yatay ekran, 3B) uyarlanmışı. Oynanış, müşteri akışı, ekonom
 | Konu | Karar |
 |---|---|
 | Ayarlar | Gruplu, ferah ve kompakt; yatay ekranda üç sütun, her grup beyaz bir kart: **Ses** (Müzik, Sesler çubukları aynen; sıfırda kapanır) · **Titreşim** (Açık / Kapalı, küçük yazıyla iPhone notu) · **Görünüm** (Yazı boyu, Animasyonları azalt, Grafik) · **Oyun** (küvet etiketi, balon adları, otomatik kamera, Eğitimi yeniden göster, Baştan başla) · **Dil** · **Hakkında ›**. Tamam üst satıra çıktı, alttaki şerit kalktı |
-| Hakkında | Tek alt sayfa (Geri ile Ayarlar'a döner). Solda oyunun görünen adı ve logosu, Kems Company, **Sürüm** (gizli deneme anahtarının 7 dokunuşu buraya taşındı, 0.24), Destek; sağda aynı sayfada açılıp kapanan Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler |
+| Hakkında | Tek alt sayfa (Geri ile Ayarlar'a döner). Solda oyunun görünen adı ve logosu, Kems Company, **Sürüm** (gizli deneme girişi bu satırın içinde, 0.33), Destek; sağda aynı sayfada açılıp kapanan Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler |
 | Hukuki metinler | **TASLAK · hukuki kontrol bekliyor.** Tek kaynak `src/hukuki/hukuki.json` (TR + EN); oyun içi metin ve herkese açık `public/gizlilik.html`, `kosullar.html`, `kvkk.html` oradan üretilir (`araclar/hukuki-sayfalari.mjs`; derleme sayfalar eskiyse durur). İçerik yalnız bugünkü gerçeğe göre: kayıt, fotoğraflar ve ayarlar yalnız cihazda; kayıt kodu oyuncunun elinde; analitik, reklam, gerçek ödeme, dış istek yok; GitHub Pages sunucu günlüğü notu. **Şu an bulut kaydı kullanılmıyor**: Firebase kodu var ama ayarı boş, çalışmaz (paket E); açılırsa metin önceden güncellenir. Veri sorumlusu **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (14 Aralık 2026, Kemal); `[Kemal: emeği geçenler]` yer tutucu; destek e-postası contact@kems.company, Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal; 0.31; Hakkında'da dokununca e-posta açılır) |
 | Titreşim | Kepçeyle top konunca 12 ms, MÜKEMMEL topta [18, 40, 18], ödemede (jeton) 25 ms (DENEME; `src/ses/titresim.ts`). Kapalıyken hiç titremez; telefon desteklemiyorsa (web'de iPhone) hiçbir şey olmaz |
 | Yazı boyu | Normal / Büyük: menü, pencere ve bilgi yazıları büyür; 3B sahne, sipariş balonu ve tezgah aynı kalır. Tarayıcı yakınlaştırması kapalı kaldı (yakınlaştırma Kemal'in kararı) |
@@ -946,6 +946,15 @@ Düzada adının geçtiği ekrana ya da metne konur** (Kemal'in aynı günkü d�
 depoda farklı yazım yok. Ayarlar → Hakkında ve hukuki metinler (gizlilik, koşullar, KVKK, lisanslar) Düzada'yı anmıyor;
 imza konmadı. Mağaza açıklaması henüz yok; yazılınca Düzada geçerse imza sonuna eklenir. Açılış ekranındaki
 "Düzada, TR / yıl" etiketi bu işin kapsamında değil, dokunulmadı. Oynanış değişmedi.
+
+### 0.33 Deneme girişi ve akıcılık göstergesi (Kemal, 13 ve 22 Aralık 2026; öneri `ajans/ufak-adimlar`)
+
+- **Deneme kodunun girişi** (Kemal, 13 Aralık: "7 kere falan basmak istemiyorum"; öbür üç oyundaki gibi): Ayarlar → Hakkında → **Sürüm**
+  satırı aynı yerde açılır, içinde **Deneme kodu** düğmesi; basınca kod alanı ve **Aç**. Kod `komuta` (öbür üç oyunla aynı, büyük-küçük
+  harf önemsiz; DENEME). Yanlış kodda alan sessizce kapanır. 4 haneli kod, ayrı pencere ve 7 dokunuş kalktı. Deneme modu açık olan
+  telefonda açık kalır. Gerçek bir kilit değildir: kod web sürümünün dosyalarında okunabilir.
+- **Akıcılık göstergesi:** yalnız deneme modunda, sol altta küçük yazı: son bir saniyede kaç kare çizildi, en uzun kare kaç milisaniye
+  sürdü. Dokunuşu engellemez, kayda yazmaz; deneme modu kapanınca hiç çalışmaz. Godot denemesiyle karşılaştırmak için de kullanılır.
 
 ## 1. Oyunun özeti ve vizyonu
 
