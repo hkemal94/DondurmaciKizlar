@@ -1,6 +1,6 @@
 # Dondurmacı Kızlar · Yol haritası
 
-Son güncelleme: **14 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
+Son güncelleme: **22 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
 Oyun → Dondurmacı Kızlar → **Yol haritası** sekmesi onu buradan canlı okur.
 Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12);
 bu sayfa yalnız nerede olduğumuzu ve sırayı gösterir. Sıralamayı Claude
@@ -11,6 +11,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | "Düzada Games" imzası (Kemal 22 Aralık 2026: "muhakkak olmalı"; öneri `ajans/duzada-games-imzasi`): açılış ekranında altta ortada marka kitindeki yatay logo, küçük, künyeninki gibi koyu saydam zeminde. Düğmelerin yeri değişmedi. Görüntü: `docs/ekran-goruntuleri/duzada-games-imzasi/`. Gerçek telefonda denenmedi |
 | Son biten | Veri sorumlusu yazıldı (Kemal 14 Aralık 2026; belge 0.29; öneri `ajans/veri-sorumlusu`): gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda Ayarlar → Hakkında ve herkese açık sayfalarda, TR + EN) `[Kemal: veri sorumlusu]` yerine **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (Kems Company kayıtlı şirket değil; Kemal bireysel geliştirici). Metinler yine TASLAK · hukuki kontrol bekliyor. Oynanış değişmedi |
 | Son biten | Tek tip "Düzada" yazımı ve marka imzası (Kemal 10 Aralık 2026; belge 0.32; öneri `ajans/duzada-yazim`): imza ("Düzada, bir Kems Company markasıdır." / "Düzada is a Kems Company brand.") yalnız Düzada adının geçtiği yere konur. Taramada farklı yazım çıkmadı; Hakkında ve hukuki metinler Düzada'yı anmıyor, imza konmadı; mağaza açıklaması henüz yok. Oyun değişmedi, yalnız belge |
 | Son biten | Onaylı pullar (Kemal 7 ve 8 Aralık 2026; belge 0.19; öneri `ajans/onayli-pullar`): Galeri → Pullar'da 2027 Ekim, Kasım, Aralık ve 4. çeyreğin büyük pulu kazanılınca kendi resmiyle görünür (Kemal'in Pul Onay Panosu'nda onayladığı dört pul; yazısız). Pullar Ocak 2027 ile başlar; bu dört pul önce 2026 diye çizilmişti, yalnız yılı değişti. Oyuncunun kaydı zaten 2027'den başladığı için kayıtta taşınan bir şey yok. Pul açılışı, eşikler, ödül değişmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) denendi; gerçek telefonda denenmedi. Ekran görüntüleri `docs/ekran/onayli-pullar/` |
