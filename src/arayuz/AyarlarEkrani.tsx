@@ -5,7 +5,7 @@ import { logoAdresi } from '../sahne/logo';
 import { sesAyariniOku, sesAyariniYaz, type SesAyari } from '../ses/ses';
 import { titresimAyarla, useTitresim, titret } from '../ses/titresim';
 import { ANIMASYONLAR, GRAFIK_KALITELERI, YAZI_BOYLARI, ekranAyariniYaz, useEkranAyari } from './ekranAyari';
-import { denemeKoduDene, denemeModuAyarla, useDenemeModu } from '../oyun/denemeAnahtari';
+import { DENEME_GIRISI, denemeKoduDene, denemeModuAyarla, useDenemeModu } from '../oyun/denemeAnahtari';
 import { useGeriTusu } from './geriTusu';
 import { DESTEK_EPOSTASI, HUKUKI_SAYFALAR, herkeseAcikAdres, hukukiSayfa, type HukukiSayfaId } from '../hukuki/hukuki';
 
@@ -252,8 +252,8 @@ function Hakkinda() {
         <div className="hakkinda-oyun">{m('hakkinda.oyunAdi')}</div>
         <div className="hakkinda-sirket">{m('hakkinda.yapim')}</div>
         {/* Sürüm satırı aynı yerde açılır, içinde "Deneme kodu" düğmesi (belge 0.24; Kemal 13 Aralık 2026).
-            Deneme modu açıkken düz yazı. */}
-        {deneme ? (
+            Deneme modu açıkken ve mağaza derlemesinde düz yazı. */}
+        {!DENEME_GIRISI || deneme ? (
           <div className="ekran-satir surum-satir" data-deneme="surum-satiri">
             <span>{m('ayarlar.surum')}</span>
             <b>{m('ayarlar.surumDeger')}</b>
@@ -289,7 +289,7 @@ function Hakkinda() {
           <span>{m('hakkinda.destek')}</span>
           <a href={`mailto:${DESTEK_EPOSTASI}`}>{DESTEK_EPOSTASI}</a>
         </div>
-        {deneme && (
+        {DENEME_GIRISI && deneme && (
           <div className="ekran-satir deneme-satir" data-deneme="deneme-acik">
             <span>{m('denemeAnahtari.acik')}</span>
             <button
@@ -305,7 +305,7 @@ function Hakkinda() {
           </div>
         )}
         {/* Deneme modunda kışı beklemeden görmek için (belge 0.25) */}
-        {deneme && (
+        {DENEME_GIRISI && deneme && (
           <label className="ekran-satir" data-deneme="kisi-goster">
             <input
               type="checkbox"

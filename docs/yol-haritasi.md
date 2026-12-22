@@ -14,6 +14,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | Gizli deneme anahtarı mağaza derlemesinde yok (22 Aralık 2026; öneri `ajans/hukuki-ic-notlar`): `npm run build:magaza` deneme kodunu ve girişini pakete koymaz, sonda denetler. Web'de değişen yok. Gerçek telefonda denenmedi. |
 | Son biten | Ufak adımlar (Kemal 22 Aralık 2026; belge 0.33; öneri `ajans/ufak-adimlar`): deneme kodunun girişi öbür üç oyundaki gibi (Ayarlar → Hakkında → Sürüm → Deneme kodu; 7 dokunuş kalktı, kod `komuta`); deneme modunda sol altta akıcılık göstergesi; telefonda deneme listesi (`docs/telefon-denemesi.md`); hatalı 3B modellerin resimli listesi (`docs/hatali-modeller.md`, model değişmedi); eski fiyat satırları düzeldi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) denendi; gerçek telefonda denenmedi |
 | Son biten | "Düzada Games" imzası (Kemal 22 Aralık 2026: "muhakkak olmalı"; öneri `ajans/duzada-games-imzasi`): açılış ekranında altta ortada marka kitindeki yatay logo, küçük, künyeninki gibi koyu saydam zeminde. Düğmelerin yeri değişmedi. Görüntü: `docs/ekran-goruntuleri/duzada-games-imzasi/`. Gerçek telefonda denenmedi |
 | Son biten | Veri sorumlusu yazıldı (Kemal 14 Aralık 2026; belge 0.29; öneri `ajans/veri-sorumlusu`): gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda Ayarlar → Hakkında ve herkese açık sayfalarda, TR + EN) `[Kemal: veri sorumlusu]` yerine **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (Kems Company kayıtlı şirket değil; Kemal bireysel geliştirici). Metinler yine TASLAK · hukuki kontrol bekliyor. Oynanış değişmedi |
@@ -154,7 +155,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 - 10.000 jeton kalkar (`GELISTIRME_JETONU` 0 olur)
 - Deneme dükkânı düğmesi kalkar
-- Gizli deneme anahtarı kalkar (belge 0.24, 0.33; Ayarlar → Hakkında → Sürüm → Deneme kodu; `src/oyun/denemeAnahtari.ts`); akıcılık göstergesi de onunla gider
+- Gizli deneme anahtarı mağaza derlemesinde kapalı (`npm run build:magaza`; 22 Aralık 2026, `docs/deneme-girisi.md`); akıcılık göstergesi de onunla gider. Web'de kalır
 - Hesap ve bulut kayıt (E, Google ile giriş)
 - Mağaza ve bilgisayar paketi (sonra)
 
