@@ -3602,15 +3602,17 @@ li.tamam .hedef-ad {
   color: var(--mor-koyu);
 }
 
-/* Gizli deneme anahtarı (Kemal, 5 Aralık 2026; src/oyun/denemeAnahtari.ts): sürüm satırı, deneme satırı, kod penceresi. */
+/* Gizli deneme anahtarı (Kemal, 5 ve 13 Aralık 2026; src/oyun/denemeAnahtari.ts): açılan Sürüm satırı, kod alanı, deneme satırı. */
 .surum-satir { justify-content: space-between; font-weight: 500; opacity: 0.8; user-select: none; -webkit-user-select: none; }
+.surum-kutu { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.surum-kutu > .surum-satir { width: 100%; font: inherit; font-size: 14px; font-weight: 500; color: inherit; background: none; border: 0; padding-left: 0; padding-right: 0; cursor: pointer; }
+.surum-kutu .ok { display: inline-block; margin-left: 2px; transition: transform 0.15s; }
+.surum-kutu.acik .ok { transform: rotate(90deg); }
 .deneme-satir { justify-content: space-between; margin-top: 6px; padding: 4px 8px; border-radius: 10px; background: rgba(122, 63, 168, 0.12); }
-.deneme-kodu-zemin { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(40, 18, 58, 0.5); padding: 16px; }
-.deneme-kodu { width: min(300px, 100%); background: #fffaf2; color: var(--mor-koyu); border: 1.5px solid var(--mor); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-.deneme-kodu .gel-not { margin: 0; }
-.deneme-kodu-giris { width: 130px; font: inherit; font-size: 20px; letter-spacing: 8px; text-align: center; padding: 6px; border: 1.5px solid var(--mor); border-radius: 10px; background: #fff; color: var(--mor-koyu); }
-.deneme-kodu-hata { min-height: 16px; font-size: 12px; color: #c0392b; }
-.deneme-kodu-dugmeler { display: flex; gap: 8px; }
+.deneme-kodu { display: flex; align-items: center; gap: 6px; }
+.deneme-kodu-giris { width: 120px; font: inherit; font-size: 16px; text-align: center; padding: 4px 6px; border: 1.5px solid var(--mor); border-radius: 10px; background: #fff; color: var(--mor-koyu); }
+/* Akıcılık göstergesi (yalnız deneme modunda; src/arayuz/Akicilik.tsx). Dokunuşu yutmaz. */
+.akicilik { position: absolute; left: 56px; bottom: 2px; z-index: 70; pointer-events: none; padding: 1px 8px; border-radius: 999px; background: rgba(40, 18, 58, 0.72); color: #fffaf2; font-size: 11px; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .araba-cesitler .gel-renk {
   width: 16px;
   height: 16px;
