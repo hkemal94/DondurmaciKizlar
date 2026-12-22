@@ -12,5 +12,7 @@ onu `.env.magaza` dosyasından okur. O derlemede Sürüm satırı düz yazıdır
 akıcılık göstergesi ve "Kışı göster" görünmez. Derlemenin sonunda `araclar/deneme-denetimi.mjs` paketi tarar, kod ya da giriş
 kalmışsa hata verir.
 
-**Bu ayarın kapatmadıkları** (yayından önce ayrıca kalkacak, `docs/yol-haritasi.md` → "Yayından önce"): açılıştaki 10.000 geliştirme
-jetonu ve Deneme dükkânı düğmesi.
+Aynı ayar mağaza derlemesinde 10.000 geliştirme jetonunu da kaldırır (oyun 0 jetonla başlar; dolu stokla açıldığı için ilk gün
+oynanır) ve açılıştaki **Deneme dükkânı** düğmesini hazır kaydıyla birlikte pakete koymaz (22 Aralık 2026). Web'de ikisi de durur.
+
+Web denemesinde kazanılan para **Kayıt kodu** ile mağaza sürümüne taşınabilir; kod kilitli değildir.

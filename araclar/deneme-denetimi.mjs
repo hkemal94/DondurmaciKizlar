@@ -15,8 +15,9 @@ if (!kod) {
   console.error(`deneme-denetimi: ${KOD_DOSYASI} içinde DENEME_KODU bulunamadı`);
   process.exit(1);
 }
-// Pakette bulunmaması gerekenler: kodun kendisi ve girişin ekrandaki parçalarının kimlikleri (src/arayuz/AyarlarEkrani.tsx).
-const ARANANLAR = [`"${kod}"`, `'${kod}'`, `\`${kod}\``, 'deneme-kodu-dugme', 'deneme-kodu-giris', 'deneme-acik'];
+// Pakette bulunmaması gerekenler: kodun kendisi ve girişin ekrandaki parçalarının kimlikleri (src/arayuz/AyarlarEkrani.tsx);
+// Deneme dükkânının düğmesi (AcilisEkrani.tsx) ve hazır kaydı (denemeDukkani.ts).
+const ARANANLAR = [`"${kod}"`, `'${kod}'`, `\`${kod}\``, 'deneme-kodu-dugme', 'deneme-kodu-giris', 'deneme-acik', 'acilis-deneme', '11,5,d'];
 
 function dosyalar(klasor) {
   const liste = [];

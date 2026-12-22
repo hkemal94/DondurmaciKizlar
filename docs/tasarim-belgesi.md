@@ -272,9 +272,9 @@ isterim." Sıralama Claude'da; Kemal "şimdi" demedikçe işler bu sırayla gide
 
 | Konu | Karar |
 |---|---|
-| Jeton | Oyun yayınlanana kadar **her açılışta para 10.000'e tamamlanır** (harcanan geri gelir). Yayında kalkar |
+| Jeton | Oyun yayınlanana kadar **her açılışta para 10.000'e tamamlanır** (harcanan geri gelir). Yayında kalkar. **22 Aralık 2026:** mağaza derlemesinde (`npm run build:magaza`) yok, oyun **0 jetonla** başlar; web denemesinde durur |
 | Açılış ekranı | **Yeni oyun**, **Devam et** (kayıt varsa), **Deneme dükkânı**, Ayarlar. Yeni oyun kayıtlı dükkânı silmeden önce sorar |
-| Deneme dükkânı | Ayrı kayıtta, ileri seviyede kurulmuş dükkân (geniş arazi, mutfak, tezgah parçaları, yardımcılar, dekor). Her açılışta baştan kurulur; yeni eklenen her şey buraya da konur. Oyuncunun kendi kaydına dokunmaz |
+| Deneme dükkânı | Ayrı kayıtta, ileri seviyede kurulmuş dükkân (geniş arazi, mutfak, tezgah parçaları, yardımcılar, dekor). Her açılışta baştan kurulur; yeni eklenen her şey buraya da konur. Oyuncunun kendi kaydına dokunmaz. Mağaza derlemesinde düğmesi ve kaydı yok (22 Aralık 2026) |
 | Kamera düğmeleri | Yakınlaştır / uzaklaştır / ortala'nın yanına **basılı tuttukça dönen** döndürme düğmesi ve **tek duvar düğmesi**: açık (duvarsız) → yarım (kameraya bakan duvarlar kaybolur) → kapalı (hepsi ve tavan yerinde) |
 | Haber şeridi | "Günaydın" yazısı ortadan kalkar; üstte saat ile jeton arasında bir şerit. Yeni haber ya da ipucu gelince **makul bir hızda 3 kez geçer, sonra kaybolur** (Kemal, 14 Ekim gece: "sürekli aynı yazının dönmesini sevmedim"). Genel görünümdeki ipuçları ve oyun haberleri oradan geçer. Tezgah ipuçları yerinde kalır |
 | Gizli deneme anahtarı | 5 Aralık 2026'da eklendi (0.24), girişi 22 Aralık'ta değişti (0.33): Ayarlar → Hakkında → Sürüm → Deneme kodu, kodla seviye kilitleri açık. Yayında kalkar |
@@ -833,7 +833,7 @@ KKM → Ayarlar'dan değişir; Kemal oynarken oradan kendisi düzeltir (7 Aralı
 **Nasıl çalışır (bu parçada yapılan):**
 
 - **Salep:** içecek standında, Türk kahvesi gibi **basılı tut, aralıkta bırak**; mor kupada, üstü tarçınlı. Sıcak içecek.
-  Standın üstünde aleti yok (güğüm modeli henüz yok). Açma 500 jeton, dükkân seviyesi 5, fiyat içecek fiyatı × 2,5 (Türk
+  Standın üstünde **güğümü** durur (22 Aralık 2026; bakır, pirinç kapaklı; koddan çizili, `src/sahne/SalepGugumu.tsx`). Açma 500 jeton, dükkân seviyesi 5, fiyat içecek fiyatı × 2,5 (Türk
   kahvesiyle aynı; DENEME).
 - **Adaçayı:** içecek standında, çay gibi **seç ver**; çay bardağında, çaydanlıktan. Sıcak içecek. Açma 150 jeton, seviye 2,
   fiyat × 1 (çayla aynı; DENEME).
@@ -860,7 +860,7 @@ KKM → Ayarlar'dan değişir; Kemal oynarken oradan kendisi düzeltir (7 Aralı
   **7 Aralık 2026 (öneri `ajans/kis-ikonlari`):** ekrandaki resimler Canva ikonlarıyla değişti (`public/kis/`, saydam
   PNG): Geliştir'deki kış menüsü kartları, içecek standı düğmeleri ve sipariş balonunda salep ve adaçayı, waffle süsleme
   düğmeleri ve balonda çam balı / ceviz / tarçın, helva siparişinin balonunda kâsede helva (istenen top üstünde). Tezgahtaki
-  3B kaplar ve helva tabağı koddan çizili kaldı; salep güğümü modeli yine bekliyor.
+  3B kaplar ve helva tabağı koddan çizili kaldı; salep güğümü 22 Aralık'ta geldi.
 - **Deneme dükkânı:** dört ürün açık; yalnız kışın ("Kışı göster") görünür.
 - **Denenmeyen:** gerçek telefonda denenmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) Deneme dükkânında "Kışı
   göster" ile denendi: Geliştir'deki kış menüsü, kış hedefleri, salepli içecek siparişi, kış süslü waffle, dondurmalı helva;

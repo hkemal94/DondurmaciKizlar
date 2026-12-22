@@ -69,6 +69,30 @@
       "baslik": "Yeni pulun açılışı, dört kare (soldan sağa ~0 / 0,45 / 0,7 / 1,05 sn): soluktan renkliye, hafif büyüyüp yerine oturur (öneri dalı ajans/pul-gorunum-animasyon)",
       "tarih": "2026-12-01",
       "cihaz": "telefon (yatay, 844x390), yakın plan"
+    },
+    {
+      "dosya": "salep-gugumu-model.png",
+      "baslik": "Salep güğümü modeli dört yönden; yanında çaydanlık ve cezve",
+      "tarih": "2026-12-22",
+      "cihaz": "model önizlemesi"
+    },
+    {
+      "dosya": "salep-gugumu-stand-844x390.png",
+      "baslik": "Kışın içecek standı: sağda salep güğümü (Deneme dükkânı)",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (yatay, 844x390)"
+    },
+    {
+      "dosya": "magaza-acilis-844x390.png",
+      "baslik": "Mağaza derlemesi: açılışta Deneme dükkânı yok",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (yatay, 844x390)"
+    },
+    {
+      "dosya": "magaza-ilk-gun-844x390.png",
+      "baslik": "Mağaza derlemesi: ilk gün, 0 jeton",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (yatay, 844x390)"
     }
   ],
   "logo": "public/gorseller/logo-kulahli.webp"
