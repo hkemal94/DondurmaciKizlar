@@ -1,6 +1,6 @@
 # Dondurmacı Kızlar · Yol haritası
 
-Son güncelleme: **14 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
+Son güncelleme: **22 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
 Oyun → Dondurmacı Kızlar → **Yol haritası** sekmesi onu buradan canlı okur.
 Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12);
 bu sayfa yalnız nerede olduğumuzu ve sırayı gösterir. Sıralamayı Claude
@@ -11,6 +11,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | Ufak adımlar (Kemal 22 Aralık 2026; belge 0.33; öneri `ajans/ufak-adimlar`): deneme kodunun girişi öbür üç oyundaki gibi (Ayarlar → Hakkında → Sürüm → Deneme kodu; 7 dokunuş kalktı, kod `komuta`); deneme modunda sol altta akıcılık göstergesi; telefonda deneme listesi (`docs/telefon-denemesi.md`); hatalı 3B modellerin resimli listesi (`docs/hatali-modeller.md`, model değişmedi); eski fiyat satırları düzeldi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) denendi; gerçek telefonda denenmedi |
 | Son biten | Veri sorumlusu yazıldı (Kemal 14 Aralık 2026; belge 0.29; öneri `ajans/veri-sorumlusu`): gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda Ayarlar → Hakkında ve herkese açık sayfalarda, TR + EN) `[Kemal: veri sorumlusu]` yerine **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (Kems Company kayıtlı şirket değil; Kemal bireysel geliştirici). Metinler yine TASLAK · hukuki kontrol bekliyor. Oynanış değişmedi |
 | Son biten | Tek tip "Düzada" yazımı ve marka imzası (Kemal 10 Aralık 2026; belge 0.32; öneri `ajans/duzada-yazim`): imza ("Düzada, bir Kems Company markasıdır." / "Düzada is a Kems Company brand.") yalnız Düzada adının geçtiği yere konur. Taramada farklı yazım çıkmadı; Hakkında ve hukuki metinler Düzada'yı anmıyor, imza konmadı; mağaza açıklaması henüz yok. Oyun değişmedi, yalnız belge |
 | Son biten | Onaylı pullar (Kemal 7 ve 8 Aralık 2026; belge 0.19; öneri `ajans/onayli-pullar`): Galeri → Pullar'da 2027 Ekim, Kasım, Aralık ve 4. çeyreğin büyük pulu kazanılınca kendi resmiyle görünür (Kemal'in Pul Onay Panosu'nda onayladığı dört pul; yazısız). Pullar Ocak 2027 ile başlar; bu dört pul önce 2026 diye çizilmişti, yalnız yılı değişti. Oyuncunun kaydı zaten 2027'den başladığı için kayıtta taşınan bir şey yok. Pul açılışı, eşikler, ödül değişmedi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) denendi; gerçek telefonda denenmedi. Ekran görüntüleri `docs/ekran/onayli-pullar/` |
@@ -135,11 +136,11 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 - Pul koleksiyonu ekranı (1 Aralık 2026; belge 0.19): Galeri → Pullar; 3+1 seri, kart oyunundaki `src/pul/` yapısı; görsel kaydı boş (onaylı pul yok) · bitti ([#84](https://github.com/hkemal94/DondurmaciKizlar/pull/84))
 - Pul: toplam kazanım (1 Aralık 2026, Kemal; belge 0.19): toplam sayaçlar (cihazda, "Yeni oyun" silmez), her eşik sıradaki pulu verir, Pullar'da "Sıradaki pul: X / Y …"; ayın görevi ve DENEME kuralı kalktı; eşik sayıları DENEME · birleşti [#85](https://github.com/hkemal94/DondurmaciKizlar/pull/85), 1 Aralık 2026 (`ajans/toplam-kazanim-pul`)
 - Dönem yazımı (2 Aralık 2026, Kemal): dükkân 2020'de açıldı; belgelerde "2020 sonrası" yerine "2020"; oyunda değişen yok · birleşti [#92](https://github.com/hkemal94/DondurmaciKizlar/pull/92), 2 Aralık 2026 (`ajans/dk-2020`)
-- CC0 paketlerden yeni süsler (30 Kasım 2026; Kemal: "keyfine bak sen seç"; belge 0.23): dükkânın önünde kumda denize bakan iki bank, iskele girişinde iki fener (geceleri yanar), üç çalı-çiçek öbeği; saksı yapraklı bitki oldu; Dekorasyon'da kafe köşesi (koltuk, sehpa, lambader, küçük saksı; 260 jeton, seviye 4, [Kemal] deneme değeri). Paketler: Tiny Treats Pretty Park, KayKit Furniture Bits, Tiny Treats House Plants (CC0). Kenney Nature Kit indirilemedi (erişim engeli), ağaçlar yerinde · birleşti [#83](https://github.com/hkemal94/DondurmaciKizlar/pull/83), 1 Aralık 2026 (`ajans/3b-paketler-cc0`)
+- CC0 paketlerden yeni süsler (30 Kasım 2026; Kemal: "keyfine bak sen seç"; belge 0.23): dükkânın önünde kumda denize bakan iki bank, iskele girişinde iki fener (geceleri yanar), üç çalı-çiçek öbeği; saksı yapraklı bitki oldu; Dekorasyon'da kafe köşesi (koltuk, sehpa, lambader, küçük saksı; o gün 260 jeton, 6 Aralık'tan beri 500; seviye 4). Paketler: Tiny Treats Pretty Park, KayKit Furniture Bits, Tiny Treats House Plants (CC0). Kenney Nature Kit indirilemedi (erişim engeli), ağaçlar yerinde · birleşti [#83](https://github.com/hkemal94/DondurmaciKizlar/pull/83), 1 Aralık 2026 (`ajans/3b-paketler-cc0`)
 
 ## Bilinen eksikler
 
-- Telefonda akıcılık gerçek telefonda ölçülmedi; takılırsa Ayarlar → Grafik → Düşük
+- Telefonda akıcılık gerçek telefonda ölçülmedi (deneme modundaki gösterge ve `docs/telefon-denemesi.md` bunun için); takılırsa Ayarlar → Grafik → Düşük
 - Bugünkü başlangıç dükkânının içi tezgahla dolu; halı için önce büyütmek gerekiyor
 - Çocuk müşteri yok (seçilen pakette çocuk yok)
 - Saç çeşidi az: pakette kadın için 2, erkek için 4 saç var; daha çoğu yeni model ister
@@ -149,7 +150,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 - 10.000 jeton kalkar (`GELISTIRME_JETONU` 0 olur)
 - Deneme dükkânı düğmesi kalkar
-- Gizli deneme anahtarı kalkar (belge 0.24; Ayarlar → Sürüm satırına 7 dokunuş, `para` → `denemeKodu`)
+- Gizli deneme anahtarı kalkar (belge 0.24, 0.33; Ayarlar → Hakkında → Sürüm → Deneme kodu; `src/oyun/denemeAnahtari.ts`); akıcılık göstergesi de onunla gider
 - Hesap ve bulut kayıt (E, Google ile giriş)
 - Mağaza ve bilgisayar paketi (sonra)
 
@@ -157,10 +158,11 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 - Oyunun adı (yayına yakın)
 - Kış (belge 0.25): DENEME sayıları (ay 30 gün, yaz 3 ay, kış 1 ay, haber 3 gün önce; kış saatleri hafta içi 12–21, hafta sonu 11–23; müşteri %70; oturan %80, içeriyi seçen %90; kış havası güneşli %35, çok sıcak %0, bulutlu / poyraz %35, yağmurlu %30; feribot haberi %50; gezen %40) (yazılar 6 ve 7 Aralık 2026'da Kemal'in yazılarıyla girdi)
+- Hatalı 3B modeller (`docs/hatali-modeller.md`): 12 satır; hangisi düzelsin, hangisi değişsin
 - 3B model kaynağı (süslemeler dahil): ilk deneme 30 Kasım 2026 (belge 0.23); kalsın mı, öbür yerlere yayılsın mı Kemal'in
-- Kafe köşesi: fiyat 260 ve kilit seviye 4 deneme değeri; konfor / çekicilik; adı "Kafe köşesi" kalsın mı (belge 0.23)
+- Kafe köşesi: ~~fiyat ve kilit~~ (Kemal 6 Aralık 2026: 500 jeton, seviye 4; belge 0.26); konfor / çekicilik; adı "Kafe köşesi" kalsın mı (belge 0.23)
 - Hazır ağaçlar: Kenney Nature Kit elle indirilsin mi, yoksa kodla çizilen zeytin / çam / begonvil mi kalsın (belge 0.23)
 - Pul: eşikler toplam kazanımla, 1200 müşteri, 1200 MÜKEMMEL top, 900 beş yıldızlı yorum, 250 tutulan günlük hedef (Oyun Tasarımcısı önerisi, 1 Aralık 2026; Kemal eşikleri Oyun Tasarımcısına bıraktı; oyunda ölçülmedi). Turdan tura büyüme (2. turda iki katı, 3. turda üç katı) DENEME, Kemal'in onayını bekliyor (belge 0.19, 0.19a; `src/oyun/ayarlar.json` → `pul`)
 - Para modelinin ayrıntıları (makyaj paketleri satılabilir; 5 Aralık 2026: paket eşyaları yalnız görünüş, mağaza kurulana kadar oyuna girmez, süsler hak kazanılınca istenen zaman konur, bayrak ve bayram süsleri satılır; fiyat, mağaza ve paket içerikleri açık)
 - Çalışanın, sahibin ve mekânların adları; festival adları
-- Seyyar araba: deneme sayıları (fiyat 500, kilit seviye 6, saat 3 kat, 15 oyun dakikasında bir satış, 3 çeşit, tek araba; Kemal 5 Aralık 2026: şimdilik kalsın) ve ikinci parçanın yeni DENEME sayıları (arabada sırada en çok 3 kişi; havada satış sıcak %130, bulutlu %90, yağmur %60; elle satışın kazancı %300; iki toplu külah payı %35) (belge 0.18b)
+- Seyyar araba: ~~fiyat ve kilit~~ (Kemal 6 Aralık 2026: 1000 jeton, seviye 6; belge 0.26); deneme sayıları (saat 3 kat, 15 oyun dakikasında bir satış, 3 çeşit, tek araba; Kemal 5 Aralık 2026: şimdilik kalsın) ve ikinci parçanın yeni DENEME sayıları (arabada sırada en çok 3 kişi; havada satış sıcak %130, bulutlu %90, yağmur %60; elle satışın kazancı %300; iki toplu külah payı %35) (belge 0.18b)
