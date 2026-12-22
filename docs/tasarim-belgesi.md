@@ -949,6 +949,8 @@ imza konmadı. Mağaza açıklaması henüz yok; yazılınca Düzada geçerse im
 
 ### 0.33 Deneme girişi ve akıcılık göstergesi (Kemal, 13 ve 22 Aralık 2026; öneri `ajans/ufak-adimlar`)
 
+Mağaza derlemesinde ikisi de yok (`npm run build:magaza`; 22 Aralık 2026, öneri `ajans/hukuki-ic-notlar`; `docs/deneme-girisi.md`). Web'de var.
+
 - **Deneme kodunun girişi** (Kemal, 13 Aralık: "7 kere falan basmak istemiyorum"; öbür üç oyundaki gibi): Ayarlar → Hakkında → **Sürüm**
   satırı aynı yerde açılır, içinde **Deneme kodu** düğmesi; basınca kod alanı ve **Aç**. Kod `komuta` (öbür üç oyunla aynı, büyük-küçük
   harf önemsiz; DENEME). Yanlış kodda alan sessizce kapanır. 4 haneli kod, ayrı pencere ve 7 dokunuş kalktı. Deneme modu açık olan

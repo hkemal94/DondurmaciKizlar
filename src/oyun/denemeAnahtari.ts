@@ -8,7 +8,14 @@ import { useSyncExternalStore } from 'react';
 // Deneme modunda dükkân seviyesi kilitleri (çeşit, içecek, eşya, görünüş, tabela, vitrin, ışık, parça, arazi, yardımcı)
 // açık; alırken para yine gider, exp ve seviye normal işler (kilit açmak ilerlemeyi doldurmaz). Para tarafı ayrı:
 // geliştirme jetonu (belge 0.8). Deneme dükkânından (denemeDukkani.ts, ayrı kayıt yuvası) bağımsızdır; ikisi birlikte de
-// çalışır. Gerçek bir kilit değil: kod kaynakta ve web sürümünün dosyalarında okunabilir. Yayından önce kalkar.
+// çalışır. Gerçek bir kilit değil: kod kaynakta ve web sürümünün dosyalarında okunabilir.
+//
+// Mağaza sürümünde giriş hiç yok (22 Aralık 2026; öbür üç oyundaki yöntem, docs/deneme-girisi.md): derleme ayarı
+// VITE_DENEME_GIRISI=kapali (.env.magaza, `npm run build:magaza`). O derlemede Sürüm satırı düz yazıdır, telefonda kayıtlı
+// deneme modu açılmaz; kod ve giriş paketten çıkar. Web'de (GitHub Pages, `npm run build`) giriş açık.
+
+// Derleme anında sabitlenir: mağaza derlemesinde false.
+export const DENEME_GIRISI: boolean = import.meta.env.VITE_DENEME_GIRISI !== 'kapali';
 
 export const DENEME_KODU = 'komuta'; // DENEME; öbür üç oyunla aynı
 const ANAHTAR = 'dondurmaci-kizlar-deneme-modu';
@@ -21,12 +28,13 @@ function oku(): boolean {
   }
 }
 
-let acik = typeof window !== 'undefined' ? oku() : false;
+let acik = DENEME_GIRISI && typeof window !== 'undefined' ? oku() : false;
 const dinleyenler = new Set<() => void>();
 
-export const denemeModuAcik = (): boolean => acik;
+export const denemeModuAcik = (): boolean => DENEME_GIRISI && acik;
 
 export function denemeModuAyarla(ac: boolean): void {
+  if (!DENEME_GIRISI) return;
   acik = ac;
   try {
     if (ac) localStorage.setItem(ANAHTAR, '1');
@@ -46,7 +54,7 @@ export const useDenemeModu = (): boolean =>
 
 // Kod doğruysa deneme modunu açar. Büyük-küçük harf ve baştaki, sondaki boşluk önemsiz.
 export function denemeKoduDene(kod: string): boolean {
-  if (kod.trim().toLocaleLowerCase('tr-TR') !== DENEME_KODU) return false;
+  if (!DENEME_GIRISI || kod.trim().toLocaleLowerCase('tr-TR') !== DENEME_KODU) return false;
   denemeModuAyarla(true);
   return true;
 }

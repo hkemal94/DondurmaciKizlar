@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { m } from '../metinler';
-import { useDenemeModu } from '../oyun/denemeAnahtari';
+import { DENEME_GIRISI, useDenemeModu } from '../oyun/denemeAnahtari';
 
 // Akıcılık göstergesi (22 Aralık 2026; belge 0.33): yalnız deneme modunda, ekranın altında küçük yazı.
 // Son bir saniyede kaç kare çizildi ve en uzun kare kaç milisaniye sürdü (takılma en uzun karede görünür).
 // Kapalıyken hiç çalışmaz. Oyunun kaydına yazmaz.
 export function Akicilik() {
-  return useDenemeModu() ? <Gosterge /> : null;
+  return useDenemeModu() && DENEME_GIRISI ? <Gosterge /> : null;
 }
 
 function Gosterge() {
