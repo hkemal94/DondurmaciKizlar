@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { Arayuz } from './arayuz/Arayuz';
 import { Akicilik } from './arayuz/Akicilik';
 import { SesOlaylari } from './ses/SesOlaylari';
-import { kaydiYukle, musteriDongusu, zamanIlerlet } from './oyun/durum';
+import { arkaPlanaGecti, kaydiYukle, musteriDongusu, zamanIlerlet } from './oyun/durum';
 import { bulutuBaslat } from './oyun/bulut';
 
 // Önceki oyunun kaydı varsa oradan devam edilir.
@@ -20,11 +20,22 @@ export function Uygulama() {
     let onceki = performance.now();
     const z = window.setInterval(() => {
       const simdi = performance.now();
+      // Oyun arkadayken (telefon çaldı, başka uygulama açıldı) saat ve sabır durur: sahne çizilmediği için
+      // oyuncu servis edemez, önceden dönünce gün ilerlemiş, müşteri sıkılıp sıfır yıldız vermiş oluyordu
+      if (document.hidden) {
+        onceki = simdi;
+        return;
+      }
       zamanIlerlet(simdi - onceki);
       onceki = simdi;
       musteriDongusu(simdi);
     }, 250);
-    return () => window.clearInterval(z);
+    const gorunurluk = () => arkaPlanaGecti(document.hidden);
+    document.addEventListener('visibilitychange', gorunurluk);
+    return () => {
+      window.clearInterval(z);
+      document.removeEventListener('visibilitychange', gorunurluk);
+    };
   }, []);
 
   return (

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
 import { durumuOku } from '../oyun/durum';
 import { karakterKur, karakterleriYukle, type Karakter, type Varyant } from './karakterler';
 
@@ -38,6 +39,17 @@ export function InsanKarakter({
     // ekle her çizimde yeni olabilir; yalnız görünüş değişince kur
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [anahtar]);
+  // Karakter gidince (ya da görünüşü değişince) yalnız ona ait olanlar ekran kartından silinir: iskelet dokuları,
+  // ağız, şapka. Önceden her müşteriden yaklaşık on doku kalıyor, uzun oyunda birikiyordu (23 Aralık 2026).
+  // Gövde parçaları ve malzemeler bütün karakterlerde ortak, onlara dokunulmaz.
+  useEffect(() => {
+    if (!k) return;
+    return () =>
+      k.kok.traverse((o) => {
+        if ((o as THREE.SkinnedMesh).isSkinnedMesh) (o as THREE.SkinnedMesh).skeleton.dispose();
+        else if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).geometry.dispose();
+      });
+  }, [k]);
   useFrame((_, dt) => {
     if (!k || durumuOku().duraklatildi) return;
     const ad = ANIMASYON[hareket.current];

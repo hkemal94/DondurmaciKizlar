@@ -958,6 +958,16 @@ Mağaza derlemesinde ikisi de yok (`npm run build:magaza`; 22 Aralık 2026, öne
 - **Akıcılık göstergesi:** yalnız deneme modunda, sol altta küçük yazı: son bir saniyede kaç kare çizildi, en uzun kare kaç milisaniye
   sürdü. Dokunuşu engellemez, kayda yazmaz; deneme modu kapanınca hiç çalışmaz. Godot denemesiyle karşılaştırmak için de kullanılır.
 
+### 0.34 Hata avı (23 Aralık 2026; öneri `ajans/hata-avi-23-12`)
+
+Yeni özellik yok; fiyat, süre ve denge aynı. Oyunun davranışında netleşenler:
+
+- **Kapanış:** sırada kimse kalmayınca elde altlık ya da yarım dondurma olsa da gün biter; konmuş toplar "Geri al"daki gibi küvete döner. Öndekinin istediği malzeme bittiyse müşteri kapanıştan sonra cezasız gider.
+- **Mola ve arka plan:** waffle'ın pişmesi de durur. Oyun arkadayken (telefon çaldı, başka uygulama açıldı) saat, sıra ve sabır ilerlemez.
+- **Eğitim:** ilk sipariş eğitimi yalnız oyuncu kepçenin başındayken (dondurma vitrini, arabada elle servis) işler.
+- **Dik telefon ve dar ekran:** arayüz ölçüleri ekranın değil oyunun enine ve boyuna göre (`--ekran-en`, `--ekran-boy`; stil dosyasında `vw` / `vh` yerine bunlar). Haber şeridi üstteki iki kutu grubunun arasına oturur.
+- **Denetim:** `araclar/tarayici-denetimi.cjs` (nasıl çalıştığı dosyanın başında).
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet

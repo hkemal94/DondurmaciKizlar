@@ -199,7 +199,9 @@ function GorunusEkrani() {
   useEffect(() => {
     const eski = { ...dukkanKaydirma };
     const eskiMod = duvarlar.mod;
-    ekrandaKaydir(-Math.min(340, innerWidth * 0.46) / 2, 0, innerHeight);
+    // Dik tutulan telefonda oyun çevrilidir: telefonun boyu oyunun enidir
+    const [en, boy] = matchMedia('(orientation: portrait)').matches ? [innerHeight, innerWidth] : [innerWidth, innerHeight];
+    ekrandaKaydir(-Math.min(340, en * 0.46) / 2, 0, boy);
     return () => {
       Object.assign(dukkanKaydirma, eski);
       duvarlar.mod = eskiMod;
