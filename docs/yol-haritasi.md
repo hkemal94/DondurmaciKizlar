@@ -3,7 +3,7 @@
 **Kısaca:** Dondurma dükkânı yaz ve kış menüsüyle web'de oynanıyor; şimdi ufak düzeltmeler yapılıyor.  
 **Sırada:** Oyun gerçek telefonda denenip deneme sayıları ayarlanacak.
 
-Son güncelleme: **22 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
+Son güncelleme: **23 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
 Oyun → Dondurmacı Kızlar → **Yol haritası** sekmesi onu buradan canlı okur.
 Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12);
 bu sayfa yalnız nerede olduğumuzu ve sırayı gösterir. Sıralamayı Claude
@@ -14,6 +14,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | Hata avı (23 Aralık 2026; belge 0.34; öneri `ajans/hata-avi-23-12`): elde yarım dondurmayla kapanışta gün biter; mola ve arka planda waffle yanmaz, saat ve sabır durur; eğitim yeniden açılınca waffle günü takılmaz; dik telefonda paneller ekrana sığar; 640 × 360'ta haber şeridi parayı örtmez; uzun oyunda müşteriler bellekte birikmez. Yeni denetim `araclar/tarayici-denetimi.cjs`. Bot tarayıcıda denendi; gerçek telefonda denenmedi. |
 | Son biten | Küçük işler (22 Aralık 2026; belge 0.8, 0.27; öneri `ajans/kucuk-isler-2212`): **salep güğümü** (bakır, pirinç kapaklı) kışın içecek standının üstünde; mağaza derlemesinde 10.000 jeton ve Deneme dükkânı yok, oyun 0 jetonla başlar. Web denemesi aynı. Bot tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. |
 | Son biten | Gizli deneme anahtarı mağaza derlemesinde yok (22 Aralık 2026; öneri `ajans/hukuki-ic-notlar`): `npm run build:magaza` deneme kodunu ve girişini pakete koymaz, sonda denetler. Web'de değişen yok. Gerçek telefonda denenmedi. |
 | Son biten | Ufak adımlar (Kemal 22 Aralık 2026; belge 0.33; öneri `ajans/ufak-adimlar`): deneme kodunun girişi öbür üç oyundaki gibi (Ayarlar → Hakkında → Sürüm → Deneme kodu; 7 dokunuş kalktı, kod `komuta`); deneme modunda sol altta akıcılık göstergesi; telefonda deneme listesi (`docs/telefon-denemesi.md`); hatalı 3B modellerin resimli listesi (`docs/hatali-modeller.md`, model değişmedi); eski fiyat satırları düzeldi. Bot tarayıcıda telefon boyunda (844 × 390, yatay) denendi; gerçek telefonda denenmedi |
