@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { anaSayfayaDon, devamEt, duraklat, duraklatilabilir, gezmeyeBasla, gezmeyiBitir, kayitYuvasi, useDurum } from '../oyun/durum';
+import { anaSayfayaDon, cikisKaybi, devamEt, duraklat, duraklatilabilir, gezmeyeBasla, gezmeyiBitir, kayitYuvasi, useDurum } from '../oyun/durum';
 import { fotoEkle } from '../oyun/galeri';
 import { Galeri } from './Galeri';
+import { useGeriTusu } from './geriTusu';
 import { tamEkraniDegistir, tamEkranVar, useTamEkran } from './tamEkran';
 import { m, type MetinAnahtari } from '../metinler';
 import { logoAdresi } from '../sahne/logo';
@@ -24,9 +25,11 @@ export function DuraklatDugmesi() {
 export function DuraklatMenusu({ ayarlar }: { ayarlar: () => void }) {
   const durum = useDurum();
   const [galeri, setGaleri] = useState(false);
+  const [kayip, setKayip] = useState<'kayitYok' | 'gun' | null>(null);
   const tamEkran = useTamEkran();
   if (!durum.duraklatildi || durum.gezme) return null;
   if (galeri) return <Galeri kapat={() => setGaleri(false)} />;
+  if (kayip) return <CikisOnayi kayip={kayip} kapat={() => setKayip(null)} />;
   return (
     <div className="gun-sonu-zemin">
       <div className="gun-sonu duraklat-menu" role="dialog" aria-labelledby="duraklat-baslik">
@@ -49,10 +52,39 @@ export function DuraklatMenusu({ ayarlar }: { ayarlar: () => void }) {
             {m(tamEkran ? 'duraklat.tamEkrandanCik' : 'duraklat.tamEkran')}
           </button>
         )}
-        {/* Çıkış: kaydedip giriş ekranına döner (Kemal, 15 Ekim akşam: "ana sayfa gibi düşün") */}
-        <button className="dugme" onClick={anaSayfayaDon}>
+        {/* Çıkış: kaydedip giriş ekranına döner (Kemal, 15 Ekim akşam: "ana sayfa gibi düşün"); bir şey
+            kaybolacaksa (yarım gün, kaydetmeyen tarayıcı) önce sorar (Kemal, 23 Aralık 2026) */}
+        <button
+          className="dugme"
+          onClick={() => {
+            const k = cikisKaybi();
+            if (k) setKayip(k);
+            else anaSayfayaDon();
+          }}
+        >
           {m('duraklat.cikis')}
         </button>
+      </div>
+    </div>
+  );
+}
+
+// Çıkmadan önce: neyin kaybolacağını söyler. Geri tuşu = Hayır.
+function CikisOnayi({ kayip, kapat }: { kayip: 'kayitYok' | 'gun'; kapat: () => void }) {
+  useGeriTusu(kapat);
+  return (
+    <div className="gun-sonu-zemin">
+      <div className="gun-sonu cikis-sorusu" role="dialog" aria-labelledby="cikis-onay-baslik">
+        <h2 id="cikis-onay-baslik">{m('cikis.soru')}</h2>
+        <p className="cikis-kayip">{m(kayip === 'gun' ? 'cikis.gunYarim' : 'cikis.kayitYok')}</p>
+        <div className="gun-sonu-dugmeler">
+          <button className="dugme" onClick={() => { kapat(); anaSayfayaDon(); }}>
+            {m('cikis.evet')}
+          </button>
+          <button className="dugme dugme-yeni-gun" onClick={kapat}>
+            {m('cikis.hayir')}
+          </button>
+        </div>
       </div>
     </div>
   );

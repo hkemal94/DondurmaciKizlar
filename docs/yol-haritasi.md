@@ -14,6 +14,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | Dört davranış (Kemal, 23 Aralık 2026; belge 0.35; öneri `ajans/dort-davranis`): malzemesi biten siparişin müşterisi cezasız gider; yarım kalan gün sabahki hâline döner, Çıkış bunu sorar; arka plandan dönünce mola menüsü açık gelir; tarayıcı kaydetmiyorsa çıkmadan önce uyarı. Bot tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. |
 | Son biten | Hata avı (23 Aralık 2026; belge 0.34; öneri `ajans/hata-avi-23-12`): elde yarım dondurmayla kapanışta gün biter; mola ve arka planda waffle yanmaz, saat ve sabır durur; eğitim yeniden açılınca waffle günü takılmaz; dik telefonda paneller ekrana sığar; 640 × 360'ta haber şeridi parayı örtmez; uzun oyunda müşteriler bellekte birikmez. Yeni denetim `araclar/tarayici-denetimi.cjs`. Bot tarayıcıda denendi; gerçek telefonda denenmedi. |
 | Son biten | Küçük işler (22 Aralık 2026; belge 0.8, 0.27; öneri `ajans/kucuk-isler-2212`): **salep güğümü** (bakır, pirinç kapaklı) kışın içecek standının üstünde; mağaza derlemesinde 10.000 jeton ve Deneme dükkânı yok, oyun 0 jetonla başlar. Web denemesi aynı. Bot tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. |
 | Son biten | Gizli deneme anahtarı mağaza derlemesinde yok (22 Aralık 2026; öneri `ajans/hukuki-ic-notlar`): `npm run build:magaza` deneme kodunu ve girişini pakete koymaz, sonda denetler. Web'de değişen yok. Gerçek telefonda denenmedi. |
@@ -151,7 +152,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 - Bugünkü başlangıç dükkânının içi tezgahla dolu; halı için önce büyütmek gerekiyor
 - Çocuk müşteri yok (seçilen pakette çocuk yok)
 - Saç çeşidi az: pakette kadın için 2, erkek için 4 saç var; daha çoğu yeni model ister
-- Tam ekran iPhone Safari'de yok (tarayıcı izin vermiyor; düğme orada görünmez). Gün ortasında Çıkış'a basılınca o günün sırası ve saati saklanmaz
+- Tam ekran iPhone Safari'de yok (tarayıcı izin vermiyor; düğme orada görünmez). Gün ortasında çıkılırsa gün baştan başlar, dükkân o sabahki hâline döner (belge 0.35)
 
 ## Yayından önce
 

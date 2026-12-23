@@ -968,6 +968,14 @@ Yeni özellik yok; fiyat, süre ve denge aynı. Oyunun davranışında netleşen
 - **Dik telefon ve dar ekran:** arayüz ölçüleri ekranın değil oyunun enine ve boyuna göre (`--ekran-en`, `--ekran-boy`; stil dosyasında `vw` / `vh` yerine bunlar). Haber şeridi üstteki iki kutu grubunun arasına oturur.
 - **Denetim:** `araclar/tarayici-denetimi.cjs` (nasıl çalıştığı dosyanın başında).
 
+### 0.35 Dört davranış (Kemal, 23 Aralık 2026; öneri `ajans/dort-davranis`)
+
+- **Malzemesi biten sipariş:** dükkân açıkken de müşteri yıldız vermeden gider; kayan yazı nedenini söyler. Önceden yaklaşık 12 saniye bekleyip sıfır yıldız veriyordu.
+- **Yarım kalan gün:** Çıkış, sayfanın kapanması ve yenileme aynı kurala uyar: dükkân o sabah "Güne başla"ya basıldığı hâline döner, gün baştan başlar. Para, stok, seviye, hediye eşya, yıldız ve gedikliler birlikte döner. Alışveriş yalnız sabah ve gün sonunda yapılabildiği için sabah alınanlar kalır. Görülen eğitim, albüm fotoğrafı ve takma ad gün içinde de saklanır. Gün sonu ekranına gelinmişse gün biter (0.22).
+- **Çıkış:** gün sürerken önce sorar ve ne kaybolacağını söyler (0.12'deki tek Çıkış düğmesi aynı). Sabah ve Deneme dükkânında sormaz.
+- **Arka plandan dönüş:** gün akarken mola menüsü açık gelir. Açılışta, sabah, eğitim eli ekrandayken ve gün sonunda gelmez.
+- **Kaydetmeyen tarayıcı:** Çıkış önce dükkânın kaybolacağını söyler; sekme kapanırken tarayıcının kendi sorusu çıkar (telefon tarayıcıları bunu göstermeyebilir).
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet

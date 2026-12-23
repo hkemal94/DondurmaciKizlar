@@ -1379,6 +1379,18 @@ function siparisYapilamaz() {
   return [...new Set(istenen)].some((a) => miktar(durum.stok, a) + elde.filter((x) => x === a).length < istenen.filter((x) => x === a).length);
 }
 
+// O müşteri cezasız gider: yıldız ve yorum yok, kayan yazı nedenini söyler. Dükkân açıkken de böyle
+// (Kemal, 23 Aralık 2026; önceden yaklaşık 12 saniye bekleyip sıfır yıldız veriyordu).
+function caresiziUgurla() {
+  if (!siparisYapilamaz()) return;
+  const id = ondekiMusteri()!.id;
+  guncelle({ sabirMusteri: null, musteriler: durum.musteriler.map((m) => (m.id === id ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
+  haberVer('haber.malzemeBitti');
+  window.setTimeout(() => {
+    if (!ondekiMusteri() && ekranAyariniOku().otoKamera) kameraSec('dukkan');
+  }, 1600);
+}
+
 let birikenMs = 0;
 
 // Oyun döngüsü her turda geçen süreyi verir.
@@ -1415,6 +1427,7 @@ export function zamanIlerlet(gecenMs: number) {
       guncelle({ dakika, acik: dakika < uzunluk });
       if (durum.arabada && durum.arabaModu === 'kendi') arabaSatislari(onceki, dakika);
     }
+    caresiziUgurla();
     sabirKontrol();
     return;
   }
@@ -1444,8 +1457,7 @@ export function zamanIlerlet(gecenMs: number) {
   }
   // Öndekinin istediği malzeme bittiyse (yanlış verilen dondurma stoktan düşer) beklemesinin sonu yok:
   // kapanıştan sonra sabır azalmadığı için gün hiç bitmiyordu. O da cezasız gider (23 Aralık 2026 hata avı).
-  const caresiz = siparisYapilamaz() ? ondekiMusteri()?.id : undefined;
-  if (caresiz !== undefined) guncelle({ musteriler: durum.musteriler.map((m) => (m.id === caresiz ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
+  caresiziUgurla();
   const bekleyen = durum.musteriler.some((m) => m.hal === 'sirada');
   // Elde yarım dondurma ya da yalnız seçilmiş bir altlık kalmışsa da gün biter: onu verecek müşteri
   // gelmeyecek, önceden gün sonu ekranı hiç açılmıyordu. Konmuş toplar "Geri al"daki gibi küvete döner.
@@ -1672,6 +1684,8 @@ function gunuBaslat() {
   guncelle({ hedefler: hedefleriUret(), yorumlar: [], grupZamanlari: grupZamanlariUret(), grupKalan: 0 });
   guncelle({ istasyonSecimi: false, makine: bosMakine(), yardimciIsleri: {} });
   guncelle({ hazirlik: false, sonrakiGelis: 0, sonrakiArabaGelis: 0, yerlestirme: false, seciliEsya: null, surukleme: null, tutulan: null, onizleme: null });
+  gunBasiKaydi = null;
+  gunBasiKaydi = JSON.stringify(kayitNesnesi());
   kaydet();
 }
 
@@ -2589,9 +2603,17 @@ function pismeyiSurdur() {
   pismeDurdu = null;
 }
 // Oyun arkaya geçti / öne geldi (Uygulama.tsx)
-export function arkaPlanaGecti(gizli: boolean) {
-  if (gizli) pismeyiDurdur();
-  else if (!durum.duraklatildi) pismeyiSurdur();
+// Gün akarken arkaya geçince mola verilir: dönünce mola menüsü açık gelir (Kemal, 23 Aralık 2026). Eğitim eli
+// ekrandayken, sabah, gün sonunda ve açılışta gelmez; orada yalnız saat ve sabır bekler.
+export function arkaPlanaGecti(gizli: boolean, egitimde = false) {
+  if (gizli) {
+    pismeyiDurdur();
+    if (!gunSuruyor() || egitimde || durum.duraklatildi) return;
+    // Parmak kepçedeyken ya da hamur dökerken: yarım kalan hareket bırakılır, malzeme harcanmaz
+    if (durum.asama === 'dolduruyor') guncelle({ asama: 'kepceBos', kepceKuvet: null });
+    if (durum.makine.asama === 'dokuluyor') makineGuncelle({ asama: 'bos', hazirlanan: null });
+    duraklat();
+  } else if (!durum.duraklatildi) pismeyiSurdur();
 }
 export function pismeOrani(gercek: number, d: Durum = durum) {
   if (d.makine.asama !== 'pisiyor') return 0;
@@ -3094,10 +3116,25 @@ interface Kayit {
   satislar?: number[];
 }
 
-function kaydet() {
-  // İlk kayıtta oyuncuya ID verilir ve hep aynı kalır
-  if (!durum.oyuncuId) guncelle({ oyuncuId: yeniOyuncuId() });
-  const k: Kayit = {
+// Yarım kalan gün (Kemal, 23 Aralık 2026): gün bitmeden çıkılırsa ya da sayfa kapanırsa dükkân o sabahki hâline
+// döner ve gün baştan başlar. Bunun için "Güne başla"daki kayıt saklanır; gün sürerken yapılan her kayıt onu yazar.
+// Kazanılan her şey (para, exp, hediye eşya, yıldız, gedikli) ve harcanan stok birlikte geri döner; alışveriş yalnız
+// sabah ve gün sonunda yapılabildiği için ona dokunulmaz. Yalnız kazançla ilgisi olmayanlar gün içinde de yazılır:
+// görülen eğitim, çekilen albüm fotoğrafı, çıkan feribot haberi, takma ad.
+let gunBasiKaydi: string | null = null;
+export function gunSuruyor(d: Durum = durum) {
+  return !d.acilis && !d.hazirlik && !d.gunSonu;
+}
+function kayitNesnesi(): Kayit {
+  if (gunBasiKaydi !== null && !durum.hazirlik && !durum.gunSonu)
+    return {
+      ...(JSON.parse(gunBasiKaydi) as Kayit),
+      egitimGoruldu: durum.egitimGoruldu,
+      albumAyi: durum.albumAyi,
+      feribotSon: durum.feribotSon,
+      oyuncuAdi: durum.oyuncuAdi,
+    };
+  return {
     para: durum.para,
     gun: durum.gun,
     memnuniyetler: durum.memnuniyetler.slice(-60),
@@ -3154,14 +3191,35 @@ function kaydet() {
     // bugünün satışları otomatik vitrin için yanında durur
     ...(durum.gunSonu ? { gunSonu: true, satislar: durum.satislar } : {}),
   };
+}
+
+// Tarayıcı kaydı reddettiyse (saklama kapalı, yer dolu) çıkmadan önce uyarılır
+let kayitOlmuyor = false;
+function kaydet(): boolean {
+  // İlk kayıtta oyuncuya ID verilir ve hep aynı kalır
+  if (!durum.oyuncuId) guncelle({ oyuncuId: yeniOyuncuId() });
+  const ham = JSON.stringify(kayitNesnesi());
   try {
-    const ham = JSON.stringify(k);
     localStorage.setItem(kayitAnahtari, ham);
-    // Bulut kayıt (paket E) dinliyorsa haber verilir; deneme dükkânı buluta gitmez
-    if (kayitAnahtari === KAYIT_ANAHTARI) kayitDinleyicisi?.(ham);
+    kayitOlmuyor = false;
   } catch {
     // Kayıt yapılamadı (gizli pencere vb.); oyun devam eder.
+    kayitOlmuyor = true;
+    return false;
   }
+  // Bulut kayıt (paket E) dinliyorsa haber verilir; deneme dükkânı buluta gitmez
+  if (kayitAnahtari === KAYIT_ANAHTARI) kayitDinleyicisi?.(ham);
+  return true;
+}
+// Çıkış'a basılınca neyin kaybolacağı: 'kayitYok' (tarayıcı kaydetmiyor, dükkân silinir), 'gun' (yarım gün) ya da
+// hiçbir şey. Deneme dükkânı zaten her açılışta baştan kurulur, sorulmaz.
+export function cikisKaybi(): 'kayitYok' | 'gun' | null {
+  if (denemedeMi()) return null;
+  if (!kaydet()) return 'kayitYok';
+  return gunSuruyor() ? 'gun' : null;
+}
+export function kayitsizOynaniyor() {
+  return kayitOlmuyor && !durum.acilis && !denemedeMi();
 }
 let kayitDinleyicisi: ((ham: string) => void) | null = null;
 export function kayitDinleyicisiKur(f: ((ham: string) => void) | null) {
@@ -3444,6 +3502,7 @@ export function bastanBasla() {
 function durumuSifirla() {
   birikenMs = 0;
   pismeDurdu = null;
+  gunBasiKaydi = null;
   guncelle({
     // Önceki dükkânın haberleri ve MÜKEMMEL serisi yeni açılan dükkâna taşınmasın
     haberler: [],

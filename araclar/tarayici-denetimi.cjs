@@ -1,7 +1,7 @@
 // Oyunu tarayıcıda telefon boyunda dener (23 Aralık 2026 hata avı; örnek kart oyunundaki denetim). Gerçek telefonun yerine geçmez.
 // Bakılanlar: ilk sipariş dokunarak baştan sona; elde yarım dondurma ya da biten malzemeyle kapanışta gün biter; eğitim yeniden
 // açıkken waffle ve içecek gününde saat akar; molada ve arka planda waffle, saat ve sabır durur; başka dükkâna geçince eski haber
-// kalmaz; giden müşteri ekran kartında iz bırakmaz; paneller her telefon boyunda ekranın içinde; saklama yasakken ve bozuk kayıtla oyun açılır; geri tuşu; eşya, model ve öbür görseller bulunur; konsolda hata yok.
+// kalmaz; malzemesi biten müşteri yıldızsız gider; yarım gün sabaha döner; arka plandan dönünce mola; kaydetmeyen tarayıcıda uyarı; giden müşteri ekran kartında iz bırakmaz; paneller her telefon boyunda ekranın içinde; saklama yasakken ve bozuk kayıtla oyun açılır; geri tuşu; eşya, model ve öbür görseller bulunur; konsolda hata yok.
 // Çalıştırma: npx vite --port 5173, node araclar/tarayici-denetimi.cjs   (ADRES=… başka adres, CIKTI=klasör görüntü kaydeder)
 // Oyunun durumuna kaynak dosyadan baktığı için yeni açılmış geliştirme sunucusunda çalışır (dosya değişince sunucu yeniden açılır). Playwright bu depoda kurulu
 // değildir; bilgisayarda kurulu olanı kullanır (NODE_PATH=$(npm root -g)).
@@ -226,6 +226,74 @@ const CIKTI = process.env.CIKTI;
       }
       await p.context().close();
     }
+  // 13. Dükkân açıkken malzemesi biten siparişin müşterisi yıldız vermeden gider
+  {
+    const p = await ac();
+    const s = await oyun(p, `D.yeniOyun(); D.egitimiAtla(); D.guneBasla(); await bekle(() => D.durumuOku().sabirMusteri !== null);
+      const m = D.ondekiMusteri(); D.durumuOku().stok['dondurma.' + m.siparis.kuvetler[0]] = 0; await new Promise((r) => setTimeout(r, 3000));
+      const d = D.durumuOku(); return { acik: d.acik, puan: d.gunluk.puanlar.length, yorum: d.yorumlar.length, duruyor: d.musteriler.some((x) => x.id === m.id && x.hal === 'sirada'), haber: d.haberler.some((h) => h.anahtar === 'haber.malzemeBitti') };`);
+    bekle(s.acik && s.puan === 0 && s.yorum === 0 && !s.duruyor && s.haber, `malzemesi biten sipariş cezasız gitmedi: ${JSON.stringify(s)}`);
+    await p.context().close();
+  }
+  // 14. Yarım gün: Çıkış ve sayfa yenileme aynı; para, exp, stok, hediye sabahki hâline döner, sabahın alışverişi ve görülen eğitim kalır
+  for (const nasil of ['Çıkış', 'yenileme']) {
+    const p = await ac();
+    const ozet = '(() => { const d = D.durumuOku(); return JSON.stringify([d.gun, d.para, d.exp, d.stok, d.depo, d.memnuniyetler, d.gedikliler, d.enIyiOrtalama]); })()';
+    const sabah = await oyun(p, `D.yeniOyun(); D.egitimiAtla(); D.expEkle(500, 500); D.esyaAl('saksi'); D.guneBasla(); const o = ${ozet}; await bekle(() => D.durumuOku().sabirMusteri !== null);
+      D.kameraSec('tezgah'); D.altlikSec('kulah'); D.kuveteBas(0); D.birak(); D.expEkle(3000, 3000); D.egitimiYenidenGoster(); D.egitimGor('susleme'); return o;`);
+    if (nasil === 'Çıkış') {
+      await p.locator('.duraklat-dugme').click();
+      await p.locator('.duraklat-menu .dugme').last().click();
+      await p.waitForTimeout(300);
+      await cek(p, 'cikis-onayi');
+      const onay = p.locator('.cikis-sorusu');
+      bekle(await onay.isVisible(), 'gün ortasında Çıkış sormadan çıktı');
+      if (await onay.isVisible()) {
+        await onay.locator('.dugme-yeni-gun').click();
+        bekle(await p.locator('.duraklat-menu').isVisible(), 'çıkış sorusunda Hayır molaya dönmedi');
+        await p.locator('.duraklat-menu .dugme').last().click();
+        await onay.locator('.dugme').first().click();
+      }
+    } else await p.reload();
+    await p.locator('.acilis-oyna').click();
+    const s = await oyun(p, `return { ozet: ${ozet}, egitim: D.durumuOku().egitimGoruldu, hazirlik: D.durumuOku().hazirlik }`);
+    bekle(s.ozet === sabah, `yarım gün, ${nasil}: sabah ${sabah}, sonra ${s.ozet}`);
+    bekle(s.hazirlik && s.egitim.includes('susleme'), `yarım gün, ${nasil}: görülen eğitim unutuldu`);
+    await p.context().close();
+  }
+  // 15. Arka plandan dönünce mola menüsü: yalnız gün akarken; açılışta, sabah, eğitimde ve gün sonunda gelmez
+  {
+    const p = await ac();
+    const gitGel = async () => {
+      await p.evaluate(() => window.arkaPlan(true));
+      await p.waitForTimeout(300);
+      await p.evaluate(() => window.arkaPlan(false));
+      await p.waitForTimeout(300);
+      return (await p.locator('.duraklat-menu').count()) > 0;
+    };
+    bekle(!(await gitGel()), 'arka plandan dönünce açılışta mola menüsü geldi');
+    await oyun(p, 'D.yeniOyun()');
+    bekle(!(await gitGel()), 'arka plandan dönünce sabah mola menüsü geldi');
+    await oyun(p, 'D.guneBasla(); await bekle(() => D.durumuOku().sabirMusteri !== null)');
+    bekle(!(await gitGel()), 'arka plandan dönünce eğitimde mola menüsü geldi');
+    await oyun(p, "D.egitimiAtla(); D.kameraSec('tezgah'); D.altlikSec('kulah'); D.kuveteBas(0)");
+    bekle(await gitGel(), 'arka plandan dönünce gün akarken mola menüsü gelmedi');
+    await cek(p, 'arka-plandan-donus');
+    bekle((await oyun(p, "const d = D.durumuOku(); return d.asama === 'kepceBos' && d.toplar.length === 0")), 'arkaya geçince kepçe elde kaldı');
+    await oyun(p, "D.devamEt(); D.durumuOku().dakika = 5000; D.durumuOku().musteriler.length = 0; ilerlet(3000)");
+    bekle(await oyun(p, 'return D.durumuOku().gunSonu') && !(await gitGel()), 'arka plandan dönünce gün sonunda mola menüsü geldi');
+    await p.context().close();
+  }
+  // 16. Tarayıcı kaydetmiyorsa Çıkış önce uyarır
+  for (const dil of ['tr', 'en']) {
+    const p = await ac({ boy: [640, 360], dil, once: () => { Storage.prototype.setItem = () => { throw new DOMException('Quota', 'QuotaExceededError'); }; } });
+    await oyun(p, 'D.yeniOyun(); D.duraklat()');
+    await p.locator('.duraklat-menu .dugme').last().click();
+    await p.waitForTimeout(300);
+    await cek(p, `kayit-yok-${dil}`);
+    bekle((await p.locator('.cikis-kayip').count()) === 1, 'tarayıcı kaydetmiyor, Çıkış uyarmadı');
+    await p.context().close();
+  }
   await b.close();
   const tek = [...new Set(hatalar)];
   if (tek.length) {
