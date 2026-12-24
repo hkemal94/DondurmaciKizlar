@@ -9,6 +9,8 @@ Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12)
 bu sayfa yalnız nerede olduğumuzu ve sırayı gösterir. Sıralamayı Claude
 yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
+**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunun Android paketi henüz yok; deneme iş akışı paket işi başlarken ilk adım olarak kurulur.
+
 ## Neredeyiz
 
 | | |
@@ -71,6 +73,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
+- 24 Aralık 2026 (öneri; `ajans/yayin-listesi-24-aralik`; yalnız belge): yayın listesinde bitmemiş 20 maddede sıranın kimde olduğu yazıyor. Oyunda değişen yok.
 - 24 Aralık 2026 (öneri; `ajans/yayin-listesi`; yalnız belge): KKM'nin 25 maddelik yayın listesi yazıldı (`docs/cikis-hazirlik.json`): 5 yapıldı, 3 taslak, 17 yapılmadı. Oyunda değişen yok.
 - 14 Aralık 2026 (öneri; `ajans/veri-sorumlusu`; belge 0.29): veri sorumlusu **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (Kemal, 14 Aralık). Tek kaynak `src/hukuki/hukuki.json` → `veriSorumlusu`; oyundaki ve herkese açık gizlilik, kullanım koşulları, KVKK metinleri yeniden üretildi. Çıkış tablosunda üç hukuki maddenin eksiği yalnız hukuki kontrol. Belge 7. bölümde soru cevaplandı. Ekran görüntüsü `docs/ekran-goruntuleri/veri-sorumlusu-gizlilik-844x390.png`. Denendi: `npm run build` temiz, bilgisayarda 844 × 390; gerçek telefonda denenmedi
 - 10 Aralık 2026 (öneri; `ajans/destek-eposta-kurumsal`; belge 0.31): destek e-postası **contact@kems.company** (Kemal: Kems Company'nin kurumsal postası açıldı). Ayarlar → Hakkında → Destek satırında ve gizlilik, kullanım koşulları, KVKK metinlerinde (oyunda ve herkese açık sayfalarda) yeni adres; Kemal'in kişisel adresi kalmadı. Oynanış değişmedi. Ekran görüntüsü `docs/ekran-goruntuleri/destek-eposta-kurumsal-hakkinda-844x390.png`
