@@ -1,9 +1,9 @@
 # Dondurmacı Kızlar · Yol haritası
 
-**Kısaca:** Dondurma dükkânı yaz ve kış menüsüyle web'de oynanıyor; şimdi ufak düzeltmeler yapılıyor.  
-**Sırada:** Oyun gerçek telefonda denenip deneme sayıları ayarlanacak.
+**Kısaca:** Dondurma dükkânı yaz ve kış menüsüyle web'de oynanıyor; mağazaya hazırlık başlamadı.  
+**Sırada:** Oyun gerçek telefonda denenip deneme sayıları ayarlanacak; sonra Android paketi ve mağaza hazırlığı.
 
-Son güncelleme: **23 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
+Son güncelleme: **24 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
 Oyun → Dondurmacı Kızlar → **Yol haritası** sekmesi onu buradan canlı okur.
 Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12);
 bu sayfa yalnız nerede olduğumuzu ve sırayı gösterir. Sıralamayı Claude
@@ -71,6 +71,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
+- 24 Aralık 2026 (öneri; `ajans/yayin-listesi`; yalnız belge): KKM'nin 25 maddelik yayın listesi yazıldı (`docs/cikis-hazirlik.json`): 5 yapıldı, 3 taslak, 17 yapılmadı. Oyunda değişen yok.
 - 14 Aralık 2026 (öneri; `ajans/veri-sorumlusu`; belge 0.29): veri sorumlusu **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (Kemal, 14 Aralık). Tek kaynak `src/hukuki/hukuki.json` → `veriSorumlusu`; oyundaki ve herkese açık gizlilik, kullanım koşulları, KVKK metinleri yeniden üretildi. Çıkış tablosunda üç hukuki maddenin eksiği yalnız hukuki kontrol. Belge 7. bölümde soru cevaplandı. Ekran görüntüsü `docs/ekran-goruntuleri/veri-sorumlusu-gizlilik-844x390.png`. Denendi: `npm run build` temiz, bilgisayarda 844 × 390; gerçek telefonda denenmedi
 - 10 Aralık 2026 (öneri; `ajans/destek-eposta-kurumsal`; belge 0.31): destek e-postası **contact@kems.company** (Kemal: Kems Company'nin kurumsal postası açıldı). Ayarlar → Hakkında → Destek satırında ve gizlilik, kullanım koşulları, KVKK metinlerinde (oyunda ve herkese açık sayfalarda) yeni adres; Kemal'in kişisel adresi kalmadı. Oynanış değişmedi. Ekran görüntüsü `docs/ekran-goruntuleri/destek-eposta-kurumsal-hakkinda-844x390.png`
 - 8 Aralık 2026 (öneri; `ajans/destek-eposta`; belge 0.29): destek e-postası yazıldı (Kemal, soru turu; 10 Aralık'ta contact@kems.company oldu). Ayarlar → Hakkında → Destek satırında adres; dokununca telefonun e-posta uygulaması açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda) aynı adres. Veri sorumlusu ve emeği geçenler yine `[Kemal: …]`. Oynanış değişmedi. Ekran görüntüsü `docs/ekran-goruntuleri/destek-eposta-hakkinda-844x390.png`
