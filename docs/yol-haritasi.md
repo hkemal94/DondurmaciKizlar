@@ -11,6 +11,8 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 **Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunun Android paketi henüz yok; deneme iş akışı paket işi başlarken ilk adım olarak kurulur.
 
+**Kural (Kemal, 24 Aralık 2026):** kapalı teste gitmeden önce dördü de hazır olur: AdMob kaydı ve test modu, testçi listesi, Testers Community siparişi (ödemeyi yalnız Kemal yapar), aynı paketin Kemal'in telefonunda açılması.
+
 ## Neredeyiz
 
 | | |
