@@ -1,6 +1,152 @@
 {
  "oyun": "Dondurmacı Kızlar",
- "denetim": "2026-12-08",
+ "denetim": "2026-12-24",
+ "yayin": {
+  "maddeler": {
+   "play-hesabi": {
+    "durum": "yapildi",
+    "kanit": "https://github.com/hkemal94/DK-Lite/blob/main/docs/cikis-hazirlik.json",
+    "not": "Hesap düzeyinde: DK Lite ile aynı Google Play hesabı, onaylı.",
+    "tarih": "2026-12-15"
+   },
+   "tacir-beyani": {
+    "durum": "yapildi",
+    "kanit": "https://github.com/hkemal94/DK-Lite/blob/main/docs/cikis-hazirlik.json",
+    "not": "Hesap düzeyinde: aynı hesapta 14 Aralık'ta verildi.",
+    "tarih": "2026-12-14"
+   },
+   "reklam-hesabi": {
+    "durum": "yapilmadi",
+    "not": "AdMob'da bu oyunun uygulaması açılmadı. Oyunda reklam olup olmayacağına da karar verilmedi.",
+    "tarih": "2026-12-24"
+   },
+   "reklam-odeme": {
+    "durum": "yapildi",
+    "kanit": "https://github.com/hkemal94/DK-Lite/blob/main/docs/cikis-hazirlik.json",
+    "not": "Hesap düzeyinde: DK Lite ile aynı AdMob hesabı; ödeme profili tamam.",
+    "tarih": "2026-12-15"
+   },
+   "oyun-ici": {
+    "durum": "taslak",
+    "kanit": "docs/yol-haritasi.md",
+    "not": "Menü, duraklat, titreşim, yazı boyu, yerel kayıt, TR ve EN var. Eksik: müzik geçici, bulut kaydı kapalı (Firebase kurulumu Kemal'de), ayrı Nasıl oynanır ekranı ve renk körlüğü modu yok; gerçek telefonda deneme bekliyor.",
+    "tarih": "2026-12-24"
+   },
+   "reklam-oyunda": {
+    "durum": "yapilmadi",
+    "kanit": "docs/tasarim-belgesi.md",
+    "not": "Oyunda reklam kodu yok; reklam kararı yok. Bilinen karar: görünüş paketleri satılabilir (belge, Para modeli).",
+    "tarih": "2026-12-24"
+   },
+   "reklam-onay-formu": {
+    "durum": "yapilmadi",
+    "not": "Reklam olmadığı için yok.",
+    "tarih": "2026-12-24"
+   },
+   "hukuki-sayfalar": {
+    "durum": "taslak",
+    "kanit": "https://hkemal94.github.io/DondurmaciKizlar/gizlilik.html",
+    "not": "Gizlilik, koşullar ve KVKK sayfaları açık (TR, EN) ama TASLAK; hukuki kontrol yok. Metinler reklamsız ve satışsız web sürümünü anlatıyor.",
+    "tarih": "2026-12-24"
+   },
+   "lisanslar": {
+    "durum": "taslak",
+    "kanit": "docs/lisanslar.md",
+    "not": "Oyunda Hakkında'da lisans listesi var. Emeği geçenler satırı ekranda hâlâ boş yer tutucu.",
+    "tarih": "2026-12-24"
+   },
+   "app-ads": {
+    "durum": "yapildi",
+    "kanit": "https://kems.company/app-ads.txt",
+    "not": "Dosya kems.company'de yayında, bütün oyunlar için aynı. Doğrulama mağaza sayfası açılınca.",
+    "tarih": "2026-12-24"
+   },
+   "magaza-metni": {
+    "durum": "yapilmadi",
+    "not": "Mağaza açıklaması yazılmadı; oyunun mağaza adı yayına yaklaşınca belli olacak (Kemal).",
+    "tarih": "2026-12-24"
+   },
+   "ikon": {
+    "durum": "yapildi",
+    "kanit": "public/ikon/ikon-512.png",
+    "not": "512 piksel ikon hazır; Kemal onayladı (30 Kasım).",
+    "tarih": "2026-12-24"
+   },
+   "ekran-goruntuleri": {
+    "durum": "yapilmadi",
+    "kanit": "docs/ekran-goruntuleri/liste.json",
+    "not": "Oyun ekranları var ama mağaza boyutunda set yok.",
+    "tarih": "2026-12-24"
+   },
+   "one-cikan-gorsel": {
+    "durum": "yapilmadi",
+    "not": "1024 × 500 öne çıkan görsel yok.",
+    "tarih": "2026-12-24"
+   },
+   "kategori-iletisim": {
+    "durum": "yapilmadi",
+    "not": "Kategori ve etiket seçilmedi; destek e-postası contact@kems.company hazır.",
+    "tarih": "2026-12-24"
+   },
+   "ad-aramasi": {
+    "durum": "yapilmadi",
+    "kanit": "docs/tasarim-belgesi.md",
+    "not": "Oyunun mağaza adı kesin değil; aranmadı.",
+    "tarih": "2026-12-24"
+   },
+   "veri-guvenligi": {
+    "durum": "yapilmadi",
+    "not": "Veri güvenliği formu taslağı yok. Bulut kaydı açılırsa Google girişi de beyan edilir.",
+    "tarih": "2026-12-24"
+   },
+   "yas-derecelendirmesi": {
+    "durum": "yapilmadi",
+    "not": "Yaş anketi taslağı yok.",
+    "tarih": "2026-12-24"
+   },
+   "icerik-beyanlari": {
+    "durum": "yapilmadi",
+    "not": "Uygulama içeriği beyanları taslağı yok.",
+    "tarih": "2026-12-24"
+   },
+   "android-paketi": {
+    "durum": "yapilmadi",
+    "kanit": "docs/deneme-girisi.md",
+    "not": "Telefon uygulaması paketi yok; yalnız mağaza için web derlemesi var.",
+    "tarih": "2026-12-24"
+   },
+   "yukleme-anahtari": {
+    "durum": "yapilmadi",
+    "not": "Android paketi olmadığı için anahtar da yok.",
+    "tarih": "2026-12-24"
+   },
+   "play-uygulama": {
+    "durum": "yapilmadi",
+    "not": "Play Console'da bu oyunun uygulaması oluşturulmadı.",
+    "tarih": "2026-12-24"
+   },
+   "kapali-test": {
+    "durum": "yapilmadi",
+    "not": "Başlamadı. Her yeni oyun için en az 12 testçi, 14 gün kesintisiz gerekir.",
+    "tarih": "2026-12-24"
+   },
+   "acik-yayin": {
+    "durum": "yapilmadi",
+    "not": "Kapalı testten sonra.",
+    "tarih": "2026-12-24"
+   },
+   "magaza-baglantisi": {
+    "durum": "yapilmadi",
+    "not": "Mağaza sayfası yok.",
+    "tarih": "2026-12-24"
+   }
+  },
+  "baglantilar": {
+   "oyun": "https://hkemal94.github.io/DondurmaciKizlar/",
+   "gizlilik": "https://hkemal94.github.io/DondurmaciKizlar/gizlilik.html",
+   "appAds": "https://kems.company/app-ads.txt"
+  }
+ },
  "gruplar": [
   {
    "id": "menuler",
