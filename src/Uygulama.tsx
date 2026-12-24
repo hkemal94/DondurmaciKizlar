@@ -3,7 +3,8 @@ import { useEffect } from 'react';
 import { Arayuz } from './arayuz/Arayuz';
 import { Akicilik } from './arayuz/Akicilik';
 import { SesOlaylari } from './ses/SesOlaylari';
-import { arkaPlanaGecti, kaydiYukle, musteriDongusu, zamanIlerlet } from './oyun/durum';
+import { arkaPlanaGecti, durumuOku, ilkSiparisEgitimi, kaydiYukle, kayitsizOynaniyor, musteriDongusu, zamanIlerlet } from './oyun/durum';
+import { egitimHedefi } from './arayuz/EgitimEli';
 import { bulutuBaslat } from './oyun/bulut';
 
 // Önceki oyunun kaydı varsa oradan devam edilir.
@@ -30,11 +31,17 @@ export function Uygulama() {
       onceki = simdi;
       musteriDongusu(simdi);
     }, 250);
-    const gorunurluk = () => arkaPlanaGecti(document.hidden);
+    const gorunurluk = () => arkaPlanaGecti(document.hidden, ilkSiparisEgitimi() || egitimHedefi(durumuOku(), false) !== null);
+    // Tarayıcı kaydetmiyorsa sekme kapanırken tarayıcının kendi "çıkılsın mı" sorusu çıkar
+    const kapanirken = (e: BeforeUnloadEvent) => {
+      if (kayitsizOynaniyor()) e.preventDefault();
+    };
+    window.addEventListener('beforeunload', kapanirken);
     document.addEventListener('visibilitychange', gorunurluk);
     return () => {
       window.clearInterval(z);
       document.removeEventListener('visibilitychange', gorunurluk);
+      window.removeEventListener('beforeunload', kapanirken);
     };
   }, []);
 
