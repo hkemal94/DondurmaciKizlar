@@ -7,7 +7,18 @@ const canli = () => { try { return adb('get-state').includes('device'); } catch 
 kabuk(`wm size ${AYAR.ekran.boy}; wm density ${AYAR.ekran.sikilik}`);
 if (kip !== 'ev0') await emulatorDursun();
 let tur = 0;
-if (kip.startsWith('bos')) {
+if (kip === 'ilk') {
+  // Denemenin ilk açılışı, her seferinde kayıtsız: 45 sn, ekran ağacı, görüntü
+  while (Date.now() < son && canli()) {
+    tur++;
+    try {
+      kabuk(`pm clear ${AYAR.uygulama}`); kabuk(`am start -W -n ${AYAR.uygulama}/${AYAR.etkinlik}`); await bekle(40);
+      for (let i = 0; i < 12 && !d.ekranAgaci().includes('New game'); i++) await bekle(3);
+      d.goruntu(`a-${String(tur).padStart(2, '0')}`); yaz(tur, 'tamam');
+      kabuk('input keyevent KEYCODE_HOME'); await bekle(3);
+    } catch (e) { yaz(tur, 'hata', e.message.slice(0, 120)); }
+  }
+} else if (kip.startsWith('bos')) {
   while (Date.now() < son && canli()) {
     tur++;
     try {
