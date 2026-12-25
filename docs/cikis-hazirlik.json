@@ -124,22 +124,23 @@
     "tarih": "2026-12-24"
    },
    "android-paketi": {
-    "durum": "yapilmadi",
-    "sira": "sonra",
-    "kanit": "docs/deneme-girisi.md",
-    "not": "Telefon uygulaması paketi yok; yalnız mağaza için web derlemesi var.",
-    "tarih": "2026-12-24"
+    "durum": "taslak",
+    "sira": "Kemal",
+    "kanit": "docs/magaza/android-paketi.md",
+    "not": "25 Ara: paketin iskeleti (1.0.0) hazır, reklamsız, imzasız; Android 13–16 simülatöründe açılıp oynandı. Uygulama kimliği (company.kems.dondurmacikizlar) ve telefondaki ad geçici: Kemal ilk yüklemeden önce onaylar. Gerçek telefonda açılmadı.",
+    "tarih": "2026-12-25"
    },
    "acilis-denemesi": {
-    "durum": "yapilmadi",
+    "durum": "yapildi",
     "sira": "sonra",
-    "not": "Android paketi henüz yok. Paket yapılınca imzadan önce simülatörde açılış denemesinden geçer (Kemal, 24 Aralık).",
-    "tarih": "2026-12-24"
+    "kanit": "docs/magaza/android-paketi.md",
+    "not": "Android 13–16: üç açılış (biri uçak modunda), bir dondurma ve servis, geri tuşu, kapat-aç, iki yana dönme, çıkış. Her pakette yeniden çalışır; yeşil olmadan imzalanmaz (Kemal, 24 Aralık).",
+    "tarih": "2026-12-25"
    },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
     "sira": "sonra",
-    "not": "Android paketi olmadığı için anahtar da yok.",
+    "not": "Anahtar ve sırlar yok; paket imzalanmadı. Yolu docs/magaza/android-paketi.md'de.",
     "tarih": "2026-12-24"
    },
    "play-uygulama": {

@@ -89,6 +89,7 @@ async function dondurma(d, s) {
   await s.cizildi();
   d.goruntu('4-dondurma');
   if (!(await s.dokunOlana(TEZGAHTA, `${para} > 0`, EKRAN_SN))) throw new Error('servisten sonra para gelmedi');
+  await s.cizildi();
   d.goruntu('4-servis');
   console.log(`bir dondurma servis edildi, kasada ${await s.oku(para)}`);
 }

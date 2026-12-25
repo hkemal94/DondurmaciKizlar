@@ -85,6 +85,8 @@ Yeni paket buraya eklenince oradaki liste de güncellenir. Oyunla gelen yazılı
 | three.js 0.186 | MIT |
 | React Three Fiber 9 | MIT |
 | Firebase JavaScript SDK 12 | Apache 2.0 (oyunla gelir; bulut kayıt kapalı, çalışmaz) |
+| Capacitor 9 (çekirdek, Android, App eklentisi; yalnız telefon uygulaması, çekirdeğin küçük bir parçası web'de de) | MIT |
+| AndroidX, Gradle (yalnız telefon uygulaması) | Apache 2.0 |
 | Vite 8 (derleme) | MIT |
 | TypeScript (derleme) | Apache 2.0 |
 

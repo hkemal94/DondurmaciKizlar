@@ -1,7 +1,7 @@
 # Dondurmacı Kızlar · Yol haritası
 
-**Kısaca:** Dondurma dükkânı yaz ve kış menüsüyle web'de oynanıyor; mağazaya hazırlık başlamadı.  
-**Sırada:** Oyun gerçek telefonda denenip deneme sayıları ayarlanacak; sonra Android paketi ve mağaza hazırlığı.
+**Kısaca:** Dondurma dükkânı yaz ve kış menüsüyle web'de oynanıyor; Android paketinin iskeleti hazır, simülatörde açılıyor; Play'e yüklenen bir şey yok.  
+**Sırada:** Oyun gerçek telefonda denenip deneme sayıları ayarlanacak; sonra mağaza hazırlığı ve imzalı paket.
 
 Son güncelleme: **25 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
 Oyun → Dondurmacı Kızlar → **Yol haritası** sekmesi onu buradan canlı okur.
@@ -9,7 +9,7 @@ Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12)
 bu sayfa yalnız nerede olduğumuzu ve sırayı gösterir. Sıralamayı Claude
 yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
-**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunun Android paketi henüz yok; deneme iş akışı paket işi başlarken ilk adım olarak kurulur.
+**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Bu oyunda denemeyi `.github/workflows/acilis-denemesi.yml` yapar; geçmeden imza işi çalışmaz (25 Aralık 2026).
 
 **Kural (Kemal, 24 Aralık 2026):** kapalı teste gitmeden önce dördü de hazır olur: AdMob kaydı ve test modu, testçi listesi, Testers Community siparişi (ödemeyi yalnız Kemal yapar), aynı paketin Kemal'in telefonunda açılması.
 
@@ -18,6 +18,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | Android paketinin iskeleti (25 Aralık 2026; belge 0.37; öneri `ajans/android-iskelet`): yatay uygulama, Android 13–16 simülatöründe üç açılış, bir dondurma ve servis, geri tuşu, kapat-aç, iki yana dönme, çıkış. İmza yok. Paket kimliği ve telefondaki ad Kemal'in onayını bekler. Gerçek telefonda denenmedi. |
 | Son biten | Test öncesi düzeltmeler (25 Aralık 2026; belge 0.36; öneri `ajans/test-oncesi-duzeltme`): giden müşterinin tepside kalan dondurması sonraki siparişi bozmaz (akıbeti Kemal'in cevabını bekler); Lisanslar'da doldurulmamış satır görünmez; 568 × 320'de "İpucunu geç" düğmelere binmez; inmeyen model bir kez yeniden denenir. Bot tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. |
 | Son biten | Dört davranış (Kemal, 23 Aralık 2026; belge 0.35; öneri `ajans/dort-davranis`): malzemesi biten siparişin müşterisi cezasız gider; yarım kalan gün sabahki hâline döner, Çıkış bunu sorar; arka plandan dönünce mola menüsü açık gelir; tarayıcı kaydetmiyorsa çıkmadan önce uyarı. Bot tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. |
 | Son biten | Hata avı (23 Aralık 2026; belge 0.34; öneri `ajans/hata-avi-23-12`): elde yarım dondurmayla kapanışta gün biter; mola ve arka planda waffle yanmaz, saat ve sabır durur; eğitim yeniden açılınca waffle günü takılmaz; dik telefonda paneller ekrana sığar; 640 × 360'ta haber şeridi parayı örtmez; uzun oyunda müşteriler bellekte birikmez. Yeni denetim `araclar/tarayici-denetimi.cjs`. Bot tarayıcıda denendi; gerçek telefonda denenmedi. |
@@ -76,6 +77,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
+- 25 Aralık 2026 (öneri; `ajans/android-iskelet`; belge 0.37): Android paketinin iskeleti ve imzadan önceki açılış denemesi (`docs/magaza/android-paketi.md`). Web'de değişen yok.
 - 25 Aralık 2026 (öneri; `ajans/emegi-gecenler`; belge 0.29): Lisanslar'da "Yapım" yalnız Kems Company (Kemal, 23 Aralık 2026, DK Lite; oyunlarda aynı). Yer tutucu uyarısı kalktı, ekranda değişen yok.
 - 25 Aralık 2026 (öneri; `ajans/test-oncesi-duzeltme`; belge 0.36): test öncesi denetimde çıkan dört düzeltme (tepsi, doldurulmamış satır, "İpucunu geç", inmeyen model). Tarayıcı denetimine dört bölüm eklendi.
 - 24 Aralık 2026 (öneri; `ajans/yayin-listesi-24-aralik`; yalnız belge): yayın listesinde bitmemiş 20 maddede sıranın kimde olduğu yazıyor. Oyunda değişen yok.

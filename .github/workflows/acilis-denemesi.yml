@@ -102,9 +102,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Emülatörün ekran kartı ayarı (24 Aralık 2026'da ölçüldü). "swangle_indirect" hızlı, ama Android 15 ve 16'da Cards Club'ın
-        # ekranlarını bozuk çiziyor (logonun yarısı iki kez, boş alanlar); "lavapipe" de öyle. Aynı paket "swiftshader_indirect"
-        # ile düzgün; o da yavaş ve DK Lite'ta Android 13–14'te emülatörü kapatıyordu. Oyunun değil emülatörün sorunu.
+        # Emülatörün ekran kartı ayarı (25 Aralık 2026'da bu oyunla denendi): dört sürümde de "swiftshader_indirect". Android 13–14'te
+        # "swangle_indirect" ile sahne daha yavaş çizildi, ekranın yazıları okunamadı, simülatör kapandı. Öbür oyunlarda ayar başka.
         include:
           - { api: 33, gpu: swiftshader_indirect }
           - { api: 34, gpu: swiftshader_indirect }
@@ -147,9 +146,7 @@ jobs:
       - name: Oyunu dene (açılışlar, uçak modu, bir dondurma ve servis)
         env:
           DENEME_ADI: Android API ${{ matrix.api }}
-        run: |
-          (while sleep 10; do echo "$(date +%T) $(ps -C qemu-system-x86_64-headless,qemu-system-x86_64 -o rss=,pcpu= | tr '\n' ' ') $(free -m | awk 'NR==2{print $3"/"$2}')"; done > bellek.log) &
-          node araclar/android/acilis-denemesi.mjs cikti || { K=$?; tail -5 bellek.log; ps aux --sort=-rss | head -5 | cut -c1-160; sudo dmesg | tail -15; exit $K; }
+        run: node araclar/android/acilis-denemesi.mjs cikti
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }} # yalnız kanıt: ekran görüntüleri ve günlük; sonucu değiştirmez
         with:
@@ -157,7 +154,6 @@ jobs:
           path: |
             cikti
             emulator.log
-            bellek.log
           if-no-files-found: ignore
           retention-days: 14
 

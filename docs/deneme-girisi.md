@@ -5,7 +5,7 @@ Yöntem DK Lite, Minigolf ve Cards Club'dakiyle aynı (22 Aralık 2026).
 | Derleme | Komut | Giriş |
 |---|---|---|
 | Web sürümü (GitHub Pages) | `npm run build` | **Var:** Ayarlar → Hakkında → Sürüm → Deneme kodu |
-| Mağaza paketi (ileride) | `npm run build:magaza` | **Yok** |
+| Mağaza paketi (`docs/magaza/android-paketi.md`) | `npm run build:magaza` | **Yok** |
 
 Ayar tek bir derleme değişkeni: `VITE_DENEME_GIRISI` (`src/oyun/denemeAnahtari.ts`); `kapali` ise giriş yok. `npm run build:magaza`
 onu `.env.magaza` dosyasından okur. O derlemede Sürüm satırı düz yazıdır; telefonda eskiden açık kalmış deneme modu da çalışmaz;
