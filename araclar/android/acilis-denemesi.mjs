@@ -28,6 +28,7 @@ process.on('uncaughtException', (e) => {
   process.exit(cihaz.includes('device') ? 1 : 4);
 });
 
+if (AYAR.ekran) kabuk(`wm size ${AYAR.ekran.boy}; wm density ${AYAR.ekran.sikilik}`);
 await emulatorDursun();
 kabuk('settings put secure immersive_mode_confirmations confirmed'); // Android'in "Viewing full screen" uyarısı oyunun üstünü örter
 adb('root'); // yalnız "yanıt vermiyor" kaydını (/data/anr) okuyabilmek için

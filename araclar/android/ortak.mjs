@@ -113,9 +113,22 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
       ws.send(JSON.stringify({ id, method: 'Runtime.enable' })); // saklanan hatalar cevaptan önce gelir
     });
     // Sayfadaki noktayı (css birimi) ekrandaki noktaya çevirir.
+    // Oyunun ekrandaki köşesi Android'in ekran ağacından okunur (yatayda kamera deliğinin yanı boş kalabilir). Android ağacı, sahne
+    // çizilirken bazen veremez: yeniden sorulur; hiç okunamazsa yanlış yere dokunmak yerine hata verilir. Yer değişmedikçe saklanır.
+    let kose = null;
+    const koseyiBul = async () => {
+      const ekran = await oku('`${innerWidth}x${innerHeight}`');
+      for (let i = 0; i < 20 && kose?.ekran !== ekran; i++) {
+        const b = /class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]/.exec(ekranAgaci());
+        if (b) kose = { ekran, sol: Number(b[1]), ust: Number(b[2]) };
+        else await bekle(2);
+      }
+      if (kose?.ekran !== ekran) throw new Error('oyunun ekrandaki yeri okunamadı');
+      return kose;
+    };
     const noktalar = async (...n) => {
       const k = await oku('devicePixelRatio');
-      const [sol, ust] = (/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]/.exec(ekranAgaci()) ?? [0, 0, 0]).slice(1).map(Number); // yatayda yandan da pay olabilir
+      const { sol, ust } = await koseyiBul();
       return n.map(([x, y]) => `${Math.round(x * k + sol)} ${Math.round(y * k + ust)}`).join(' ');
     };
     const surukle = async (nereden, nereye, ms = 700) => kabuk(`input swipe ${await noktalar(nereden, nereye)} ${ms}`);
@@ -177,7 +190,7 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     s.kapat();
   };
   const ekranAgaci = () => {
-    kabuk('uiautomator dump /sdcard/ekran.xml');
+    kabuk('rm -f /sdcard/ekran.xml; uiautomator dump /sdcard/ekran.xml'); // eski ağaç yeni sanılmasın
     return kabuk('cat /sdcard/ekran.xml');
   };
   return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, betikDenetimi, ekranAgaci, surec, yaz, adimAdi: (a) => (adim = a) };

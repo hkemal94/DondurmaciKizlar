@@ -11,7 +11,10 @@ export default {
   // Açılışın arkasında deniz ve dükkân hareket eder, görüntüsü her seferinde başkadır; duran ekran Hakkında'dır. `alan`: karşılaştırılan
   // bölüm (sol, üst, sağ, alt; ekranın oranı), pencerenin kenarından görünen hareketli sahne dışarıda kalır.
   ayniEkranlar: ['4-hakkinda'],
-  alan: [0.06, 0.08, 0.94, 0.92],
+  alan: [0.09, 0.17, 0.96, 0.83],
+  // Simülatörde ekran kartı yok: tam boy ekranda 3B sahne kare başına yarım saniye sürüyor, Android ekranın yazılarını okuyamıyor ve
+  // simülatör kapanıyordu. Ekran aynı düzenle (914 × 411) daha az noktayla çizilir; denenen adımlar aynı.
+  ekran: { boy: '540x1200', sikilik: 210 },
   akis: './oyun-akisi.mjs',
   // Bu pakette reklam ve satın alma yok. Reklam eklenince ilk iki satır kalkar, ödül akışı eklenir.
   yasak: {
