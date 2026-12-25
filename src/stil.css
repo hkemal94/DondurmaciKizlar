@@ -477,7 +477,10 @@ body,
   font-size: 13px;
   font-weight: 600;
   pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  /* İki kenar ayrı ayrı solar. Tek geçişte dört durak yazılmaz: Android simülatörünün yazılım çizicisi (SwiftShader) o geçişi çizerken
+     bazen çöküyor, simülatör kapanıyordu (25 Aralık 2026; docs/magaza/android-paketi.md). Görünüm aynı. */
+  mask-image: linear-gradient(90deg, transparent, #000 8%), linear-gradient(270deg, transparent, #000 8%);
+  mask-composite: intersect;
 }
 .haber-kayan {
   display: flex;
