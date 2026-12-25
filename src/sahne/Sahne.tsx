@@ -20,7 +20,6 @@ import { Musteriler } from './Musteriler';
 import { EgitimTakibi } from './EgitimTakibi';
 import { Dekorlar } from './Dekorlar';
 import { Insaat } from './Insaat';
-import { Isinma } from './Isinma';
 import { renk } from './renkler';
 import { ekrandanSahneye } from './ekranNoktasi';
 
@@ -337,8 +336,7 @@ export function Sahne() {
       // Çevrilmiş hâlde de doğru boyu ölçsün (döndürmeyi hesaba katmadan)
       resize={{ offsetSize: true }}
       events={dokunmaOlaylari}
-      // Sahne hep dolu çizilir, arkasındaki sayfa görünmez: saydamlık kapalı, telefon iki katı karıştırmaz
-      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
+      gl={{ antialias: true, powerPreference: 'high-performance' }}
       camera={{ near: 0.05, far: 900 }}
       onCreated={({ gl }) => {
         // Pastel renkler soluklaşmasın diye yumuşak ton eşleme.
@@ -348,7 +346,6 @@ export function Sahne() {
     >
       <color attach="background" args={[renk.gokUfuk]} />
       <fog attach="fog" args={[renk.gokUfuk, 90, 320]} />
-      <Isinma />
       <KameraYoneticisi />
       <FotografMakinesi />
       <Isiklar />
