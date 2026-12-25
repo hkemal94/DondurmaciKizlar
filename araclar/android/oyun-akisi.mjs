@@ -150,11 +150,10 @@ async function cikis(d) {
   // Açık ekranın kaydı. "source=" satırları Android'in eski yön istekleri günlüğüdür (kapanmış ekranları da yazar), sayılmaz.
   const kayitli = () => kabuk('dumpsys activity activities').split('\n').filter((x) => !x.includes('source=') && new RegExp(`ActivityRecord\\{[^}]*${AYAR.uygulama.replaceAll('.', '\\.')}/`).test(x));
   if (!kayitli().length) throw new Error('açık oyunun kaydı bulunamadı; çıkış denetimi boşa çalışıyor');
-  await s.dokun(CIKIS);
-  s.kapat();
   const acik = () => new RegExp(`(topResumedActivity|ResumedActivity).*${AYAR.uygulama.replaceAll('.', '\\.')}/`).test(kabuk('dumpsys activity activities'));
-  for (let i = 0; i < 15 && acik(); i++) await bekle(1);
-  if (acik()) throw new Error('"Evet"ten sonra uygulama kapanmadı');
+  if (!acik()) throw new Error('oyun önde görünmüyor; çıkış denetimi boşa çalışıyor');
+  if (!(await s.dokunOlana(CIKIS, () => !acik(), 15))) throw new Error('"Evet"ten sonra uygulama kapanmadı');
+  s.kapat();
   for (let i = 0; i < 30 && kayitli().length; i++) await bekle(2);
   d.goruntu('7-cikis-sonrasi');
   if (kayitli().length) console.log(kayitli().join('\n'));

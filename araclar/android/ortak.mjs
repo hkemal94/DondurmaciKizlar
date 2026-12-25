@@ -178,7 +178,7 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     };
     const olana = async (kosul, sn) => {
       for (const son = Date.now() + sn * 1000; Date.now() < son; ) {
-        if (await oku(kosul)) return true;
+        if (typeof kosul === 'function' ? kosul() : await oku(kosul)) return true; // işlev: sayfanın dışındaki koşul (ör. uygulama kapandı)
         await bekle(0.5);
       }
       return false;
