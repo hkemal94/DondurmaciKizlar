@@ -4,14 +4,17 @@ import { adb, bekle, denemeKur, emulatorDursun, kabuk } from './ortak.mjs';
 const [, , kip, dk] = process.argv; const d = denemeKur(AYAR, `cikti-${kip}`); const son = Date.now() + dk * 60000;
 const yaz = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const canli = () => { try { return adb('get-state').includes('device'); } catch { return false; } };
-kabuk(`wm size ${AYAR.ekran.boy}; wm density ${AYAR.ekran.sikilik}`);
+if (kip !== 'yerli') kabuk(`wm size ${AYAR.ekran.boy}; wm density ${AYAR.ekran.sikilik}`);
+yaz('ekran', kabuk('wm size; wm density').replace(/\n/g, ' '), /DisplayCutout\{insets=Rect\([^)]*\)/.exec(kabuk('dumpsys window displays'))?.[0]);
 if (kip !== 'ev0') await emulatorDursun();
 let tur = 0;
-if (kip === 'ilk') {
+if (kip === 'ilk' || kip === 'boy' || kip === 'yerli') {
   // Denemenin ilk açılışı, her seferinde kayıtsız: 45 sn, ekran ağacı, görüntü
   while (Date.now() < son && canli()) {
     tur++;
     try {
+      // boy: tam denemedeki gibi, ekran boyu her açılıştan hemen önce değişir
+      if (kip === 'boy') { kabuk('wm size reset; wm density reset'); await bekle(4); kabuk(`wm size ${AYAR.ekran.boy}; wm density ${AYAR.ekran.sikilik}`); await emulatorDursun(); }
       kabuk(`pm clear ${AYAR.uygulama}`); kabuk(`am start -W -n ${AYAR.uygulama}/${AYAR.etkinlik}`); await bekle(40);
       for (let i = 0; i < 12 && !d.ekranAgaci().includes('New game'); i++) await bekle(3);
       d.goruntu(`a-${String(tur).padStart(2, '0')}`); yaz(tur, 'tamam');
