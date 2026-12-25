@@ -106,8 +106,8 @@ jobs:
         # ekranlarını bozuk çiziyor (logonun yarısı iki kez, boş alanlar); "lavapipe" de öyle. Aynı paket "swiftshader_indirect"
         # ile düzgün; o da yavaş ve DK Lite'ta Android 13–14'te emülatörü kapatıyordu. Oyunun değil emülatörün sorunu.
         include:
-          - { api: 33, gpu: swangle_indirect }
-          - { api: 34, gpu: swangle_indirect }
+          - { api: 33, gpu: swiftshader_indirect }
+          - { api: 34, gpu: swiftshader_indirect }
           - { api: 35, gpu: swiftshader_indirect }
           - { api: 36, gpu: swiftshader_indirect }
     steps:

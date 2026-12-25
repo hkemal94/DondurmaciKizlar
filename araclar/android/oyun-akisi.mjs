@@ -149,9 +149,12 @@ async function cikis(d) {
   const acik = () => new RegExp(`(topResumedActivity|ResumedActivity).*${AYAR.uygulama.replaceAll('.', '\\.')}/`).test(kabuk('dumpsys activity activities'));
   for (let i = 0; i < 15 && acik(); i++) await bekle(1);
   if (acik()) throw new Error('"Evet"ten sonra uygulama kapanmadı');
-  await bekle(2);
+  // Ekran hemen kalkar; 3B sahnenin toplanması simülatörde sürebilir, kaydın da silinmesi beklenir
+  const kayitli = () => kabuk('dumpsys activity activities').split('\n').filter((x) => new RegExp(`ActivityRecord\\{[^}]*${AYAR.uygulama.replaceAll('.', '\\.')}/`).test(x));
+  for (let i = 0; i < 30 && kayitli().length; i++) await bekle(2);
   d.goruntu('7-cikis-sonrasi');
-  if (new RegExp(`ActivityRecord\\{[^}]*${AYAR.uygulama.replaceAll('.', '\\.')}/`).test(kabuk('dumpsys activity activities'))) throw new Error('"Evet"ten sonra uygulamanın ekranı arkada açık kaldı');
+  if (kayitli().length) console.log(kayitli().join('\n'));
+  if (kayitli().length) throw new Error('"Evet"ten sonra uygulamanın ekranı arkada açık kaldı');
 }
 
 // Düğmeyi üstündeki yazıdan bulur, seçicisini verir.
