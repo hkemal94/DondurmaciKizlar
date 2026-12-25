@@ -10,41 +10,53 @@ permissions:
 env:
   KOSU: 51826858177
 jobs:
+  paket:
+    name: paket ${{ matrix.v }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        v: [a, b, c, d, e]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - name: Çeşit
+        run: |
+          V=${{ matrix.v }}
+          case $V in a|b|e) sed -i '/<Isinma \/>/d; /import { Isinma }/d' src/sahne/Sahne.tsx;; esac
+          case $V in a|c|d|e) sed -i 's/ alpha: false,//' src/sahne/Sahne.tsx;; esac
+          case $V in d|e) printf '\nbody, #kok { background: none; }\nhtml { background: #f7e4cf; }\n' >> src/stil.css;; esac
+          git diff --stat; git diff src/sahne/Sahne.tsx | grep '^[+-]'
+      - run: npm ci && npm run build:magaza && npx cap sync android
+      - run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
+          cd android && chmod +x gradlew && ./gradlew bundleRelease --no-daemon
+          cd ..; curl -sSfL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  bundletool.jar" | sha256sum -c
+          P=$(openssl rand -hex 16); keytool -genkeypair -keystore d.jks -alias d -storepass "$P" -keypass "$P" -dname CN=d -keyalg RSA -keysize 2048 -validity 2
+          java -jar bundletool.jar build-apks --bundle=android/app/build/outputs/bundle/release/app-release.aab --output=deneme.apks --ks=d.jks --ks-key-alias=d --ks-pass="pass:$P" --key-pass="pass:$P"; rm d.jks
+      - uses: actions/upload-artifact@v7
+        with: { name: "paket-${{ matrix.v }}", path: "deneme.apks\nbundletool.jar", retention-days: 2 }
   olc:
-    name: ${{ matrix.api }} ${{ matrix.kip }} ${{ matrix.no }}
+    name: ${{ matrix.v }} ${{ matrix.no }}
+    needs: paket
     runs-on: ubuntu-latest
     timeout-minutes: 80
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 1 }
-          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 2 }
-          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 3 }
-          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 4 }
-          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 5 }
-          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 6 }
-          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 7 }
-          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 8 }
-          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 1 }
-          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 2 }
-          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 3 }
-          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 4 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 1 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 2 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 3 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 4 }
-          - { api: 33, gpu: swiftshader_indirect, kip: tam, no: 1 }
-          - { api: 33, gpu: swiftshader_indirect, kip: tam, no: 2 }
+        v: [a, b, c, d, e]
+        no: [1, 2, 3]
+        api: [34]
+        gpu: [swiftshader_indirect]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
       - uses: actions/download-artifact@v7
-        with:
-          name: deneme-paketi
-          run-id: ${{ env.KOSU }}
-          github-token: ${{ github.token }}
+        with: { name: "paket-${{ matrix.v }}" }
       - name: Emülatörü kur
         run: |
           sudo chmod 666 /dev/kvm
@@ -69,42 +81,20 @@ jobs:
           timeout 180 adb wait-for-device || { tail -30 emulator.log; exit 1; }
           for i in $(seq 1 200); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
           [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 emulator.log; exit 1; }
-          P=$(pgrep -f 'qemu-system-x86_64' | head -1); echo "PID $P"; ps -o pid,args -p $P | cut -c1-200
-          cat > g.txt <<X
-          set pagination off
-          set print thread-events off
-          handle all nostop noprint pass
-          handle SIGSEGV SIGABRT SIGBUS SIGILL SIGFPE stop print pass
-          continue
-          echo \n=== DURDU\n
-          bt 40
-          info registers
-          x/12i \$pc-24
-          thread apply all bt 8
-          source araclar/android/olcum-golge.py
-          info sharedlibrary
-          kill
-          X
-          sudo nohup gdb -q -p $P -x g.txt -batch > gdb.txt 2>&1 &
       - run: java -jar bundletool.jar install-apks --apks=deneme.apks
       - name: Ölç
         run: |
-          (while sleep 5; do P=$(pgrep -f 'qemu-system-x86_64' | head -1); [ -n "$P" ] && echo "$(date +%T) $(awk '/VmRSS|RssAnon|Threads/{printf "%s%s ",$1,$2}' /proc/$P/status) $(free -m | awk 'NR==2{print $3"/"$2}') yuk $(cut -d' ' -f1 /proc/loadavg)"; done > bellek.log) &
-          BAS=$(date +%s); : > sonuc.txt
-          for i in 1 2 3 4 5 6 7 8; do
-            [ $(( $(date +%s) - BAS )) -gt 2700 ] && break
-            adb shell pm clear company.kems.dondurmacikizlar
-            K=0; node araclar/android/acilis-denemesi.mjs cikti-$i 2>&1 | while IFS= read -r x; do echo "$(date +%T) $x"; done > cikti-$i.txt; K=${PIPESTATUS[0]}
-            echo "tur $i $([ $K = 0 ] && echo tamam) çıkış $K $(date +%T) $(grep -v Skipped cikti-$i.txt | grep -o '::error::.*' | head -2 | tr '\n' ' ' | cut -c1-200)" | tee -a sonuc.txt
-            pgrep -f 'qemu-system-x86_64' > /dev/null || break
-          done
-          for i in $(seq 30); do pgrep -x gdb > /dev/null && grep -q DURDU gdb.txt && sleep 5; done; tail -3 emulator.log; tail -3 bellek.log; grep -A28 "=== DURDU" gdb.txt | head -60; grep -B3 "=== DURDU" gdb.txt; sudo dmesg | grep -i "segfault\|oom\|killed" | tail; true
+          node araclar/android/olcum-gecici.mjs bos 32 2>&1 | grep -v 'null root\|ekran.xml' | tee sonuc.txt | tail -5
+          pip install -q pillow --break-system-packages; python3 - <<'X' | tee bos.txt
+          import glob
+          from PIL import Image
+          t={'a':[0,0],'b':[0,0]}
+          for f in sorted(glob.glob('cikti-bos/*.png')):
+              im=Image.open(f).convert('RGB').resize((60,27),Image.BOX); p=[im.getpixel((x,y)) for x in range(6,57) for y in range(5,22)]
+              o=sum(all(abs(c-d)<4 for c,d in zip(q,(247,228,207))) for q in p)/len(p); k=f.split('/')[1][0]; t[k][0]+=1; t[k][1]+=o>.05
+              if o>.05: print(f,round(o*100))
+          print('ÖZET ${{ matrix.v }} açılış', t['a'], 'sabah', t['b'])
+          X
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
-        with:
-          name: olcum-${{ matrix.api }}-${{ matrix.kip }}-${{ matrix.no }}
-          path: |
-            *.txt
-            *.log
-            cikti-*/*.png
-          retention-days: 3
+        with: { name: "olcum-${{ matrix.v }}-${{ matrix.no }}", path: "*.txt\n*.log\ncikti-bos/*0*.png", retention-days: 3 }
