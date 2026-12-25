@@ -2,8 +2,8 @@
 export default {
   uygulama: 'company.kems.dondurmacikizlar',
   etkinlik: '.MainActivity',
-  // Ana ekran gerçekten çizildi mi: ekranda bunların hepsi yazmalı (oyun ilk açılışta Türkçe).
-  girisYazilari: ['Yeni oyun', 'Yenilikler', 'Ayarlar'],
+  // Ana ekran gerçekten çizildi mi: ekranda bunların hepsi yazmalı (oyun telefonun diliyle açılır; simülatör İngilizce).
+  girisYazilari: ['New game', 'Settings', 'Save code'],
   // Paketin içinde kurucusuyla durması gereken, uygulamanın kendi sınıfları (öbürlerini aab-denetimi kendisi bulur).
   siniflar: ['company.kems.dondurmacikizlar.MainActivity'],
   enAzSinif: 3, // ekran, App eklentisi, androidx sağlayıcısı; daha azsa denetim boşa çalışıyor demektir

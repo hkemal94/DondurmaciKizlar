@@ -1,7 +1,7 @@
 // Oyunun kendi akışı, oyuncu gibi (25 Aralık 2026): yeni oyun, güne başla, ilk müşterinin külahı parmakla hazırlanır (altlık, küvete
 // basılı tut, servis), para kasaya girer; geri tuşu tezgahtan dükkâna, dükkândan molaya döner; uygulama kapatılıp uçak modunda açılınca
 // "Devam et" ile sürer; telefon öbür yana dönünce oyun da döner; geri tuşu → "Çıkmak istiyor musun?" → "Evet" uygulamayı kapatır.
-// Dokunuşlar ekrana; oyunun sayfası yalnız okunur (yazısından bulunan düğmeye bir işaret konur). Küvetin yerini oyunun kendi eğitim eli gösterir.
+// Simülatör İngilizce olduğu için oyun İngilizce açılır. Dokunuşlar ekrana; oyunun sayfası yalnız okunur (yazısından bulunan düğmeye bir işaret konur). Küvetin yerini oyunun kendi eğitim eli gösterir.
 import AYAR from './deneme-ayari.mjs';
 import { adb, bekle, kabuk } from './ortak.mjs';
 
@@ -29,7 +29,7 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
     s = await d.sayfa();
     await geriTusu(s, CIKIS);
     await geriTusu(s, '.acilis-oyna', CIKIS); // ikinci geri soruyu kapatır, oyun açık kalır
-    await bas(s, await yazili(s, 'Ayarlar', '.acilis button'), '#ayarlar-hakkinda');
+    await bas(s, await yazili(s, 'Settings', '.acilis button'), '#ayarlar-hakkinda');
     await s.oku(`document.querySelector('#ayarlar-hakkinda').scrollIntoView({ block: 'center' }); 1`);
     await bas(s, '#ayarlar-hakkinda', '.hakkinda-sayfa');
     await s.cizildi();
@@ -57,7 +57,7 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
 }
 
 async function dondurma(d, s) {
-  await guneBasla(d, s, 'Yeni oyun');
+  await guneBasla(d, s, 'New game');
   if ((await s.oku(para)) !== 0) throw new Error(`mağaza paketinde oyun 0 parayla başlamadı: ${await s.oku(para)}`);
   // İlk müşteri tezgaha gelince kamera yaklaşır, eğitim eli külahı gösterir. Eğitimde saat ve sabır durur.
   if (!(await s.olana(varMi('[data-egitim="altlik-kulah"]'), SAHNE_SN))) throw new Error('ilk müşteri tezgaha gelmedi');
@@ -96,11 +96,11 @@ async function guneBasla(d, s, yazi) {
   const dugme = await yazili(s, yazi, '.acilis-oyna');
   const once = Date.now();
   await bas(s, dugme, '.menu-seridi');
-  const basla = await yazili(s, 'Güne başla');
+  const basla = await yazili(s, 'Start the day');
   const kare = await s.oku('new Promise((r) => { const a = performance.now(); let n = 5; const k = () => (n-- ? requestAnimationFrame(k) : r((performance.now() - a) / 5)); requestAnimationFrame(k); })', 120);
   console.log(`dükkân ${Math.round((Date.now() - once) / 1000)} sn'de geldi, kare ${Math.round(kare)} ms (simülatör işlemciyle çiziyor; telefonun hızı değil)`);
   await s.cizildi();
-  d.goruntu(yazi === 'Yeni oyun' ? '4-sabah' : '5-sabah');
+  d.goruntu(yazi === 'New game' ? '4-sabah' : '5-sabah');
   if (!(await s.dokunOlana(basla, `!${varMi(basla)} && ${varMi('.duraklat-dugme')}`, EKRAN_SN))) throw new Error('"Güne başla" günü başlatmadı');
 }
 
@@ -108,7 +108,7 @@ async function guneBasla(d, s, yazi) {
 async function devam(d, s, once) {
   const simdi = await s.oku(kayit);
   if (!simdi || simdi.gun !== once.gun || simdi.oyuncuId !== once.oyuncuId || !simdi.egitimGoruldu?.includes('ilkSiparis')) throw new Error('kapatıp açınca kayıt durmuyor');
-  await guneBasla(d, s, 'Devam et');
+  await guneBasla(d, s, 'Continue');
   if ((await s.oku(para)) !== 0) throw new Error('yarım kalan gün sabahki parayla başlamadı');
   if (!(await s.olana(varMi(TEZGAHTA), SAHNE_SN))) throw new Error('kapatıp açınca müşteri tezgaha gelmedi');
   if (await s.oku(varMi('[data-egitim="altlik-kulah"]') + ` && ${varMi(KUVETTE)}`)) throw new Error('görülen eğitim yeniden çıktı');

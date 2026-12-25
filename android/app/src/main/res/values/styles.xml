@@ -11,8 +11,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
-        <!-- Yatay oyunda ekran kamera deliğinin yanına da uzanır (yoksa Android 13–14 o yana siyah şerit koyar);
-             düğmeler deliğin payı kadar içeride durur (stil.css, safe-area). -->
+        <!-- Yatay oyunda ekran kamera deliğinin yanına da uzanır. Yeni tarayıcıda (WebView 140+) oyun deliğin payını kendisi bırakır
+             (stil.css, safe-area); eskisinde Capacitor oyunu yana kaydırır, o yan bu zeminin renginde kalır. -->
         <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27">shortEdges</item>
         <item name="android:windowBackground">@color/krem</item>
     </style>
