@@ -18,6 +18,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | Paket öncesi eksikler (25 Aralık 2026; belge 0.38; öneri `ajans/paket-oncesi-eksikler`): hukuk metinleri uygulamaya da uyar (taslak), Lisanslar'da Capacitor ve AndroidX, mağaza paketinde sürüm numarası, eski tarayıcıda "Tarayıcını güncelle" sayfası. Gerçek telefonda denenmedi. |
 | Son biten | Android paketinin iskeleti (25 Aralık 2026; belge 0.37; öneri `ajans/android-iskelet`): yatay uygulama, Android 13–16 simülatöründe üç açılış, bir dondurma ve servis, geri tuşu, kapat-aç, iki yana dönme, çıkış. İmza yok. Paket kimliği ve telefondaki ad Kemal'in onayını bekler. Gerçek telefonda denenmedi. |
 | Son biten | Test öncesi düzeltmeler (25 Aralık 2026; belge 0.36; öneri `ajans/test-oncesi-duzeltme`): giden müşterinin tepside kalan dondurması sonraki siparişi bozmaz (akıbeti Kemal'in cevabını bekler); Lisanslar'da doldurulmamış satır görünmez; 568 × 320'de "İpucunu geç" düğmelere binmez; inmeyen model bir kez yeniden denenir. Bot tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. |
 | Son biten | Dört davranış (Kemal, 23 Aralık 2026; belge 0.35; öneri `ajans/dort-davranis`): malzemesi biten siparişin müşterisi cezasız gider; yarım kalan gün sabahki hâline döner, Çıkış bunu sorar; arka plandan dönünce mola menüsü açık gelir; tarayıcı kaydetmiyorsa çıkmadan önce uyarı. Bot tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. |
@@ -77,6 +78,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
+- 25 Aralık 2026 (öneri; `ajans/paket-oncesi-eksikler`; belge 0.38): hukuk metinleri, lisanslar, sürüm numarası, titreşim notu, eski tarayıcı sayfası.
 - 25 Aralık 2026 (öneri; `ajans/android-iskelet`; belge 0.37): Android paketinin iskeleti ve imzadan önceki açılış denemesi (`docs/magaza/android-paketi.md`). Web'de değişen yok.
 - 25 Aralık 2026 (öneri; `ajans/emegi-gecenler`; belge 0.29): Lisanslar'da "Yapım" yalnız Kems Company (Kemal, 23 Aralık 2026, DK Lite; oyunlarda aynı). Yer tutucu uyarısı kalktı, ekranda değişen yok.
 - 25 Aralık 2026 (öneri; `ajans/test-oncesi-duzeltme`; belge 0.36): test öncesi denetimde çıkan dört düzeltme (tepsi, doldurulmamış satır, "İpucunu geç", inmeyen model). Tarayıcı denetimine dört bölüm eklendi.

@@ -7,6 +7,8 @@ import { titresimAyarla, useTitresim, titret } from '../ses/titresim';
 import { ANIMASYONLAR, GRAFIK_KALITELERI, YAZI_BOYLARI, ekranAyariniYaz, useEkranAyari } from './ekranAyari';
 import { DENEME_GIRISI, denemeKoduDene, denemeModuAyarla, useDenemeModu } from '../oyun/denemeAnahtari';
 import { useGeriTusu } from './geriTusu';
+import { SURUM } from '../oyun/surum';
+import { TELEFON } from './telefon';
 import { DESTEK_EPOSTASI, HUKUKI_SAYFALAR, herkeseAcikAdres, hukukiSayfa, type HukukiSayfaId } from '../hukuki/hukuki';
 
 // Ayarlar (Kemal, 14 Ekim; çıkışa hazırlık 8 Aralık 2026, belge 0.29): gruplu, ferah ve kompakt.
@@ -131,7 +133,7 @@ function AyarlarIcerik({ kapat, egitimSonrasi, hakkindaAc }: { kapat: () => void
             }}
             yazi={(s) => m(s === 'acik' ? 'ayarlar.acik' : 'ayarlar.kapali')}
           />
-          <p className="gel-not">{m('titresim.not')}</p>
+          {!TELEFON && <p className="gel-not">{m('titresim.not')}</p>}
         </Grup>
       </div>
       <div className="ayar-sutun">
@@ -252,11 +254,11 @@ function Hakkinda() {
         <div className="hakkinda-oyun">{m('hakkinda.oyunAdi')}</div>
         <div className="hakkinda-sirket">{m('hakkinda.yapim')}</div>
         {/* Sürüm satırı aynı yerde açılır, içinde "Deneme kodu" düğmesi (belge 0.24; Kemal 13 Aralık 2026).
-            Deneme modu açıkken ve mağaza derlemesinde düz yazı. */}
+            Deneme modu açıkken düz yazı; mağaza derlemesinde sürüm numarası (src/oyun/surum.ts). */}
         {!DENEME_GIRISI || deneme ? (
           <div className="ekran-satir surum-satir" data-deneme="surum-satiri">
             <span>{m('ayarlar.surum')}</span>
-            <b>{m('ayarlar.surumDeger')}</b>
+            <b data-deneme="surum-numarasi">{DENEME_GIRISI ? m('ayarlar.surumDeger') : SURUM}</b>
           </div>
         ) : (
           <div className={`surum-kutu ${surumAcik ? 'acik' : ''}`}>

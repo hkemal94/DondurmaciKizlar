@@ -986,6 +986,13 @@ Yeni özellik yok; fiyat, süre ve denge aynı. Oyunun davranışında netleşen
 
 Paketin iskeleti ve simülatör denemesi; ayrıntı `docs/magaza/android-paketi.md`. Oyunun kendisi aynı. Uygulamada: ekran yatay, telefon hangi yana yatırılırsa o yöne döner; geri tuşu 0.30'daki gibi, "Evet" uygulamayı kapatır; "Tam ekran" düğmesi yok. Reklam, satın alma, Google girişi yok. Uygulama kimliği ve telefondaki ad geçici, Kemal ilk yüklemeden önce onaylar.
 
+### 0.38 Paket öncesi eksikler (25 Aralık 2026; öneri `ajans/paket-oncesi-eksikler`)
+
+- **Metinler:** gizlilik, koşullar ve KVKK web ile mağaza sürümünü ayırıyor; Google yedeklemesi yazıldı. Taslak, hukuki kontrol bekliyor.
+- **Sürüm:** mağaza paketinde Hakkında → Sürüm paketin numarası; web'de "Deneme sürümü" ve gizli deneme girişi aynı.
+- **Titreşim notu:** iPhone cümlesi telefon uygulamasında görünmez.
+- **Eski tarayıcı:** Chrome 85'ten eskisinde boş ekran yerine "Tarayıcını güncelle" sayfası.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet

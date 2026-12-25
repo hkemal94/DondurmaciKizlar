@@ -8,3 +8,5 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+// Android paketinin sürümü (vite.config.ts → src/oyun/surum.ts)
+declare const __SURUM__: string;
