@@ -976,6 +976,12 @@ Yeni özellik yok; fiyat, süre ve denge aynı. Oyunun davranışında netleşen
 - **Arka plandan dönüş:** gün akarken mola menüsü açık gelir. Açılışta, sabah, eğitim eli ekrandayken ve gün sonunda gelmez.
 - **Kaydetmeyen tarayıcı:** Çıkış önce dükkânın kaybolacağını söyler; sekme kapanırken tarayıcının kendi sorusu çıkar (telefon tarayıcıları bunu göstermeyebilir).
 
+### 0.36 Test öncesi düzeltmeler (25 Aralık 2026; öneri `ajans/test-oncesi-duzeltme`)
+
+- **Giden müşterinin tepsisi (Kemal'in cevabını bekler):** iki dondurmalı siparişin müşterisi ilk dondurma tepsideyken giderse (sıkılınca ya da malzeme bitince) tepsi boşalır, topları küvete döner. Seçenek: ziyan olur. Değişecek tek yer `src/oyun/durum.ts` → `GIDENIN_TEPSISI_STOGA_DONER`. Eldeki dondurma eskisi gibi elde kalır.
+- **İnmeyen model (web):** iki saniye sonra bir kez kendiliğinden yeniden denenir. Yine inmezse oyun o model olmadan sürer; ekranda yazı çıkmaz (uygun yazı yok).
+- **Doldurulmamış satır:** hukuk ve lisans metinlerinde `[Kemal: …]` satırı dolana kadar ekranda görünmez; mağaza derlemesi en sonda uyarır.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet

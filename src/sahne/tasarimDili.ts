@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { modelIndir } from './modelIndir';
 import { renk } from './renkler';
 import { CESITLER } from '../oyun/kuvetler';
 import { ICECEK_RENGI } from '../oyun/makine';
@@ -300,7 +301,7 @@ const yuklenenler = new Map<string, Promise<THREE.Object3D>>();
 function yukle(yol: string) {
   let s = yuklenenler.get(yol);
   if (!s) {
-    s = yukleyici.loadAsync(`${import.meta.env.BASE_URL}modeller/${yol}.glb`).then((g) => g.scene);
+    s = modelIndir(yukleyici, yol).then((g) => g.scene);
     yuklenenler.set(yol, s);
   }
   return s;

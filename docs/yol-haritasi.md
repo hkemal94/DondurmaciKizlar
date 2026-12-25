@@ -3,7 +3,7 @@
 **Kısaca:** Dondurma dükkânı yaz ve kış menüsüyle web'de oynanıyor; mağazaya hazırlık başlamadı.  
 **Sırada:** Oyun gerçek telefonda denenip deneme sayıları ayarlanacak; sonra Android paketi ve mağaza hazırlığı.
 
-Son güncelleme: **24 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
+Son güncelleme: **25 Aralık 2026**. Bu dosya her PR'da güncellenir. KKM →
 Oyun → Dondurmacı Kızlar → **Yol haritası** sekmesi onu buradan canlı okur.
 Kararların ayrıntısı `docs/tasarim-belgesi.md`'de (son turlar: bölüm 0.12);
 bu sayfa yalnız nerede olduğumuzu ve sırayı gösterir. Sıralamayı Claude
@@ -18,6 +18,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 | | |
 |---|---|
 | Aşama | Oynanabilir sürüm, büyüme, karakterler, liman ve kişiselleştirme bitti |
+| Son biten | Test öncesi düzeltmeler (25 Aralık 2026; belge 0.36; öneri `ajans/test-oncesi-duzeltme`): giden müşterinin tepside kalan dondurması sonraki siparişi bozmaz (akıbeti Kemal'in cevabını bekler); Lisanslar'da doldurulmamış satır görünmez; 568 × 320'de "İpucunu geç" düğmelere binmez; inmeyen model bir kez yeniden denenir. Bot tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. |
 | Son biten | Dört davranış (Kemal, 23 Aralık 2026; belge 0.35; öneri `ajans/dort-davranis`): malzemesi biten siparişin müşterisi cezasız gider; yarım kalan gün sabahki hâline döner, Çıkış bunu sorar; arka plandan dönünce mola menüsü açık gelir; tarayıcı kaydetmiyorsa çıkmadan önce uyarı. Bot tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. |
 | Son biten | Hata avı (23 Aralık 2026; belge 0.34; öneri `ajans/hata-avi-23-12`): elde yarım dondurmayla kapanışta gün biter; mola ve arka planda waffle yanmaz, saat ve sabır durur; eğitim yeniden açılınca waffle günü takılmaz; dik telefonda paneller ekrana sığar; 640 × 360'ta haber şeridi parayı örtmez; uzun oyunda müşteriler bellekte birikmez. Yeni denetim `araclar/tarayici-denetimi.cjs`. Bot tarayıcıda denendi; gerçek telefonda denenmedi. |
 | Son biten | Küçük işler (22 Aralık 2026; belge 0.8, 0.27; öneri `ajans/kucuk-isler-2212`): **salep güğümü** (bakır, pirinç kapaklı) kışın içecek standının üstünde; mağaza derlemesinde 10.000 jeton ve Deneme dükkânı yok, oyun 0 jetonla başlar. Web denemesi aynı. Bot tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. |
@@ -75,6 +76,7 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
+- 25 Aralık 2026 (öneri; `ajans/test-oncesi-duzeltme`; belge 0.36): test öncesi denetimde çıkan dört düzeltme (tepsi, doldurulmamış satır, "İpucunu geç", inmeyen model). Tarayıcı denetimine dört bölüm eklendi. Emeği geçenler satırı Kemal'de.
 - 24 Aralık 2026 (öneri; `ajans/yayin-listesi-24-aralik`; yalnız belge): yayın listesinde bitmemiş 20 maddede sıranın kimde olduğu yazıyor. Oyunda değişen yok.
 - 24 Aralık 2026 (öneri; `ajans/yayin-listesi`; yalnız belge): KKM'nin 25 maddelik yayın listesi yazıldı (`docs/cikis-hazirlik.json`): 5 yapıldı, 3 taslak, 17 yapılmadı. Oyunda değişen yok.
 - 14 Aralık 2026 (öneri; `ajans/veri-sorumlusu`; belge 0.29): veri sorumlusu **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (Kemal, 14 Aralık). Tek kaynak `src/hukuki/hukuki.json` → `veriSorumlusu`; oyundaki ve herkese açık gizlilik, kullanım koşulları, KVKK metinleri yeniden üretildi. Çıkış tablosunda üç hukuki maddenin eksiği yalnız hukuki kontrol. Belge 7. bölümde soru cevaplandı. Ekran görüntüsü `docs/ekran-goruntuleri/veri-sorumlusu-gizlilik-844x390.png`. Denendi: `npm run build` temiz, bilgisayarda 844 × 390; gerçek telefonda denenmedi
