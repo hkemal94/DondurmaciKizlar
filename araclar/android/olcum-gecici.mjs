@@ -7,11 +7,13 @@ const canli = () => { try { return adb('get-state').includes('device'); } catch 
 kabuk(`wm size ${AYAR.ekran.boy}; wm density ${AYAR.ekran.sikilik}`);
 if (kip !== 'ev0') await emulatorDursun();
 let tur = 0;
-if (kip === 'bos') {
+if (kip.startsWith('bos')) {
   while (Date.now() < son && canli()) {
     tur++;
     try {
-      kabuk('input keyevent KEYCODE_HOME'); await bekle(3); kabuk(`am force-stop ${AYAR.uygulama}`); await bekle(2); kabuk(`am start -W -n ${AYAR.uygulama}/${AYAR.etkinlik}`); await bekle(22);
+      kabuk('input keyevent KEYCODE_HOME'); await bekle(3); kabuk(`am force-stop ${AYAR.uygulama}`); await bekle(2); kabuk(`am start -W -n ${AYAR.uygulama}/${AYAR.etkinlik}`); await bekle(kip === 'bosA' ? 8 : 22);
+      if (kip === 'bosA') for (let i = 0; i < 12 && !d.ekranAgaci().includes('New game') && !d.ekranAgaci().includes('Continue'); i++) await bekle(3);
+      if (kip === 'bosA') await bekle(5);
       d.goruntu(`a-${String(tur).padStart(2, '0')}`);
       const s = await d.sayfa(); await s.oku(`document.querySelector('.acilis-oyna').click()`, 60); await bekle(10); await s.cizildi();
       d.goruntu(`b-${String(tur).padStart(2, '0')}`); s.kapat(); yaz(tur, 'tamam');
