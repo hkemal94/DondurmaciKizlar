@@ -8,7 +8,7 @@ permissions:
   contents: read
   actions: read
 env:
-  KOSU: 51794091968
+  KOSU: 51817512327
 jobs:
   olc:
     name: ${{ matrix.api }} ${{ matrix.kip }} ${{ matrix.no }}
