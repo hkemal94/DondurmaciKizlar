@@ -15,6 +15,9 @@ export default {
   // Simülatörde ekran kartı yok: tam boy ekranda 3B sahne kare başına yarım saniye sürüyor, Android ekranın yazılarını okuyamıyor ve
   // simülatör kapanıyordu. Ekran aynı düzenle (914 × 411) daha az noktayla çizilir; denenen adımlar aynı.
   ekran: { boy: '540x1200', sikilik: 210 },
+  // 3B sahnenin görünmesi gereken ekranlar: sahnenin yerinde sayfanın zemini (bu renk) varsa kırmızı.
+  sahneEkranlari: ['1-ilk-acilis', '2-ikinci-acilis', '3-ucak-modu', '4-sabah', '4-tezgah', '4-dondurma', '4-servis', '5-sabah', '5-tezgah'],
+  zemin: [247, 228, 207],
   akis: './oyun-akisi.mjs',
   // Bu pakette reklam ve satın alma yok. Reklam eklenince ilk iki satır kalkar, ödül akışı eklenir.
   yasak: {

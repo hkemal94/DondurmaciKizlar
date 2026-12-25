@@ -56,10 +56,13 @@ Ekran kartı yok, 3B'yi işlemci çizer (kare başına 0,2–0,8 saniye); **oyun
 
 - ekran aynı düzenle (914 × 411) daha az noktayla çizilir; bekleme süreleri uzundur;
 - parmağın basması ile kalkması sayfaya yarım saniyeden uzun arayla varırsa tarayıcı bunu "uzun basma" sayar; yalnız o zaman yeniden dokunulur;
-- tezgah ekranda uzun kalınca simülatörün kendi çizicisi çöküyordu (oyun değil; günlükte emülatörün RenderThread'i). Deneme ekranı işi bitince ana
-  ekrana çıkar. Simülatör yine de kapanırsa deneme **geçmiş sayılmaz**, yeniden çalıştırılır.
+- simülatör yine de kapanırsa deneme **geçmiş sayılmaz**; iş, simülatörün nasıl bittiğini yazar ("Simülatör nasıl bitti").
 
 Açılış ekranının arkasında deniz ve insanlar hareket ettiği için dört sürümün görüntü karşılaştırması duran Hakkında ekranıyla yapılır.
+
+## Simülatör neden kapanıyordu (25 Aralık 2026)
+
+@@OLCUM@@
 
 ## Metinler (25 Aralık 2026'da uygulamaya da uyduruldu; TASLAK, hukuki kontrol bekliyor)
 

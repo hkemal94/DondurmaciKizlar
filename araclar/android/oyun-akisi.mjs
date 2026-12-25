@@ -54,8 +54,6 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
     await d.ac('5-devam', 20);
     s = await d.sayfa();
     await devam(d, s, once);
-    kabuk('input keyevent KEYCODE_HOME'); // çizim dursun; tezgah ekranda uzun kalınca simülatörün çizicisi çöküyor (RenderThread)
-    await bekle(5);
     s.kapat();
     await ucak(false);
   });

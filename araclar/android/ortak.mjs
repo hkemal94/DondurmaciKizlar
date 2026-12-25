@@ -56,6 +56,9 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     const p = surec();
     const atlanan = g.split('\n').filter((s) => s.split(/\s+/)[2] === p).join('\n').match(/Skipped \d+ frames/g) ?? [];
     if (atlanan.length) console.log(`${adim}: ${atlanan.join(', ')}`);
+    // Uygulamanın en uzun karesi (ms): hata değil, izlenen sayı. Android 14, ekran kartı 4 saniye yetişemezse "yanıt vermiyor" der.
+    const uzun = Math.max(0, ...g.split('\n').filter((s) => s.includes('Davey!') && s.split(/\s+/)[2] === p).map((s) => Number(/duration=(\d+)/.exec(s)?.[1] ?? 0)));
+    if (uzun) console.log(`${adim}: en uzun kare ${uzun} ms`);
     return g;
   };
 
@@ -63,7 +66,7 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
   const ac = async (ad, sn) => {
     adim = ad;
     console.log(`== ${ad}`);
-    // Önce ana ekrana çıkılır: çizim sürerken kapatmak simülatörün ekran kartı taklidini bozuyor ("bad color buffer"), simülatör kapanıyordu.
+    // Oyuncu gibi önce ana ekrana çıkılır, sonra kapatılır.
     kabuk('input keyevent KEYCODE_HOME');
     await bekle(4);
     kabuk(`am force-stop ${uygulama}`);

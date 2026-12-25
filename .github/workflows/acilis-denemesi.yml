@@ -134,7 +134,7 @@ jobs:
       - name: Emülatörü aç
         timeout-minutes: 12
         run: |
-          nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -feature -HardwareDecoder -gpu ${{ matrix.gpu }} -memory 4096 -cores 4 > emulator.log 2>&1 &
+          (nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -feature -HardwareDecoder -gpu ${{ matrix.gpu }} -memory 4096 -cores 4; echo "SİMÜLATÖR BİTTİ, çıkış kodu $? $(date +%T)") > emulator.log 2>&1 &
           timeout 120 adb wait-for-device || { cat emulator.log; exit 1; }
           for i in $(seq 1 160); do
             [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break
@@ -147,6 +147,12 @@ jobs:
         env:
           DENEME_ADI: Android API ${{ matrix.api }}
         run: node araclar/android/acilis-denemesi.mjs cikti
+      - name: Simülatör nasıl bitti (yalnız kırmızıda; docs/magaza/android-paketi.md)
+        if: failure()
+        run: |
+          grep "SİMÜLATÖR BİTTİ" emulator.log || echo "simülatör ayakta" # 139: bellek hatasıyla çöktü, 137: bellek yetmedi ya da kapatıldı
+          sudo dmesg | grep -i "segfault\|out of memory\|killed process" | tail -5 || true
+          free -m
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }} # yalnız kanıt: ekran görüntüleri ve günlük; sonucu değiştirmez
         with:

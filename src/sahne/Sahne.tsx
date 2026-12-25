@@ -337,7 +337,8 @@ export function Sahne() {
       // Çevrilmiş hâlde de doğru boyu ölçsün (döndürmeyi hesaba katmadan)
       resize={{ offsetSize: true }}
       events={dokunmaOlaylari}
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
+      // Sahne hep dolu çizilir, arkasındaki sayfa görünmez: saydamlık kapalı, telefon iki katı karıştırmaz
+      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
       camera={{ near: 0.05, far: 900 }}
       onCreated={({ gl }) => {
         // Pastel renkler soluklaşmasın diye yumuşak ton eşleme.

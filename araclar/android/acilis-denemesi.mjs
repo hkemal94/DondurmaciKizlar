@@ -28,7 +28,19 @@ process.on('uncaughtException', (e) => {
   process.exit(cihaz.includes('device') ? 1 : 4);
 });
 
-if (AYAR.ekran) kabuk(`wm size ${AYAR.ekran.boy}; wm density ${AYAR.ekran.sikilik}`);
+if (AYAR.ekran) {
+  // Android 13 simülatörü, ekran boyu değişince kamera deliğini bazen unutuyor; oyun o zaman daha geniş çizilir, dört sürümün görüntüsü
+  // karşılaştırılamaz. Delik görünmüyorsa boy yeniden ayarlanır (oyunu değil, denemenin ekranını düzeltir).
+  for (let i = 0; i < 6; i++) {
+    kabuk(`wm size ${AYAR.ekran.boy}; wm density ${AYAR.ekran.sikilik}`);
+    await bekle(4);
+    const delik = /DisplayCutout\{insets=Rect\((\d+), (\d+) - (\d+), (\d+)\)/.exec(kabuk('dumpsys window displays'));
+    console.log(`ekran ${AYAR.ekran.boy}, kamera deliği payı ${delik ? delik.slice(1).join(',') : 'okunamadı'}`);
+    if (!delik || delik.slice(1).some((n) => n !== '0')) break;
+    kabuk('wm size reset; wm density reset');
+    await bekle(4);
+  }
+}
 await emulatorDursun();
 kabuk('settings put secure immersive_mode_confirmations confirmed'); // Android'in "Viewing full screen" uyarısı oyunun üstünü örter
 adb('root'); // yalnız "yanıt vermiyor" kaydını (/data/anr) okuyabilmek için
