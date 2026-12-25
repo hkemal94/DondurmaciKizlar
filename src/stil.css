@@ -477,8 +477,9 @@ body,
   font-size: 13px;
   font-weight: 600;
   pointer-events: none;
-  /* Sol ve sağ yarı ayrı ayrı solar (eni %51: ortada boşluk kalmaz). Tek geçişte dört durak yazılmaz: Android simülatörünün yazılım çizicisi (SwiftShader) o geçişi çizerken
-     bazen çöküyor, simülatör kapanıyordu (25 Aralık 2026; docs/magaza/android-paketi.md). Görünüm aynı. */
+  /* Sol ve sağ yarı ayrı ayrı solar (eni %51: ortada boşluk kalmaz). Tek geçişte dört durak yazılmaz: Android
+     simülatörünün yazılım çizicisi (SwiftShader) o geçişi çizerken bazen çöküyor, simülatör kapanıyordu
+     (25 Aralık 2026; docs/magaza/android-paketi.md). Görünüm gözle aynı. */
   mask-image: linear-gradient(90deg, transparent, #000 15.7%), linear-gradient(270deg, transparent, #000 15.7%);
   mask-size: 51% 100%;
   mask-position: left, right;
