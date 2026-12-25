@@ -49,6 +49,8 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
     await d.ac('5-devam', 20);
     s = await d.sayfa();
     await devam(d, s, once);
+    kabuk('input keyevent KEYCODE_HOME'); // çizim dursun; tezgah ekranda uzun kalınca simülatörün çizicisi çöküyor (RenderThread)
+    await bekle(5);
     s.kapat();
     await ucak(false);
   });
@@ -144,13 +146,14 @@ async function cikis(d) {
   await geriTusu(s, CIKIS);
   await s.cizildi();
   d.goruntu('7-cikis-sorusu');
+  // Açık ekranın kaydı. "source=" satırları Android'in eski yön istekleri günlüğüdür (kapanmış ekranları da yazar), sayılmaz.
+  const kayitli = () => kabuk('dumpsys activity activities').split('\n').filter((x) => !x.includes('source=') && new RegExp(`ActivityRecord\\{[^}]*${AYAR.uygulama.replaceAll('.', '\\.')}/`).test(x));
+  if (!kayitli().length) throw new Error('açık oyunun kaydı bulunamadı; çıkış denetimi boşa çalışıyor');
   await s.dokun(CIKIS);
   s.kapat();
   const acik = () => new RegExp(`(topResumedActivity|ResumedActivity).*${AYAR.uygulama.replaceAll('.', '\\.')}/`).test(kabuk('dumpsys activity activities'));
   for (let i = 0; i < 15 && acik(); i++) await bekle(1);
   if (acik()) throw new Error('"Evet"ten sonra uygulama kapanmadı');
-  // Ekran hemen kalkar; 3B sahnenin toplanması simülatörde sürebilir, kaydın da silinmesi beklenir
-  const kayitli = () => kabuk('dumpsys activity activities').split('\n').filter((x) => new RegExp(`ActivityRecord\\{[^}]*${AYAR.uygulama.replaceAll('.', '\\.')}/`).test(x));
   for (let i = 0; i < 30 && kayitli().length; i++) await bekle(2);
   d.goruntu('7-cikis-sonrasi');
   if (kayitli().length) console.log(kayitli().join('\n'));

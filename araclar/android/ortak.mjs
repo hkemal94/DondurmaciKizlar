@@ -163,8 +163,9 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
           addEventListener('pointerdown', (e) => ((b.an = e.timeStamp), (b.geldi = performance.now())), true);
           for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => (b.sure = Math.max(e.timeStamp - b.an, performance.now() - b.geldi)), true); })()`);
         await dokun(secici);
-        if (await olana(kosul, sn)) return true;
+        if (await olana(kosul, 10)) return true;
         const sure = Math.round(await oku('window.denemeBasma.sure'));
+        if (sure < UZUN_BASMA_MS && (await olana(kosul, sn))) return true;
         console.log(`${secici}: sonuç gelmedi; basma süresi ${sure} ms; sayfaya gelen: ${(await oku('window.denemeBasma.olay.join(" | ")')) || 'hiçbir dokunuş'}`);
         if (sure < UZUN_BASMA_MS) return false;
       }
