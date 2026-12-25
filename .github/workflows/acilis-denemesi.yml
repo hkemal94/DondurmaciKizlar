@@ -147,7 +147,9 @@ jobs:
       - name: Oyunu dene (açılışlar, uçak modu, bir dondurma ve servis)
         env:
           DENEME_ADI: Android API ${{ matrix.api }}
-        run: node araclar/android/acilis-denemesi.mjs cikti
+        run: |
+          (while sleep 10; do echo "$(date +%T) $(ps -C qemu-system-x86_64-headless,qemu-system-x86_64 -o rss=,pcpu= | tr '\n' ' ') $(free -m | awk 'NR==2{print $3"/"$2}')"; done > bellek.log) &
+          node araclar/android/acilis-denemesi.mjs cikti || { K=$?; tail -5 bellek.log; ps aux --sort=-rss | head -5 | cut -c1-160; sudo dmesg | tail -15; exit $K; }
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }} # yalnız kanıt: ekran görüntüleri ve günlük; sonucu değiştirmez
         with:
@@ -155,6 +157,7 @@ jobs:
           path: |
             cikti
             emulator.log
+            bellek.log
           if-no-files-found: ignore
           retention-days: 14
 
