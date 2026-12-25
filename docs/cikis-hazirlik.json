@@ -58,7 +58,7 @@
     "durum": "taslak",
     "sira": "Ajans",
     "kanit": "docs/lisanslar.md",
-    "not": "Oyunda Hakkında'da lisans listesi var. Emeği geçenler satırı ekranda hâlâ boş yer tutucu.",
+    "not": "Oyunda Hakkında'da lisans listesi var. Emeği geçenler: yalnız Kems Company (Kemal, 23 Aralık, DK Lite; oyunlarda aynı).",
     "tarih": "2026-12-24"
    },
    "app-ads": {
@@ -361,8 +361,8 @@
     {
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
-     "durum": "yarim",
-     "not": "Oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den): 3B model paketleri CC0, Poppins OFL, Canva yapay zekâ görselleri notu, kodla kurulan modeller, sesler kodla üretilir, yazılım lisansları. Eksik: [Kemal: emeği geçenler] adları"
+     "durum": "var",
+     "not": "Oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den): 3B model paketleri CC0, Poppins OFL, Canva yapay zekâ görselleri notu, kodla kurulan modeller, sesler kodla üretilir, yazılım lisansları. Emeği geçenler: yalnız Kems Company (Kemal, 23 Aralık 2026, DK Lite; oyunlarda aynı)"
     }
    ]
   },
