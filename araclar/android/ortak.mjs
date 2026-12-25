@@ -63,8 +63,11 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
   const ac = async (ad, sn) => {
     adim = ad;
     console.log(`== ${ad}`);
+    // Önce ana ekrana çıkılır: çizim sürerken kapatmak simülatörün ekran kartı taklidini bozuyor ("bad color buffer"), simülatör kapanıyordu.
+    kabuk('input keyevent KEYCODE_HOME');
+    await bekle(4);
     kabuk(`am force-stop ${uygulama}`);
-    await bekle(2);
+    await bekle(3);
     kabuk('logcat -b all -c');
     console.log(kabuk(`am start -W -n ${uygulama}/${etkinlik}`).match(/(LaunchState|TotalTime).*/g)?.join(' · ') ?? 'açılış bilgisi yok');
     await bekle(5);
@@ -149,15 +152,16 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
       kabuk(`input tap ${n}`);
     };
     // Dokunur, `kosul` gerçekleşene kadar bekler. Simülatör çok yavaşsa parmağın basması ile kalkması arasına yarım saniye
-    // girer; tarayıcı bunu "uzun basma" sayar, düğmeye tıklanmamış olur (24 Aralık 2026). Basma süresi sayfada ölçülür; yalnız
+    // girer; tarayıcı bunu "uzun basma" sayar, düğmeye tıklanmamış olur (24 Aralık 2026). Basma süresi sayfada ölçülür (ikisinin sayfaya
+    // varışı arasındaki süre de: 3B sahne çizilirken ikisi aynı anda basılıp 0,6 sn arayla varıyor); yalnız
     // uzun basma olduysa yeniden dokunulur. Kısa dokunuştan sonra koşul gerçekleşmezse oyunun hatasıdır.
     const dokunOlana = async (secici, kosul, sn) => {
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < 8; i++) {
         await oku(`(() => { const b = (window.denemeBasma ??= {}); b.sure = 0; b.olay = []; if (b.kurulu) return; b.kurulu = true;
           for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'touchend', 'touchcancel', 'click']) addEventListener(t, (e) => { const n = e.changedTouches?.[0] ?? e;
             b.olay.push([t, Math.round(n.clientX) + ',' + Math.round(n.clientY), e.target?.className || e.target?.tagName, Math.round(e.timeStamp), Math.round(performance.now())].join(' ')); }, true);
-          addEventListener('pointerdown', (e) => (b.an = e.timeStamp), true);
-          for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => (b.sure = e.timeStamp - b.an), true); })()`);
+          addEventListener('pointerdown', (e) => ((b.an = e.timeStamp), (b.geldi = performance.now())), true);
+          for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => (b.sure = Math.max(e.timeStamp - b.an, performance.now() - b.geldi)), true); })()`);
         await dokun(secici);
         if (await olana(kosul, sn)) return true;
         const sure = Math.round(await oku('window.denemeBasma.sure'));

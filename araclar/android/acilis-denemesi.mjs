@@ -40,11 +40,11 @@ async function acilis(ad, sn) {
   const once = d.hatalar.length;
   await d.ac(ad, sn);
   let eksik = AYAR.girisYazilari;
-  for (let i = 0; i < 10 && eksik.length; i++) {
+  for (let i = 0; i < 40 && eksik.length; i++) {
     const agac = d.ekranAgaci();
     d.yaz(`${ad}.xml`, agac);
     eksik = AYAR.girisYazilari.filter((y) => !agac.includes(`text="${y}"`));
-    if (eksik.length) await bekle(5);
+    if (eksik.length) await bekle(3);
   }
   d.goruntu(ad);
   d.gunlukBak();
