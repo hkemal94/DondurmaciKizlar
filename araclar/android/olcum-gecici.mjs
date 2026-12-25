@@ -7,7 +7,24 @@ const canli = () => { try { return adb('get-state').includes('device'); } catch 
 kabuk(`wm size ${AYAR.ekran.boy}; wm density ${AYAR.ekran.sikilik}`);
 if (kip !== 'ev0') await emulatorDursun();
 let tur = 0;
-if (kip === 'serit') {
+if (kip[0] === 'T') {
+  // Denemenin 5. adımı: uçak modunda aç, güne başla, müşteri gelsin, görüntü al, ana ekrana çık. T: aynen · T0: haber şeridinin geçişli maskesi kapalı · T1: ana ekrana çıkmadan kapat
+  const ucak = (a) => kabuk(`cmd connectivity airplane-mode ${a ? 'enable' : 'disable'}`);
+  while (Date.now() < son && canli()) {
+    tur++;
+    try {
+      ucak(true); await bekle(3); kabuk(`am force-stop ${AYAR.uygulama}`); await bekle(3); kabuk(`am start -W -n ${AYAR.uygulama}/${AYAR.etkinlik}`); await bekle(14);
+      const s = await d.sayfa(); const tik = (k) => s.oku(k, 90);
+      if (kip === 'T0') await tik(`document.head.insertAdjacentHTML('beforeend', '<style>.haber-seridi{mask-image:none!important;-webkit-mask-image:none!important}</style>')`);
+      await tik(`document.querySelector('.acilis-oyna').click()`); await bekle(6);
+      await tik(`[...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Start the day').click()`);
+      if (!(await s.olana(`!!document.querySelector('[data-egitim="servis"]')`, 90))) yaz('müşteri gelmedi');
+      await s.cizildi(); d.goruntu('tezgah'); yaz(kip, tur, 'şerit', await tik(`!!document.querySelector('.haber-seridi')`), 'çıkılıyor');
+      if (kip !== 'T1') { kabuk('input keyevent KEYCODE_HOME'); await bekle(6); }
+      yaz(kip, tur, canli() ? 'tamam' : 'KAPANDI'); s.kapat(); ucak(false); await bekle(4);
+    } catch (e) { yaz(kip, tur, 'hata', e.message.slice(0, 120)); await bekle(3); }
+  }
+} else if (kip === 'serit') {
   // Haber şeridi ekrandayken bekle; ana ekrana hiç çıkılmaz
   while (Date.now() < son && canli()) {
     tur++; kabuk(`am force-stop ${AYAR.uygulama}`); await bekle(2); kabuk(`am start -W -n ${AYAR.uygulama}/${AYAR.etkinlik}`); await bekle(15);
