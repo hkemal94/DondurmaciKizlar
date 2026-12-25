@@ -8,7 +8,7 @@ permissions:
   contents: read
   actions: read
 env:
-  KOSU: 51817512327
+  KOSU: 51826858177
 jobs:
   olc:
     name: ${{ matrix.api }} ${{ matrix.kip }} ${{ matrix.no }}
@@ -18,24 +18,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 1 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 2 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 3 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 4 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 5 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 6 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 7 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 8 }
-          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 9 }
+          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 1 }
+          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 2 }
+          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 3 }
+          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 4 }
+          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 5 }
+          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 6 }
+          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 7 }
+          - { api: 34, gpu: swiftshader_indirect, kip: tam, no: 8 }
           - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 1 }
           - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 2 }
           - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 3 }
           - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 4 }
-          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 5 }
-          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 6 }
-          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 7 }
-          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 8 }
-          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 9 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 1 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 2 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 3 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 4 }
+          - { api: 33, gpu: swiftshader_indirect, kip: tam, no: 1 }
+          - { api: 33, gpu: swiftshader_indirect, kip: tam, no: 2 }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
