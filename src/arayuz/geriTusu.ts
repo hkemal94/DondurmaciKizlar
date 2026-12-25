@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { TELEFON } from './telefon';
 
 // Telefonun geri tuşu / geri hareketi (Kemal, 8 Aralık 2026: "oyunu hiçbir zaman kapatmasın, bir önceki ekrana
 // dönsün"; belge 0.30). Oyun tek sayfa olduğu için eskiden tarayıcının geçmişinde kayıt yoktu: Android'in geri
@@ -14,6 +15,9 @@ import { useEffect, useRef } from 'react';
 // (Arayuz.tsx: tezgahtan genel görünüme, oyundan mola menüsüne, açılış ekranında "Çıkmak istiyor musun?").
 // "Evet" deyince oyunCikisi(): ara kayıtlar geri alınır, tarayıcı bir önceki sayfaya gider; önceki sayfa yoksa
 // bir sonraki geri tuşu telefonun bildiği gibi davranır. Ekrana yeniden dokunulursa koruma geri gelir.
+//
+// Telefon uygulamasında (25 Aralık 2026) geçmiş kullanılmaz: geri tuşu doğrudan Android'den gelir (MainActivity.java →
+// "telefonGeri"), "Evet" uygulamayı kapatır. Yöntem Cards Club ve Minigolf'teki gibi.
 
 const ARA_SAYISI = 10;
 const kat = (): number => {
@@ -52,6 +56,10 @@ function geriBasildi() {
 function kur() {
   if (kuruldu || typeof window === 'undefined') return;
   kuruldu = true;
+  if (TELEFON) {
+    window.addEventListener('telefonGeri', geriBasildi);
+    return;
+  }
   window.addEventListener('popstate', geriBasildi);
   // Dokunuş (telefonda dokunuşun bitişi, farede basış) ve tuş: tarayıcının "kullanıcı dokundu" saydığı anlar.
   // Çıkış sorusuna "Evet" dedikten sonra ekrana yeniden dokunulursa koruma geri gelir.
@@ -96,6 +104,10 @@ export function useGeriTusu(is: () => void, aktif = true) {
 
 // Açılış ekranındaki "Çıkmak istiyor musun?" sorusuna Evet: geri davranışı tarayıcıya bırakılır.
 export function oyunCikisi() {
+  if (TELEFON) {
+    void import('@capacitor/app').then(({ App }) => App.exitApp());
+    return;
+  }
   serbest = true;
   const k = kat();
   if (k > 0) {

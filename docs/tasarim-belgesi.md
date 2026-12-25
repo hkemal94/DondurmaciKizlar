@@ -982,6 +982,10 @@ Yeni özellik yok; fiyat, süre ve denge aynı. Oyunun davranışında netleşen
 - **İnmeyen model (web):** iki saniye sonra bir kez kendiliğinden yeniden denenir. Yine inmezse oyun o model olmadan sürer; ekranda yazı çıkmaz (uygun yazı yok).
 - **Doldurulmamış satır:** hukuk ve lisans metinlerinde `[Kemal: …]` satırı dolana kadar ekranda görünmez; mağaza derlemesi en sonda uyarır.
 
+### 0.37 Android uygulaması (25 Aralık 2026; öneri `ajans/android-iskelet`)
+
+Paketin iskeleti ve simülatör denemesi; ayrıntı `docs/magaza/android-paketi.md`. Oyunun kendisi aynı. Uygulamada: ekran yatay, telefon hangi yana yatırılırsa o yöne döner; geri tuşu 0.30'daki gibi, "Evet" uygulamayı kapatır; "Tam ekran" düğmesi yok. Reklam, satın alma, Google girişi yok. Uygulama kimliği ve telefondaki ad geçici, Kemal ilk yüklemeden önce onaylar.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet
