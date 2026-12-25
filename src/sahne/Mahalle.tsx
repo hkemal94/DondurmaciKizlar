@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { modelIndir } from './modelIndir';
 import { SaydamEngel } from './SaydamEngel';
 import { useEkranAyari } from '../arayuz/ekranAyari';
 
@@ -97,7 +98,7 @@ interface EvParcalari {
 
 // Bir ev modelini iki geometriye çevirir: duvar (tek renk) ve öteki (köşe renkli)
 async function eviHazirla(yukleyici: GLTFLoader, yol: string, boy: number): Promise<EvParcalari> {
-  const gltf = await yukleyici.loadAsync(`${import.meta.env.BASE_URL}modeller/evler/${yol}.glb`);
+  const gltf = await modelIndir(yukleyici, `evler/${yol}`);
   const kok = gltf.scene;
   kok.updateMatrixWorld(true);
   const duvarlar: THREE.BufferGeometry[] = [];

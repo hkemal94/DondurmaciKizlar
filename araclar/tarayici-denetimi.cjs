@@ -1,7 +1,7 @@
 // Oyunu tarayıcıda telefon boyunda dener (23 Aralık 2026 hata avı; örnek kart oyunundaki denetim). Gerçek telefonun yerine geçmez.
 // Bakılanlar: ilk sipariş dokunarak baştan sona; elde yarım dondurma ya da biten malzemeyle kapanışta gün biter; eğitim yeniden
 // açıkken waffle ve içecek gününde saat akar; molada ve arka planda waffle, saat ve sabır durur; başka dükkâna geçince eski haber
-// kalmaz; malzemesi biten müşteri yıldızsız gider; yarım gün sabaha döner; arka plandan dönünce mola; kaydetmeyen tarayıcıda uyarı; giden müşteri ekran kartında iz bırakmaz; paneller her telefon boyunda ekranın içinde; saklama yasakken ve bozuk kayıtla oyun açılır; geri tuşu; eşya, model ve öbür görseller bulunur; konsolda hata yok.
+// kalmaz; malzemesi biten müşteri yıldızsız gider; yarım gün sabaha döner; arka plandan dönünce mola; kaydetmeyen tarayıcıda uyarı; giden müşteri ekran kartında iz bırakmaz; paneller her telefon boyunda ekranın içinde; saklama yasakken ve bozuk kayıtla oyun açılır; geri tuşu; giden müşterinin tepsisi boşalır; inmeyen model bir kez yeniden denenir; "İpucunu geç" düğmelere binmez; eşya, model ve öbür görseller bulunur; konsolda hata yok.
 // Çalıştırma: npx vite --port 5173, node araclar/tarayici-denetimi.cjs   (ADRES=… başka adres, CIKTI=klasör görüntü kaydeder)
 // Oyunun durumuna kaynak dosyadan baktığı için yeni açılmış geliştirme sunucusunda çalışır (dosya değişince sunucu yeniden açılır). Playwright bu depoda kurulu
 // değildir; bilgisayarda kurulu olanı kullanır (NODE_PATH=$(npm root -g)).
@@ -19,7 +19,7 @@ const CIKTI = process.env.CIKTI;
     bakilan++;
     if (!kosul) hatalar.push(yazi);
   };
-  const ac = async ({ boy = [844, 390], kayit, once, dil = 'tr', yaziBoyu = 'normal' } = {}) => {
+  const ac = async ({ boy = [844, 390], kayit, once, yolla, dil = 'tr', yaziBoyu = 'normal' } = {}) => {
     const c = await b.newContext({ viewport: { width: boy[0], height: boy[1] }, hasTouch: true, isMobile: true, locale: 'tr-TR' });
     await c.addInitScript(([k, dil, yaziBoyu]) => {
       let gizli = false;
@@ -40,6 +40,7 @@ const CIKTI = process.env.CIKTI;
       }
     }, [kayit ?? null, dil, yaziBoyu]);
     if (once) await c.addInitScript(once);
+    if (yolla) await yolla(c);
     const p = await c.newPage();
     p.on('pageerror', (e) => hatalar.push(`sayfa hatası: ${e.message}`));
     p.on('console', (m) => m.type() === 'error' && hatalar.push(`konsol: ${m.text()}`));
@@ -292,6 +293,80 @@ const CIKTI = process.env.CIKTI;
     await p.waitForTimeout(300);
     await cek(p, `kayit-yok-${dil}`);
     bekle((await p.locator('.cikis-kayip').count()) === 1, 'tarayıcı kaydetmiyor, Çıkış uyarmadı');
+    await p.context().close();
+  }
+  // 17. İki dondurmalı siparişin müşterisi ilk dondurma tepsideyken giderse (sıkılınca, malzeme bitince) tepsi boşalır, topu stoğa döner;
+  // sıradakinin doğru siparişi doğru sayılır, tek hazırlanan dondurma iki dondurma parası getirmez
+  for (const neden of ['sıkıldı', 'malzeme bitti'])
+    for (const sonraki of ['tek', 'iki']) {
+      const p = await ac();
+      const s = await oyun(p, `D.yeniOyun(); D.egitimiAtla(); D.guneBasla(); const d = () => D.durumuOku(); const [a, b] = d().vitrin;
+        const gelsin = async () => { d().sonrakiGelis = 0; D.musteriDongusu(performance.now() + 1e6); await bekle(() => D.ondekiMusteri() && d().sabirMusteri === D.ondekiMusteri().id); return D.ondekiMusteri(); };
+        const hazirla = (altlik, c) => { D.altlikSec(altlik); D.kuveteBas(c); D.birak(); };
+        const bir = { altlik: 'kulah', kuvetler: [a], susleme: [] }, iki = { altlik: 'kap', kuvetler: [b], susleme: [] };
+        D.durumuOku().tepsiAcik = true; D.kameraSec('tezgah');
+        const ilk = await gelsin(); ilk.siparis = { ...bir, ikinci: iki };
+        const stokA = (d().stok['dondurma.' + a] = 10); hazirla('kulah', a); D.tepsiyeKoy(); const kondu = d().tepsi.length === 1;
+        const stokB = d().stok['dondurma.' + b];
+        if (${neden === 'sıkıldı'}) d().sabirBasi = -1e6; else d().stok['dondurma.' + b] = 0;
+        const gitti = await bekle(() => d().musteriler.find((m) => m.id === ilk.id)?.hal !== 'sirada'); d().stok['dondurma.' + b] = stokB;
+        const tepsi = d().tepsi.length, stokDondu = d().stok['dondurma.' + a] === stokA;
+        const yeni = await gelsin(); yeni.siparis = ${sonraki === 'tek'} ? iki : { ...bir, ikinci: iki }; D.kameraSec('tezgah');
+        const para = d().para; hazirla('kap', b); D.servisEt();
+        return { kondu, gitti, tepsi, stokDondu, bildirim: d().bildirim.tur, para: d().para - para };`);
+      const dogru = sonraki === 'tek' ? s.bildirim === 'para' && s.para > 0 : s.bildirim === 'ikiDondurma' && s.para === 0;
+      bekle(s.kondu && s.gitti && s.tepsi === 0 && s.stokDondu && dogru, `giden müşterinin tepsisi (${neden}, sonraki sipariş ${sonraki}): ${JSON.stringify(s)}`);
+      await p.context().close();
+    }
+  // 18. Model inemezse bir kez kendiliğinden yeniden denenir; ikincide inerse yerine gelir, inmezse denemek sürmez
+  for (const yol of ['insanlar/kadin-casual', 'karakterler/aid-glasses'])
+    for (const kesik of [1, 99]) {
+      const onceki = hatalar.length;
+      let istek = 0;
+      const p = await ac({ yolla: (c) => c.route(`**/modeller/${yol}.glb`, (r) => (++istek <= kesik ? r.abort() : r.continue())) });
+      const geldi = await p.evaluate(async () => (await import('/src/sahne/karakterler.ts')).karakterleriYukle().then(() => true, () => false));
+      await p.waitForTimeout(4000);
+      hatalar.length = onceki; // kesilen isteğin kendi konsol hatası beklenen
+      bekle(istek === 2 && geldi === (kesik === 1), `${yol} ${kesik} kez inmeyince: ${istek} istek, geldi: ${geldi}`);
+      await p.context().close();
+    }
+  // 19. "İpucunu geç" yakınlaştırma düğmelerine, günlük hedeflere ve üst kutulara binmez, ekrandan taşmaz
+  for (const boy of [[568, 320], [640, 360], [844, 390], [320, 568]])
+    for (const [dil, yaziBoyu] of [['tr', 'normal'], ['tr', 'buyuk'], ['en', 'buyuk']]) {
+      const p = await ac({ boy, dil, yaziBoyu });
+      await oyun(p, 'D.yeniOyun(); D.guneBasla(); await bekle(() => D.durumuOku().sabirMusteri !== null)');
+      await p.waitForSelector('.egitim-gec', { timeout: 10000 }).catch(() => {});
+      await p.waitForTimeout(500);
+      for (const kamera of ['tezgah', 'dukkan']) {
+        await oyun(p, `D.kameraSec('${kamera}')`);
+        await p.waitForTimeout(500);
+        await cek(p, `ipucunu-gec-${kamera}-${boy.join('x')}-${dil}-${yaziBoyu}`);
+        const s = await p.evaluate(() => {
+          const gec = document.querySelector('.egitim-gec');
+          if (!gec) return ['düğme yok'];
+          const a = gec.getBoundingClientRect();
+          const kotu = [];
+          if (a.left < 0 || a.top < 0 || a.right > innerWidth || a.bottom > innerHeight) kotu.push('ekranın dışında');
+          for (const e of document.querySelectorAll('.arayuz button:not(.egitim-gec), .gunluk-hedefler, .gun-saat, .ust-bilgi, .haber-seridi')) {
+            const b = e.getBoundingClientRect();
+            if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) kotu.push(`"${e.ariaLabel || e.className}" üstüne biniyor`);
+          }
+          return kotu;
+        });
+        bekle(s.length === 0, `"İpucunu geç" ${boy.join('x')} ${dil} ${yaziBoyu} ${kamera}: ${s.join(', ')}`);
+      }
+      await p.context().close();
+    }
+  // 20. Ayarlar → Hakkında metinlerinde doldurulmamış "[Kemal: …]" satırı görünmez
+  for (const dil of ['tr', 'en']) {
+    const p = await ac({ dil });
+    await p.locator('.acilis button', { hasText: dil === 'tr' ? 'Ayarlar' : 'Settings' }).click();
+    await p.locator('.arayuz button', { hasText: dil === 'tr' ? 'Hakkında' : 'About' }).first().click();
+    await p.locator('button', { hasText: dil === 'tr' ? 'Lisanslar ve emeği geçenler' : 'Licenses and credits' }).click();
+    await p.waitForTimeout(300);
+    await cek(p, `lisanslar-${dil}`);
+    const yazi = await p.locator('.metin-govde').innerText();
+    bekle(yazi.includes('Kems Company') && !yazi.includes('['), `Lisanslar'da (${dil}) doldurulmamış satır görünüyor`);
     await p.context().close();
   }
   await b.close();

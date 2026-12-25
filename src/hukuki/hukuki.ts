@@ -27,12 +27,16 @@ export function herkeseAcikAdres(id: HukukiSayfaId): string | null {
   return dosya ? import.meta.env.BASE_URL + dosya : null;
 }
 
+// Kemal'in dolduracağı satır (ör. "[Kemal: emeği geçenler]") dolana kadar ekranda hiç görünmez;
+// mağaza derlemesi hatırlatır (scripts/yer-tutucu-denetimi.mjs)
+const dolmamis = (s: string) => /\[Kemal\b/.test(s);
+
 export function hukukiSayfa(id: HukukiSayfaId): HukukiSayfa {
   const s = (VERI.sayfalar[id] as unknown as Record<'tr' | 'en', HukukiSayfa>)[dilOku()];
   return {
     baslik: s.baslik,
     taslak: s.taslak,
-    bolumler: s.bolumler.map((b) => ({ baslik: doldur(b.baslik), paragraflar: b.paragraflar.map(doldur) })),
+    bolumler: s.bolumler.map((b) => ({ baslik: doldur(b.baslik), paragraflar: b.paragraflar.filter((p) => !dolmamis(p)).map(doldur) })),
     not: s.not,
   };
 }

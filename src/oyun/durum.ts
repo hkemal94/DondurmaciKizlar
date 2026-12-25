@@ -1379,12 +1379,24 @@ function siparisYapilamaz() {
   return [...new Set(istenen)].some((a) => miktar(durum.stok, a) + elde.filter((x) => x === a).length < istenen.filter((x) => x === a).length);
 }
 
+// Giden müşterinin tepside bekleyen dondurması ne olur: tepsi boşalır, topları küvete döner (külah, kap ve süsleme
+// stoktan zaten servisle düşer). Tepsi dolu kalınca sonraki müşterinin doğru siparişi yanlış sayılıyor ya da iki
+// dondurmanın parası birden ödeniyordu (25 Aralık 2026). Kemal'in cevabını bekler: "ziyan olsun" derse yalnız bu
+// satır false yapılır.
+const GIDENIN_TEPSISI_STOGA_DONER = true;
+function gideninTepsisi(): Partial<Durum> {
+  if (!durum.tepsi.length) return {};
+  let stok = durum.stok;
+  if (GIDENIN_TEPSISI_STOGA_DONER) for (const t of durum.tepsi.flatMap((u) => u.toplar)) stok = artir(stok, dondurmaAnahtari(t.kuvet));
+  return { tepsi: [], stok };
+}
+
 // O müşteri cezasız gider: yıldız ve yorum yok, kayan yazı nedenini söyler. Dükkân açıkken de böyle
 // (Kemal, 23 Aralık 2026; önceden yaklaşık 12 saniye bekleyip sıfır yıldız veriyordu).
 function caresiziUgurla() {
   if (!siparisYapilamaz()) return;
   const id = ondekiMusteri()!.id;
-  guncelle({ sabirMusteri: null, musteriler: durum.musteriler.map((m) => (m.id === id ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
+  guncelle({ sabirMusteri: null, ...gideninTepsisi(), musteriler: durum.musteriler.map((m) => (m.id === id ? { ...m, hal: 'gidiyor', mutlu: false } : m)) });
   haberVer('haber.malzemeBitti');
   window.setTimeout(() => {
     if (!ondekiMusteri() && ekranAyariniOku().otoKamera) kameraSec('dukkan');
@@ -1745,6 +1757,7 @@ function sabirKontrol() {
   const id = durum.sabirMusteri;
   guncelle({
     sabirMusteri: null,
+    ...gideninTepsisi(),
     memnuniyetler: [...durum.memnuniyetler, 0],
     gunluk: { ...durum.gunluk, puanlar: [...durum.gunluk.puanlar, 0] },
     yorumlar: [...durum.yorumlar, { yildiz: 0, neden: 'bekledi', gorunum: durum.musteriler.find((m) => m.id === id)?.gorunum ?? 0 }],

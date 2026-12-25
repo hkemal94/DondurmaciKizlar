@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as iskeletliKopya } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { modelIndir } from './modelIndir';
 import { paletRengi } from './tasarimDili';
 
 // İnsanlar (belge 0.9; Kemal, 14 Ekim gece): Quaternius Ultimate Modular
@@ -128,13 +129,13 @@ let yukleme: Promise<Yuklu> | null = null;
 export function karakterleriYukle() {
   if (yukleme) return yukleme;
   const yukleyici = new GLTFLoader();
-  const yol = (ad: string) => `${import.meta.env.BASE_URL}modeller/${ad}.glb`;
+  const indir = (ad: string) => modelIndir(yukleyici, ad);
   const cinsiyetler: Cinsiyet[] = ['kadin', 'erkek'];
   yukleme = Promise.all([
-    Promise.all(cinsiyetler.map((c) => Promise.all(BEDENLER[c].map((b) => yukleyici.loadAsync(yol(`insanlar/${c}-${b}`)))))),
-    Promise.all(cinsiyetler.map((c) => yukleyici.loadAsync(yol(`insanlar/${c}-hareketler`)))),
-    yukleyici.loadAsync(yol('karakterler/aid-glasses')),
-    yukleyici.loadAsync(yol('karakterler/aid-sunglasses')),
+    Promise.all(cinsiyetler.map((c) => Promise.all(BEDENLER[c].map((b) => indir(`insanlar/${c}-${b}`))))),
+    Promise.all(cinsiyetler.map((c) => indir(`insanlar/${c}-hareketler`))),
+    indir('karakterler/aid-glasses'),
+    indir('karakterler/aid-sunglasses'),
   ]).then(([bedenler, hareketler, gozluk, gunesGozlugu]) => {
     const tabanlar = { kadin: {}, erkek: {} } as Yuklu['tabanlar'];
     cinsiyetler.forEach((c, i) =>

@@ -132,8 +132,14 @@ export function EgitimEli({ vitrinAcik }: { vitrinAcik: boolean }) {
       if (gec && kok) {
         if (kutu && kutu.offsetHeight > 0) {
           const { x, y } = arayuzdekiKose(kutu, kok);
-          gec.style.left = `${x}px`;
-          gec.style.top = `${y + kutu.offsetHeight + 6}px`;
+          const ust = y + kutu.offsetHeight + 6;
+          // Çok alçak ekranda (568 × 320) altta yer yok: soldaki düğmelere binecekse kutunun sağına geçer (25 Aralık 2026)
+          const sigmiyor = [...kok.querySelectorAll<HTMLElement>('.yakinlik-dugmeleri, .altlik-dugmeleri')].some((d) => {
+            const k = arayuzdekiKose(d, kok);
+            return k.y < ust + gec.offsetHeight && k.y + d.offsetHeight > ust;
+          });
+          gec.style.left = `${sigmiyor ? x + kutu.offsetWidth + 6 : x}px`;
+          gec.style.top = `${sigmiyor ? y : ust}px`;
         } else {
           gec.style.left = '';
           gec.style.top = '';
