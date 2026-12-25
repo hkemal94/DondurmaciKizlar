@@ -62,7 +62,42 @@ Açılış ekranının arkasında deniz ve insanlar hareket ettiği için dört 
 
 ## Simülatör neden kapanıyordu (25 Aralık 2026)
 
-@@OLCUM@@
+**Neden: haber şeridinin kenarlarını solduran geçiş ve simülatörün yazılım çizicisindeki bir hata, ikisi birlikte.** Simülatörde ekran kartı
+yok; ekranı SwiftShader adlı yazılım çiziyor. Şeridin maskesi dört duraklı tek bir geçişti; Android bunu küçük bir diziden okuyarak çizer.
+SwiftShader bazen dizinin sırasını boş (rastgele) bir sayıyla okuyor, belleğin dışına çıkıyor ve simülatör süreci kapanıyor. Telefonlarda
+çizimi ekran kartı yapar, SwiftShader değil; gerçek telefonda yine de denenmedi.
+
+| Bakılan | Ölçülen |
+|---|---|
+| Süreç nasıl bitti | Yakalanan beş çökmenin beşinde de çizim iş parçacığı (RenderThread) aynı komutta, bellek hatasıyla (SIGSEGV) durdu |
+| O anda ne çiziliyordu | Çöken üç simülatörün belleğinde, diziyi böyle okuyan tek renk geçişi vardı: dört duraklı, yuvarlak köşeli şeridin maskesi |
+| Oyun ne yapıyordu | Kapatılıp açılmış, gün başlamıştı; şerit ekrandaydı |
+| Bellek | Neden değil: simülatör 6 GB'taydı, makinede 9 GB boştu; başka denemelerde 11 GB'a çıkıp kapanmadı |
+| Ekran boyu | Neden değil: 540 × 1200, gerçek ekranın (1080 × 2400) tam yarısı |
+
+**Düzeltme oyunda** (`src/stil.css`, `.haber-seridi`): sol ve sağ kenar iki ayrı, basit geçişle solar; görünüm gözle aynı (bilgisayarda en büyük
+renk farkı 255'te 3).
+
+| Android 15 ve 16, tam deneme | Simülatör | Tur | Kapanan |
+|---|---|---|---|
+| Eski geçiş | 22 | 69 | 5 |
+| Yeni geçiş | 32 | 121 | 0 |
+
+Yeni geçişli turların 90'ında denemek için konan, sonra kaldırılan başka çizim değişiklikleri de vardı; son hâliyle 31 tur, kapanan yok.
+
+**Seyrek görülen ikinci bir çökme:** bir kez, başka bir çizici ayarıyla (`swangle_indirect`, Android 14), simülatör kendi iç haberleşmesinde
+(`qemud_client_send`) kapandı. Çizimle ilgisi yok, nedeni bulunmadı, `swiftshader_indirect` ile görülmedi. 25 Aralık'ta Android 15'te açılışta kapanan
+işin (160122850904) kaydında sürecin nasıl bittiği yok; o sırada şerit ekranda değildi. **O kapanmanın nedeni bilinmiyor.**
+
+**Açılıştaki uzun kare:** oyun ilk karede yirmi renk programını birden hazırlatıyor. Bilgisayarda (yazılım çizici) bu kare 2 saniye, olağan kare 0,25
+saniye sürdü. Minigolf'teki gibi kareler arasına yaymak bilgisayarda en uzun kareyi 0,5 saniyeye indirdi, ama simülatörde belirgin kazanç ölçülmedi ve
+Android 14'te sahnenin görünmediği turlar arttı; bu yüzden **konmadı**.
+
+**Açık kalan: Android 13–14'te ilk açılışta sahne bazen görünmüyor.** Düğmeler ve logo yerinde, arkada 3B sahne yerine düz zemin var; sonraki
+açılışta düzeliyor. Simülatörün içindeki eski tarayıcıda (Chrome 109 ve 113) görüldü, Android 15 ve 16'da hiç görülmedi. Eski pakette de vardı
+(13 turda 1), yeni pakette 30 turda 5, bir tam koşuda 1. Yalnız tam denemenin içinde çıktı; ayrı yapılan 600'den çok açılışta üretilemedi, bu yüzden **nedeni
+bulunamadı ve düzeltilmedi**. Önceden deneme bunu fark etmiyordu; artık "Görüntüler aynı mı" işi uyarı yazar (kırmızı yapmaz). Kemal'in telefonunda
+ilk açılışa bakılsın.
 
 ## Metinler (25 Aralık 2026'da uygulamaya da uyduruldu; TASLAK, hukuki kontrol bekliyor)
 

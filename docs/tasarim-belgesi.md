@@ -993,6 +993,10 @@ Paketin iskeleti ve simülatör denemesi; ayrıntı `docs/magaza/android-paketi.
 - **Titreşim notu:** iPhone cümlesi telefon uygulamasında görünmez.
 - **Eski tarayıcı:** Chrome 85'ten eskisinde boş ekran yerine "Tarayıcını güncelle" sayfası.
 
+### 0.39 Haber şeridinin kenarı (25 Aralık 2026; öneri `ajans/simulator-kapanmasi`)
+
+Şeridin sol ve sağ kenarı iki ayrı geçişle solar; görünüm aynı. Eskisi Android simülatörünü bazen kapatıyordu (`docs/magaza/android-paketi.md`). Tek geçişte dört ve daha çok renk durağı yazılmaz.
+
 ## 1. Oyunun özeti ve vizyonu
 
 ### 1.1 Tek cümlelik özet
