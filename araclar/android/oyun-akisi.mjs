@@ -30,10 +30,15 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
     await geriTusu(s, CIKIS);
     await geriTusu(s, '.acilis-oyna', CIKIS); // ikinci geri soruyu kapatır, oyun açık kalır
     await bas(s, await yazili(s, 'Settings', '.acilis button'), '#ayarlar-hakkinda');
+    if (await s.oku(`document.querySelector('.ayarlar').textContent.includes('iPhone')`)) throw new Error("Ayarlar'da web'e özgü iPhone notu görünüyor");
     await s.oku(`document.querySelector('#ayarlar-hakkinda').scrollIntoView({ block: 'center' }); 1`);
     await bas(s, '#ayarlar-hakkinda', '.hakkinda-sayfa');
     await s.cizildi();
     d.goruntu('4-hakkinda');
+    const surum = await s.oku(`document.querySelector('[data-deneme="surum-numarasi"]')?.textContent`);
+    const paket = /versionName=([\d.]+)/.exec(kabuk(`dumpsys package ${AYAR.uygulama}`))?.[1];
+    if (!surum || (surum !== paket && `${surum}.0` !== paket)) throw new Error(`Hakkında'da sürüm "${surum}", pakette "${paket}"`);
+    console.log(`Hakkında'da sürüm ${surum}, pakette ${paket}`);
     await geriTusu(s, '#ayarlar-hakkinda', '.hakkinda-sayfa');
     await geriTusu(s, '.acilis-oyna', '.ayarlar');
   });

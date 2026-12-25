@@ -51,8 +51,8 @@
     "durum": "taslak",
     "sira": "sonra",
     "kanit": "https://hkemal94.github.io/DondurmaciKizlar/gizlilik.html",
-    "not": "Gizlilik, koşullar ve KVKK sayfaları açık (TR, EN) ama TASLAK; hukuki kontrol yok. Metinler reklamsız ve satışsız web sürümünü anlatıyor.",
-    "tarih": "2026-12-24"
+    "not": "Gizlilik, koşullar ve KVKK sayfaları açık (TR, EN) ama TASLAK; hukuki kontrol yok. 25 Aralık'ta web ve mağaza sürümü ayrıldı, Google yedeklemesi yazıldı; reklam ve satış yok.",
+    "tarih": "2026-12-25"
    },
    "lisanslar": {
     "durum": "taslak",
@@ -158,8 +158,8 @@
    "acik-yayin": {
     "durum": "yapilmadi",
     "sira": "sonra",
-    "not": "Kapalı testten sonra.",
-    "tarih": "2026-12-24"
+    "not": "Kapalı testten sonra. Herkese açılırken Koşullar'daki \"Oyun şu an deneme sürümüdür\" bölümü kalkar (src/hukuki/hukuki.json, TR ve EN).",
+    "tarih": "2026-12-25"
    },
    "magaza-baglantisi": {
     "durum": "yapilmadi",

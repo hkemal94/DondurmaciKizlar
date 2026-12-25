@@ -1,7 +1,7 @@
 // Oyunu tarayıcıda telefon boyunda dener (23 Aralık 2026 hata avı; örnek kart oyunundaki denetim). Gerçek telefonun yerine geçmez.
 // Bakılanlar: ilk sipariş dokunarak baştan sona; elde yarım dondurma ya da biten malzemeyle kapanışta gün biter; eğitim yeniden
 // açıkken waffle ve içecek gününde saat akar; molada ve arka planda waffle, saat ve sabır durur; başka dükkâna geçince eski haber
-// kalmaz; malzemesi biten müşteri yıldızsız gider; yarım gün sabaha döner; arka plandan dönünce mola; kaydetmeyen tarayıcıda uyarı; giden müşteri ekran kartında iz bırakmaz; paneller her telefon boyunda ekranın içinde; saklama yasakken ve bozuk kayıtla oyun açılır; geri tuşu; giden müşterinin tepsisi boşalır; inmeyen model bir kez yeniden denenir; "İpucunu geç" düğmelere binmez; eşya, model ve öbür görseller bulunur; konsolda hata yok.
+// kalmaz; malzemesi biten müşteri yıldızsız gider; yarım gün sabaha döner; arka plandan dönünce mola; kaydetmeyen tarayıcıda uyarı; giden müşteri ekran kartında iz bırakmaz; paneller her telefon boyunda ekranın içinde; saklama yasakken ve bozuk kayıtla oyun açılır; geri tuşu; giden müşterinin tepsisi boşalır; inmeyen model bir kez yeniden denenir; eski tarayıcıda uyarı sayfası; "İpucunu geç" düğmelere binmez; eşya, model ve öbür görseller bulunur; konsolda hata yok.
 // Çalıştırma: npx vite --port 5173, node araclar/tarayici-denetimi.cjs   (ADRES=… başka adres, CIKTI=klasör görüntü kaydeder)
 // Oyunun durumuna kaynak dosyadan baktığı için yeni açılmış geliştirme sunucusunda çalışır (dosya değişince sunucu yeniden açılır). Playwright bu depoda kurulu
 // değildir; bilgisayarda kurulu olanı kullanır (NODE_PATH=$(npm root -g)).
@@ -368,6 +368,17 @@ const CIKTI = process.env.CIKTI;
     const yazi = await p.locator('.metin-govde').innerText();
     bekle(yazi.includes('Kems Company') && !yazi.includes('['), `Lisanslar'da (${dil}) doldurulmamış satır görünüyor`);
     await p.context().close();
+  }
+  // 21. Tarayıcı çok eskiyse (burada öyleymiş gibi yapılır) oyun yerine "Tarayıcını güncelle" sayfası çıkar, oyunun dilinde
+  for (const [dil, baslik] of [['tr', 'Tarayıcını güncelle'], ['en', 'Update your browser']]) {
+    const c = await b.newContext({ viewport: { width: 640, height: 360 }, locale: 'tr-TR' });
+    await c.addInitScript((d) => { delete String.prototype.replaceAll; localStorage.setItem('dondurmaci-kizlar-dil', d); }, dil);
+    const p = await c.newPage();
+    await p.goto(ADRES).catch(() => {}); // sayfa açılırken uyarıya geçer
+    await p.waitForURL('**/tarayici-guncelle.html', { timeout: 10000 }).catch(() => {});
+    await cek(p, `eski-tarayici-${dil}`);
+    bekle((await p.locator('h1').innerText().catch(() => '')) === baslik, `eski tarayıcıda uyarı sayfası gelmedi (${dil})`);
+    await c.close();
   }
   await b.close();
   const tek = [...new Set(hatalar)];

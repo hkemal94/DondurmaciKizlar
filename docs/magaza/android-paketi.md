@@ -8,7 +8,7 @@ Yöntem Cards Club ve Minigolf'teki gibi (Capacitor: oyun paketin içinde durur,
 | Alan | Değer | Nerede |
 |---|---|---|
 | Uygulama kimliği | `company.kems.dondurmacikizlar` **(geçici). Play'e ilk yüklemeden önce Kemal onaylar; yüklendikten sonra değişmez** | `capacitor.config.json`, `android/app/build.gradle`, `araclar/android/deneme-ayari.mjs` |
-| Sürüm | 1.0.0 (versionCode 1). Oyunda Hakkında → Sürüm hâlâ "Deneme sürümü" yazar | `android/app/build.gradle` |
+| Sürüm | 1.0.0 (versionCode 1). Oyunda Hakkında → Sürüm bu numarayı yazar ("1.0"); buradan okunur, elle yazılmaz | `android/app/build.gradle` |
 | Telefondaki ad | **Dondurmacı Kızlar** (geçici; oyunun mağaza adı kesin değil) `[Kemal]` | `android/app/src/main/res/values/strings.xml` |
 | Ekran | Yatay, telefon hangi yana yatırılırsa o yöne döner; tam ekran, çubuklar kenardan kaydırınca görünür | `AndroidManifest.xml`, `MainActivity.java` |
 | Kamera deliği | Düğmeler iki yanda da deliğin payı kadar içeride durur. Eski Android tarayıcısında (140'tan önce) o yan krem şerit olur | `src/stil.css`, `styles.xml` |
@@ -40,7 +40,7 @@ Android 13, 14, 15, 16 simülatöründe denenir:
 - uygulama kapatılıp uçak modunda açılır: kayıt durur, gün sabahki hâline döner, görülen eğitim yeniden çıkmaz, yeni müşteri tezgaha gelir;
 - telefon iki yana da çevrilir, oyun yatay kalır;
 - geri tuşu → "Çıkmak istiyor musun?" → "Evet" uygulamayı kapatır;
-- Hakkında ekranı dört sürümde aynı görünür.
+- Hakkında ekranı dört sürümde aynı görünür; oradaki sürüm paketinkiyle aynıdır.
 
 Biri kırmızıysa imza işi hiç çalışmaz; bunu atlatan ayar yoktur. Sonraki her sürümde `versionCode` bir artar.
 
@@ -61,27 +61,18 @@ Ekran kartı yok, 3B'yi işlemci çizer (kare başına 0,2–0,8 saniye); **oyun
 
 Açılış ekranının arkasında deniz ve insanlar hareket ettiği için dört sürümün görüntü karşılaştırması duran Hakkında ekranıyla yapılır.
 
-## Metinler (değiştirilmedi; Kemal ve hukuki kontrol)
+## Metinler (25 Aralık 2026'da uygulamaya da uyduruldu; TASLAK, hukuki kontrol bekliyor)
 
-`src/hukuki/hukuki.json` web sürümünü anlatıyor. Pakete göre bakılacak cümleler (İngilizceleri de aynı):
+Gizlilik, Koşullar ve KVKK (TR + EN) web ile mağaza sürümünü ayırıyor; Google yedeklemesi cümlesi girdi (Minigolf'teki kalıp, "garanti edilmez").
+Metinde reklam bölümü yok, bu yüzden "kapalı test sürümünde reklam yoktur" cümlesi de yok. **Herkese açılırken** Koşullar'daki "Deneme sürümü"
+bölümü kalkar (`docs/cikis-hazirlik.json` → acik-yayin).
 
-| Yer | Bugünkü cümle | Neden |
-|---|---|---|
-| Gizlilik · Cihazında saklananlar | "İlerlemen yalnız kendi cihazında, tarayıcının yerel kayıt alanında saklanır: … deneme dükkânının kaydı, … ve geliştiricinin deneme ayarı." | Uygulamada tarayıcı değil oyunun kendi alanı; deneme dükkânı ve deneme ayarı pakette yok |
-| Aynı yer | "Oyunda çektiğin dükkân fotoğrafları da yalnız bu cihazda, tarayıcının veritabanında durur." | Tarayıcı |
-| Aynı yer | "Bu bilgiler bize gelmez. Tarayıcının site verilerini silersen ya da cihaz değiştirirsen kaybolur." | Google yedeklemesi açıksa kayıt oyuncunun kendi yedeğine girebilir (Minigolf'te bu cümle yazıldı) |
-| Gizlilik · Barındırma | "Oyunun web sürümü GitHub Pages'te durur. …" | Yalnız web için doğru; uygulama Play'den iner |
-| Gizlilik · Değişiklikler | "… oyunun içinde ve bu adreste güncellenir." | Uygulamanın içinde adres yok |
-| Koşullar · Deneme sürümü | "Oyun şu an deneme sürümüdür." | Herkese açılırken kalkmalı |
-| Koşullar · Kayıt | "Tarayıcının site verileri silinirse ya da cihaz değişirse, kayıt kodu alınmadıysa ilerleme geri getirilemez; bulut yedeği yoktur." | Tarayıcı; Google yedeklemesi |
-| Koşullar · Değişiklikler | "… güncel metin oyunun içinde ve bu adreste durur." | Uygulamanın içinde adres yok |
-| KVKK · İşlenen kişisel veriler | "… yalnız oyuncunun cihazında, tarayıcının yerel kayıt alanında saklanır …" | Tarayıcı; Google yedeklemesi |
-| KVKK · Aktarım | "Oyunun web sürümünü barındıran GitHub Pages (GitHub) …" | Yalnız web için doğru |
-| Lisanslar · Yazılım | Capacitor ve AndroidX listede yok | Pakette geliyor (`docs/lisanslar.md`'ye yazıldı) |
+## En eski tarayıcı: Chrome 85
 
-Ayarlar'daki titreşim notu da web'i anlatıyor: "Web'de iPhone (Safari) titreşimi desteklemez" (`titresim.not`).
+Android'in içindeki tarayıcı 85'ten eskiyse oyun yerine "Tarayıcını güncelle" sayfası çıkar (`public/tarayici-guncelle.html`; metin Cards Club'dan).
+Gerçek eski Chromium'larla bilgisayarda ölçüldü: 84'te oyun açılamıyor (yazılar `replaceAll` istiyor); 85, 87 ve 88'de açılış, Hakkında, 3B dükkân ve
+bir dondurma servisi çalışıyor. 88'den eskisinde yalnız Galeri'deki fotoğrafın oranı uygulanmaz (koddan; denenmedi).
 
 ## Denenmedi
 
-Gerçek telefon (hız, titreşim, kamera deliği, simge), imza işi, tarayıcısı güncellenmemiş eski Android (Cards Club'daki "Tarayıcını güncelle"
-sayfası bu oyunda yok). Yeni tarayıcıda kamera deliği payı yalnız bilgisayardaki Chrome'da, 49 birimlik payla iki yanda da denendi.
+Gerçek telefon (hız, titreşim, kamera deliği, simge), imza işi, tarayıcısı güncellenmemiş gerçek eski Android. Yeni tarayıcıda kamera deliği payı yalnız bilgisayardaki Chrome'da, 49 birimlik payla iki yanda da denendi.

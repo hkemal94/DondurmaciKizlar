@@ -15,6 +15,11 @@
     <link rel="manifest" href="manifest.webmanifest" />
   </head>
   <body>
+    <!-- Eski tarayıcı oyunu açamaz, ekran boş kalırdı: oyundan önce bakılır, uyarı sayfasına gidilir (Cards Club'daki yöntem). Sınır
+         Chrome 85: oyunun yazıları "replaceAll", 3B sahnesi WebGL 2 ister (vite.config.ts → TARAYICILAR). Bu betik eski yazımla kalmalı. -->
+    <script>
+      if (!''.replaceAll || !window.WebGL2RenderingContext) location.replace('tarayici-guncelle.html');
+    </script>
     <div id="kok"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
