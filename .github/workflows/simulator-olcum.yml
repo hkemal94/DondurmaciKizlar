@@ -1,0 +1,99 @@
+# GEÇİCİ (25 Aralık 2026, ajans/simulator-kapanmasi): simülatör neden kapanıyor ölçümü. PR'dan önce silinir.
+name: Simülatör ölçümü
+on:
+  push:
+    branches: ['ajans/simulator-kapanmasi']
+    paths: ['.github/workflows/simulator-olcum.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  KOSU: 51794091968
+jobs:
+  olc:
+    name: ${{ matrix.api }} ${{ matrix.gpu }} ${{ matrix.no }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 35, 36]
+        gpu: [swiftshader_indirect, swangle_indirect, xvfb]
+        no: [1, 2]
+        exclude:
+          - { gpu: xvfb, no: 2 }
+        include:
+          - { api: 33, gpu: swiftshader_indirect, no: 1 }
+          - { api: 36, gpu: lavapipe, no: 1 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v7
+        with:
+          name: deneme-paketi
+          run-id: ${{ env.KOSU }}
+          github-token: ${{ github.token }}
+      - name: Emülatörü kur
+        run: |
+          sudo chmod 666 /dev/kvm
+          (sudo apt-get update; sudo apt-get install -y gdb xvfb libgl1-mesa-dri libegl1 mesa-utils libxkbfile1) > /dev/null 2>&1
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
+          "$SDK/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
+          "$SDK/sdkmanager" "platform-tools" "emulator" "system-images;android-${{ matrix.api }};google_apis;x86_64" > /dev/null
+          echo no | "$SDK/avdmanager" create avd -n deneme -k "system-images;android-${{ matrix.api }};google_apis;x86_64" -d pixel_6
+          "$ANDROID_HOME/emulator/emulator" -version | head -2
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+      - name: Emülatörü aç
+        run: |
+          G="-gpu ${{ matrix.gpu }} -no-window"; ON=""
+          if [ "${{ matrix.gpu }}" = xvfb ]; then G="-gpu host"; ON="xvfb-run -a -s '-screen 0 1280x1024x24'"; fi
+          cat > ac.sh <<X
+          $ON "$ANDROID_HOME/emulator/emulator" -avd deneme $G -no-audio -no-boot-anim -no-snapshot -feature -HardwareDecoder -memory 4096 -cores 4 > emulator.log 2>&1
+          echo "SÜREÇ BİTTİ çıkış=\$? \$(date +%T)" >> emulator.log
+          X
+          nohup bash ac.sh > /dev/null 2>&1 &
+          timeout 180 adb wait-for-device || { tail -30 emulator.log; exit 1; }
+          for i in $(seq 1 200); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
+          [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 emulator.log; exit 1; }
+          P=$(pgrep -f 'qemu-system-x86_64' | head -1); echo "PID $P"; ps -o pid,args -p $P | cut -c1-200
+          cat > g.txt <<X
+          set pagination off
+          set print thread-events off
+          handle all nostop noprint pass
+          handle SIGSEGV SIGABRT SIGBUS SIGILL SIGFPE stop print pass
+          continue
+          echo \n=== DURDU\n
+          bt 40
+          info registers
+          x/12i \$pc-24
+          thread apply all bt 8
+          info sharedlibrary
+          kill
+          X
+          sudo nohup gdb -q -p $P -x g.txt -batch > gdb.txt 2>&1 &
+      - run: java -jar bundletool.jar install-apks --apks=deneme.apks
+      - name: Ölç
+        run: |
+          (while sleep 5; do P=$(pgrep -f 'qemu-system-x86_64' | head -1); [ -n "$P" ] && echo "$(date +%T) $(awk '/VmRSS|RssAnon|Threads/{printf "%s%s ",$1,$2}' /proc/$P/status) $(free -m | awk 'NR==2{print $3"/"$2}') yuk $(cut -d' ' -f1 /proc/loadavg)"; done > bellek.log) &
+          BAS=$(date +%s); : > sonuc.txt
+          for i in 1 2 3 4 5 6 7 8; do
+            [ $(( $(date +%s) - BAS )) -gt 2700 ] && break
+            adb shell pm clear company.kems.dondurmacikizlar
+            K=0; node araclar/android/acilis-denemesi.mjs cikti-$i > cikti-$i.txt 2>&1 || K=$?
+            echo "tur $i çıkış $K $(date +%T) $(grep -v Skipped cikti-$i.txt | grep -o '::error::.*' | head -2 | tr '\n' ' ' | cut -c1-200)" | tee -a sonuc.txt
+            grep -v "Skipped\|null root\|ekran.xml" cikti-$i.txt | tail -12 | cut -c1-220
+            pgrep -f 'qemu-system-x86_64' > /dev/null || break
+          done
+          sleep 5; tail -3 emulator.log; tail -3 bellek.log; grep -A28 "=== DURDU" gdb.txt | head -60; grep -B3 "=== DURDU" gdb.txt; sudo dmesg | grep -i "segfault\|oom\|killed" | tail; true
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: olcum-${{ matrix.api }}-${{ matrix.gpu }}-${{ matrix.no }}
+          path: |
+            *.txt
+            *.log
+            cikti-*/*.png
+          retention-days: 3
