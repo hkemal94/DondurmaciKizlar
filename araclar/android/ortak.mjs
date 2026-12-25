@@ -154,7 +154,8 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     const dokunOlana = async (secici, kosul, sn) => {
       for (let i = 0; i < 3; i++) {
         await oku(`(() => { const b = (window.denemeBasma ??= {}); b.sure = 0; b.olay = []; if (b.kurulu) return; b.kurulu = true;
-          for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'touchstart', 'touchend', 'touchcancel', 'click']) addEventListener(t, (e) => b.olay.push(`${t} ${Math.round(e.clientX ?? e.changedTouches?.[0]?.clientX)},${Math.round(e.clientY ?? e.changedTouches?.[0]?.clientY)} ${e.target?.className || e.target?.tagName} ${Math.round(e.timeStamp)} (${Math.round(performance.now())})`), true);
+          for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'touchend', 'touchcancel', 'click']) addEventListener(t, (e) => { const n = e.changedTouches?.[0] ?? e;
+            b.olay.push([t, Math.round(n.clientX) + ',' + Math.round(n.clientY), e.target?.className || e.target?.tagName, Math.round(e.timeStamp), Math.round(performance.now())].join(' ')); }, true);
           addEventListener('pointerdown', (e) => (b.an = e.timeStamp), true);
           for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => (b.sure = e.timeStamp - b.an), true); })()`);
         await dokun(secici);
