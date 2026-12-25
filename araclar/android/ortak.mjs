@@ -144,20 +144,23 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
         const x = r.x + r.width / 2, y = r.y + r.height / 2; const u = document.elementFromPoint(x, y); return { x, y, acik: !!u && (d.contains(u) || u.contains(d)) }; })()`);
       if (!y) throw new Error(`düğme yok: ${secici}`);
       if (!y.acik) throw new Error(`düğmenin üstü kapalı: ${secici}`);
-      kabuk(`input tap ${await noktalar([y.x, y.y])}`);
+      const n = await noktalar([y.x, y.y]);
+      console.log(`dokunuş ${secici}: sayfada ${Math.round(y.x)},${Math.round(y.y)}, ekranda ${n}`);
+      kabuk(`input tap ${n}`);
     };
     // Dokunur, `kosul` gerçekleşene kadar bekler. Simülatör çok yavaşsa parmağın basması ile kalkması arasına yarım saniye
     // girer; tarayıcı bunu "uzun basma" sayar, düğmeye tıklanmamış olur (24 Aralık 2026). Basma süresi sayfada ölçülür; yalnız
     // uzun basma olduysa yeniden dokunulur. Kısa dokunuştan sonra koşul gerçekleşmezse oyunun hatasıdır.
     const dokunOlana = async (secici, kosul, sn) => {
       for (let i = 0; i < 3; i++) {
-        await oku(`(() => { const b = (window.denemeBasma ??= {}); b.sure = 0; if (b.kurulu) return; b.kurulu = true;
+        await oku(`(() => { const b = (window.denemeBasma ??= {}); b.sure = 0; b.olay = []; if (b.kurulu) return; b.kurulu = true;
+          for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'touchstart', 'touchend', 'touchcancel', 'click']) addEventListener(t, (e) => b.olay.push(`${t} ${Math.round(e.clientX ?? e.changedTouches?.[0]?.clientX)},${Math.round(e.clientY ?? e.changedTouches?.[0]?.clientY)} ${e.target?.className || e.target?.tagName} ${Math.round(e.timeStamp)} (${Math.round(performance.now())})`), true);
           addEventListener('pointerdown', (e) => (b.an = e.timeStamp), true);
           for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => (b.sure = e.timeStamp - b.an), true); })()`);
         await dokun(secici);
         if (await olana(kosul, sn)) return true;
         const sure = Math.round(await oku('window.denemeBasma.sure'));
-        console.log(`${secici}: sonuç gelmedi; basma süresi ${sure} ms`);
+        console.log(`${secici}: sonuç gelmedi; basma süresi ${sure} ms; sayfaya gelen: ${(await oku('window.denemeBasma.olay.join(" | ")')) || 'hiçbir dokunuş'}`);
         if (sure < UZUN_BASMA_MS) return false;
       }
       return false;
