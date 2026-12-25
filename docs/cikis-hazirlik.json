@@ -361,8 +361,8 @@
     {
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
-     "durum": "yarim",
-     "not": "Oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den): 3B model paketleri CC0, Poppins OFL, Canva yapay zekâ görselleri notu, kodla kurulan modeller, sesler kodla üretilir, yazılım lisansları. Eksik: [Kemal: emeği geçenler] adları"
+     "durum": "var",
+     "not": "Oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler (docs/lisanslar.md'den): 3B model paketleri CC0, Poppins OFL, Canva yapay zekâ görselleri notu, kodla kurulan modeller, sesler kodla üretilir, yazılım lisansları. Emeği geçenler: yalnız Kems Company (Kemal, 23 Aralık 2026, DK Lite; oyunlarda aynı)"
     }
    ]
   },

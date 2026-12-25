@@ -76,7 +76,8 @@ yapar; Kemal "şimdi" demedikçe işler bu sırayla gider.
 
 ## Bitenler
 
-- 25 Aralık 2026 (öneri; `ajans/test-oncesi-duzeltme`; belge 0.36): test öncesi denetimde çıkan dört düzeltme (tepsi, doldurulmamış satır, "İpucunu geç", inmeyen model). Tarayıcı denetimine dört bölüm eklendi. Emeği geçenler satırı Kemal'de.
+- 25 Aralık 2026 (öneri; `ajans/emegi-gecenler`; belge 0.29): Lisanslar'da "Yapım" yalnız Kems Company (Kemal, 23 Aralık 2026, DK Lite; oyunlarda aynı). Yer tutucu uyarısı kalktı, ekranda değişen yok.
+- 25 Aralık 2026 (öneri; `ajans/test-oncesi-duzeltme`; belge 0.36): test öncesi denetimde çıkan dört düzeltme (tepsi, doldurulmamış satır, "İpucunu geç", inmeyen model). Tarayıcı denetimine dört bölüm eklendi.
 - 24 Aralık 2026 (öneri; `ajans/yayin-listesi-24-aralik`; yalnız belge): yayın listesinde bitmemiş 20 maddede sıranın kimde olduğu yazıyor. Oyunda değişen yok.
 - 24 Aralık 2026 (öneri; `ajans/yayin-listesi`; yalnız belge): KKM'nin 25 maddelik yayın listesi yazıldı (`docs/cikis-hazirlik.json`): 5 yapıldı, 3 taslak, 17 yapılmadı. Oyunda değişen yok.
 - 14 Aralık 2026 (öneri; `ajans/veri-sorumlusu`; belge 0.29): veri sorumlusu **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (Kemal, 14 Aralık). Tek kaynak `src/hukuki/hukuki.json` → `veriSorumlusu`; oyundaki ve herkese açık gizlilik, kullanım koşulları, KVKK metinleri yeniden üretildi. Çıkış tablosunda üç hukuki maddenin eksiği yalnız hukuki kontrol. Belge 7. bölümde soru cevaplandı. Ekran görüntüsü `docs/ekran-goruntuleri/veri-sorumlusu-gizlilik-844x390.png`. Denendi: `npm run build` temiz, bilgisayarda 844 × 390; gerçek telefonda denenmedi
