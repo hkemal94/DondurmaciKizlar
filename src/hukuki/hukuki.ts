@@ -4,6 +4,7 @@
 // Uzun hukuki metinler bu yüzden src/metinler'de değil burada. Hukuki metinler TASLAK: hukuki kontrol bekliyor.
 import VERI from './hukuki.json';
 import { dilOku } from '../metinler';
+import { TELEFON } from '../arayuz/telefon';
 
 export type HukukiSayfaId = 'gizlilik' | 'kosullar' | 'kvkk' | 'lisanslar';
 // Hakkında'daki sıra
@@ -21,10 +22,11 @@ const doldur = (s: string) => s.split('{veriSorumlusu}').join(VERI.veriSorumlusu
 
 export const DESTEK_EPOSTASI: string = VERI.destek;
 
-// Herkese açık sayfanın adı (oyunun yayın adresine göre; base './')
+// Herkese açık sayfanın adı (oyunun yayın adresine göre; base './'). Telefon uygulamasında web'deki sayfa açılır
 export function herkeseAcikAdres(id: HukukiSayfaId): string | null {
   const dosya = VERI.sayfalar[id].dosya;
-  return dosya ? import.meta.env.BASE_URL + dosya : null;
+  if (!dosya) return null;
+  return (TELEFON ? 'https://hkemal94.github.io/DondurmaciKizlar/' : import.meta.env.BASE_URL) + dosya;
 }
 
 // Kemal'in dolduracağı satır (ör. "[Kemal: emeği geçenler]") dolana kadar ekranda hiç görünmez;

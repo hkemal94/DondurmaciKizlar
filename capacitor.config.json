@@ -1,0 +1,15 @@
+{
+  "appId": "company.kems.dondurmacikizlar",
+  "appName": "Dondurmacı Kızlar",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

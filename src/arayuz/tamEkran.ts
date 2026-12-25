@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { TELEFON } from './telefon';
 
 // Tam ekran (Kemal, 15 Ekim akşam: "web'den oynadığımız için tam ekran
 // düğmesi"). Tarayıcı izin vermezse (iPhone Safari) düğme hiç görünmez.
 // Tam ekrana geçince ekran yatay kilitlenmeye çalışılır.
 
 export function tamEkranVar() {
+  if (TELEFON) return false; // uygulama zaten tam ekran
   return typeof document !== 'undefined' && !!document.documentElement.requestFullscreen && document.fullscreenEnabled !== false;
 }
 

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/krem</item>
+        <item name="colorPrimaryDark">@color/krem</item>
+        <item name="colorAccent">@color/krem</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <!-- Yatay oyunda ekran kamera deliğinin yanına da uzanır (yoksa Android 13–14 o yana siyah şerit koyar);
+             düğmeler deliğin payı kadar içeride durur (stil.css, safe-area). -->
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27">shortEdges</item>
+        <item name="android:windowBackground">@color/krem</item>
+    </style>
+
+    <!-- Açılış ekranı: krem zemin, ortada uygulama ikonu. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/krem</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/acilis_simgesi</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+</resources>
