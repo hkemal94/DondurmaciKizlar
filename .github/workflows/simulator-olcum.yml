@@ -11,20 +11,21 @@ env:
   KOSU: 51794091968
 jobs:
   olc:
-    name: ${{ matrix.api }} ${{ matrix.gpu }} ${{ matrix.no }}
+    name: ${{ matrix.api }} ${{ matrix.gpu }} ${{ matrix.kip }}
     runs-on: ubuntu-latest
     timeout-minutes: 80
     strategy:
       fail-fast: false
       matrix:
-        api: [34, 35, 36]
-        gpu: [swiftshader_indirect, swangle_indirect, xvfb]
-        no: [1, 2]
-        exclude:
-          - { gpu: xvfb, no: 2 }
         include:
-          - { api: 33, gpu: swiftshader_indirect, no: 1 }
-          - { api: 36, gpu: lavapipe, no: 1 }
+          - { api: 36, gpu: swiftshader_indirect, kip: serit }
+          - { api: 35, gpu: swiftshader_indirect, kip: serit }
+          - { api: 36, gpu: swiftshader_indirect, kip: ev }
+          - { api: 35, gpu: swiftshader_indirect, kip: ev }
+          - { api: 34, gpu: swiftshader_indirect, kip: ev }
+          - { api: 34, gpu: swiftshader_indirect, kip: serit }
+          - { api: 36, gpu: swiftshader_indirect, kip: ayar }
+          - { api: 35, gpu: swiftshader_indirect, kip: ayar }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -70,6 +71,7 @@ jobs:
           info registers
           x/12i \$pc-24
           thread apply all bt 8
+          source araclar/android/olcum-golge.py
           info sharedlibrary
           kill
           X
@@ -78,22 +80,13 @@ jobs:
       - name: Ölç
         run: |
           (while sleep 5; do P=$(pgrep -f 'qemu-system-x86_64' | head -1); [ -n "$P" ] && echo "$(date +%T) $(awk '/VmRSS|RssAnon|Threads/{printf "%s%s ",$1,$2}' /proc/$P/status) $(free -m | awk 'NR==2{print $3"/"$2}') yuk $(cut -d' ' -f1 /proc/loadavg)"; done > bellek.log) &
-          BAS=$(date +%s); : > sonuc.txt
-          for i in 1 2 3 4 5 6 7 8; do
-            [ $(( $(date +%s) - BAS )) -gt 2700 ] && break
-            adb shell pm clear company.kems.dondurmacikizlar
-            K=0; node araclar/android/acilis-denemesi.mjs cikti-$i > cikti-$i.txt 2>&1 || K=$?
-            echo "tur $i çıkış $K $(date +%T) $(grep -v Skipped cikti-$i.txt | grep -o '::error::.*' | head -2 | tr '\n' ' ' | cut -c1-200)" | tee -a sonuc.txt
-            grep -v "Skipped\|null root\|ekran.xml" cikti-$i.txt | tail -12 | cut -c1-220
-            pgrep -f 'qemu-system-x86_64' > /dev/null || break
-          done
-          sleep 5; tail -3 emulator.log; tail -3 bellek.log; grep -A28 "=== DURDU" gdb.txt | head -60; grep -B3 "=== DURDU" gdb.txt; sudo dmesg | grep -i "segfault\|oom\|killed" | tail; true
+          node araclar/android/olcum-gecici.mjs ${{ matrix.kip }} 30 2>&1 | grep -v 'null root\|ekran.xml' | tee sonuc.txt | tail -40
+          for i in $(seq 30); do pgrep -x gdb > /dev/null && grep -q DURDU gdb.txt && sleep 5; done; tail -3 emulator.log; tail -3 bellek.log; grep -A28 "=== DURDU" gdb.txt | head -60; grep -B3 "=== DURDU" gdb.txt; sudo dmesg | grep -i "segfault\|oom\|killed" | tail; true
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: olcum-${{ matrix.api }}-${{ matrix.gpu }}-${{ matrix.no }}
+          name: olcum-${{ matrix.api }}-${{ matrix.gpu }}-${{ matrix.kip }}
           path: |
             *.txt
             *.log
-            cikti-*/*.png
           retention-days: 3
