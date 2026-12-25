@@ -18,22 +18,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 35, gpu: swiftshader_indirect, kip: T, no: 1 }
-          - { api: 35, gpu: swiftshader_indirect, kip: T, no: 2 }
-          - { api: 35, gpu: swiftshader_indirect, kip: T, no: 3 }
-          - { api: 36, gpu: swiftshader_indirect, kip: T, no: 1 }
-          - { api: 36, gpu: swiftshader_indirect, kip: T, no: 2 }
-          - { api: 36, gpu: swiftshader_indirect, kip: T, no: 3 }
-          - { api: 35, gpu: swiftshader_indirect, kip: T0, no: 1 }
-          - { api: 35, gpu: swiftshader_indirect, kip: T0, no: 2 }
-          - { api: 35, gpu: swiftshader_indirect, kip: T0, no: 3 }
-          - { api: 36, gpu: swiftshader_indirect, kip: T0, no: 1 }
-          - { api: 36, gpu: swiftshader_indirect, kip: T0, no: 2 }
-          - { api: 36, gpu: swiftshader_indirect, kip: T0, no: 3 }
-          - { api: 35, gpu: swiftshader_indirect, kip: T1, no: 1 }
-          - { api: 35, gpu: swiftshader_indirect, kip: T1, no: 2 }
-          - { api: 36, gpu: swiftshader_indirect, kip: T1, no: 1 }
-          - { api: 36, gpu: swiftshader_indirect, kip: T1, no: 2 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 1 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 2 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 3 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 4 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 5 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 6 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 7 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 8 }
+          - { api: 35, gpu: swiftshader_indirect, kip: tam, no: 9 }
+          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 1 }
+          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 2 }
+          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 3 }
+          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 4 }
+          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 5 }
+          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 6 }
+          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 7 }
+          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 8 }
+          - { api: 36, gpu: swiftshader_indirect, kip: tam, no: 9 }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -88,7 +90,14 @@ jobs:
       - name: Ölç
         run: |
           (while sleep 5; do P=$(pgrep -f 'qemu-system-x86_64' | head -1); [ -n "$P" ] && echo "$(date +%T) $(awk '/VmRSS|RssAnon|Threads/{printf "%s%s ",$1,$2}' /proc/$P/status) $(free -m | awk 'NR==2{print $3"/"$2}') yuk $(cut -d' ' -f1 /proc/loadavg)"; done > bellek.log) &
-          node araclar/android/olcum-gecici.mjs ${{ matrix.kip }} 45 2>&1 | grep -v 'null root\|ekran.xml' | tee sonuc.txt | tail -40
+          BAS=$(date +%s); : > sonuc.txt
+          for i in 1 2 3 4 5 6 7 8; do
+            [ $(( $(date +%s) - BAS )) -gt 2700 ] && break
+            adb shell pm clear company.kems.dondurmacikizlar
+            K=0; node araclar/android/acilis-denemesi.mjs cikti-$i 2>&1 | while IFS= read -r x; do echo "$(date +%T) $x"; done > cikti-$i.txt; K=${PIPESTATUS[0]}
+            echo "tur $i $([ $K = 0 ] && echo tamam) çıkış $K $(date +%T) $(grep -v Skipped cikti-$i.txt | grep -o '::error::.*' | head -2 | tr '\n' ' ' | cut -c1-200)" | tee -a sonuc.txt
+            pgrep -f 'qemu-system-x86_64' > /dev/null || break
+          done
           for i in $(seq 30); do pgrep -x gdb > /dev/null && grep -q DURDU gdb.txt && sleep 5; done; tail -3 emulator.log; tail -3 bellek.log; grep -A28 "=== DURDU" gdb.txt | head -60; grep -B3 "=== DURDU" gdb.txt; sudo dmesg | grep -i "segfault\|oom\|killed" | tail; true
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
@@ -97,4 +106,5 @@ jobs:
           path: |
             *.txt
             *.log
+            cikti-*/*.png
           retention-days: 3
